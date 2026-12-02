@@ -42,10 +42,13 @@ async function bootstrap() {
       // Cho phép request không có origin (server-to-server, mobile app, postman, curl)
       if (!origin) return callback(null, true);
       // Kiểm tra xem origin có nằm trong danh sách được phép không, hoặc chấp nhận tất cả khi DEV
-      if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
-        return callback(null, true);
+      if (
+          allowedOrigins.includes(origin) || 
+          allowedOrigins.includes('*')||
+          process.env.NODE_ENV !== 'production') {
+            return callback(null, true); 
       }
-      return callback(null, true); // Fallback an toàn để người khác clone về không bị chặn CORS
+      return callback(new Error('Not allowed by CORS'), false);
     },
     credentials: true,
   });
