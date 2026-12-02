@@ -19,7 +19,8 @@ import {
   Award,
   Zap,
 } from 'lucide-react';
-import { AnimatePresence } from 'framer-motion';
+// eslint-disable-next-line no-unused-vars
+import { motion, AnimatePresence } from 'framer-motion';
 import axiosClient from '../../../store/axiosClient';
 
 // Mẫu câu trả lời nhanh (Quick Templates) phong cách Raveno

@@ -7,7 +7,8 @@ import React, {
 } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ShoppingCart, Zap } from 'lucide-react';
-import { useMotionValue, useSpring } from 'framer-motion';
+// eslint-disable-next-line no-unused-vars
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import useCartStore from '../store/useCartStore';
 import useAuthStore from '../store/useAuthStore';
 import useLanguageStore from '../store/useLanguageStore';

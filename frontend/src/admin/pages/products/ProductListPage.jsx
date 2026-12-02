@@ -4,6 +4,8 @@ import {
   Plus, Search, Edit, Trash2, Eye, CheckCircle, XCircle,
   Package, ChevronLeft, ChevronRight, Loader2
 } from 'lucide-react';
+// eslint-disable-next-line no-unused-vars
+import { motion } from 'framer-motion';
 import axiosClient from '../../../store/axiosClient';
 
 const formatCurrency = (amount) =>
