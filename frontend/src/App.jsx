@@ -21,6 +21,7 @@ import CartPage from './pages/CartPage';
 import LoginPage from './pages/LoginPage';
 import SearchResultsPage from './pages/SearchResultsPage';
 import NotFoundPage from './pages/NotFoundPage';
+import ProtectedRoute from './admin/components/ProtectedRoute';
 
 // Lazy load các trang phụ phía khách hàng
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
@@ -34,7 +35,6 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const FAQPage = lazy(() => import('./pages/FAQPage'));
 
 // Lazy load toàn bộ khu vực Admin (tách recharts, xlsx khỏi bundle khách hàng)
-import ProtectedRoute from './admin/components/ProtectedRoute';
 const AdminLayout = lazy(() => import('./admin/layouts/AdminLayout'));
 const DashboardPage = lazy(() => import('./admin/pages/DashboardPage'));
 const ProductListPage = lazy(() => import('./admin/pages/products/ProductListPage'));

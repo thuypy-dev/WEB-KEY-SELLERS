@@ -20,27 +20,24 @@ import { GoogleLoginDto } from '../dto/google-login.dto';
 export class AuthController {
     constructor(private readonly authService: AuthService) { }
 
-    // private readonly cookieOptions = {
-    //     httpOnly: true, 
-    //     sameSite: 'lax' as const, // 'lax' là giá trị chuẩn cho sameSite
-    //     // maxAge: 30 ngày (tính bằng mili-giây)
-    //     maxAge: 30 * 24 * 60 * 60 * 1000 
-    // };
+    private getRefreshCookieOptions() {
+        return {
+            httpOnly: true, // cấm JS đọc, tránh hacker trộm token bằng mã độc (XSS)
+            sameSite: 'lax' as const, // hạn chế gửi chéo tránh web lạ gửi lệnh mạo danh
+            secure: process.env.NODE_ENV === 'production', // chỉ gửi qua HTTPS ở production
+            maxAge: 30 * 24 * 60 * 60 * 1000, // tự hủy token (30 ngày)
+        };
+    }
 
     @Post('signup')
-    @Throttle({ default: { limit: 5, ttl: 60000 } }) // Giới hạn 3 request mỗi 60 giây // đang teset nên để 100 nhó
+    @Throttle({ default: { limit: 5, ttl: 60000 } }) // Giới hạn 5 request mỗi 60 giây
     @HttpCode(HttpStatus.CREATED) // 201
     async signup(@Body() dto: SignupDto,
         @Res({ passthrough: true }) res: express.Response) {
 
         const data = await this.authService.signup(dto);
 
-        res.cookie('refreshToken', data.refreshToken, {
-            httpOnly: true, // cấm Js đọc, tránh hacker trộm token bằng mã độc (XSS)
-            sameSite: 'lax', // hạn chế gửi chéo tránh web lạ gửi lệnh mạo danh
-            //secure : true, // chỉ dùng https, tránh mitm
-            maxAge: 30 * 24 * 60 * 60 * 1000, // tự hủy token (30 ngày)
-        });
+        res.cookie('refreshToken', data.refreshToken, this.getRefreshCookieOptions());
         return {
             accessToken: data.accessToken,
             user: data['user'] // Trick để lấy user nếu có
@@ -48,7 +45,7 @@ export class AuthController {
     }
 
     @Post('login')
-    @Throttle({ default: { limit: 5, ttl: 60000 } }) // Giới hạn 20 request mỗi 60 giây // đang teset để 100
+    @Throttle({ default: { limit: 5, ttl: 60000 } }) // Giới hạn 5 request mỗi 60 giây
     @HttpCode(HttpStatus.OK) //200
     async login(
         @Body() dto: LoginDto,
@@ -56,11 +53,7 @@ export class AuthController {
     ) {
 
         const { accessToken, refreshToken, user } = await this.authService.login(dto);
-        res.cookie('refreshToken', refreshToken, {
-            httpOnly: true,
-            sameSite: 'lax',
-            maxAge: 30 * 24 * 60 * 60 * 1000,
-        });
+        res.cookie('refreshToken', refreshToken, this.getRefreshCookieOptions());
         return {
             accessToken,
             user
@@ -75,11 +68,7 @@ export class AuthController {
         @Res({ passthrough: true }) res: express.Response
     ) {
         const { accessToken, refreshToken, user } = await this.authService.googleLogin(dto.credential, dto.accessToken);
-        res.cookie('refreshToken', refreshToken, {
-            httpOnly: true,
-            sameSite: 'lax',
-            maxAge: 30 * 24 * 60 * 60 * 1000,
-        });
+        res.cookie('refreshToken', refreshToken, this.getRefreshCookieOptions());
         return {
             accessToken,
             user
@@ -99,7 +88,8 @@ export class AuthController {
         // Xóa Cookie
         res.clearCookie('refreshToken', {
             httpOnly: true,
-            sameSite: 'lax'
+            sameSite: 'lax',
+            secure: process.env.NODE_ENV === 'production',
         });
 
         return {
@@ -118,12 +108,7 @@ export class AuthController {
             throw new UnauthorizedException('Access Denied (Missing JTI)');
         }
         const { accessToken, refreshToken } = await this.authService.refreshToken(userId, role, oldJti);
-        res.cookie('refreshToken', refreshToken, {
-            httpOnly: true,
-            sameSite: 'lax',
-            //secure : true,
-            maxAge: 30 * 24 * 60 * 60 * 1000
-        });
+        res.cookie('refreshToken', refreshToken, this.getRefreshCookieOptions());
         return { accessToken };
 
     }

@@ -39,7 +39,7 @@ export class RefreshTokenStrategy extends PassportStrategy (Strategy, 'jwt-refre
         const userid = payload.sub; 
         const isValid = await this.authService.checkRefreshTokeisValid(userid, refresToken);
         if(!isValid) {
-            return new UnauthorizedException('RefreshToken không hợp lệ');
+            throw new UnauthorizedException('RefreshToken không hợp lệ');
         }
         return {
             userId : payload.sub,

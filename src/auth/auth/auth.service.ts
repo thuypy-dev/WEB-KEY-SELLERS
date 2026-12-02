@@ -13,6 +13,7 @@ import { ForgotPasswordDto } from '../dto/forgot-password.dto';
 import { ResetPasswordDto } from '../dto/reset-password.dto';
 import { MailService } from '../../mail/mail.service';
 import { OAuth2Client } from 'google-auth-library';
+import { randomBytes, randomInt } from 'crypto';
 
 @Injectable()
 export class AuthService {
@@ -127,7 +128,7 @@ export class AuthService {
         });
 
         if (!user) {
-            const randomPassword = await argon2.hash(Math.random().toString(36).slice(-10) + '!@#Google2026');
+            const randomPassword = await argon2.hash(randomBytes(24).toString('hex'));
             user = await this.prisma.user.create({
                 data: {
                     email,
@@ -277,8 +278,8 @@ export class AuthService {
             };
         }
 
-        // Sinh mã OTP 6 số ngẫu nhiên (100000 - 999999)
-        const otp = Math.floor(100000 + Math.random() * 900000).toString();
+        // Sinh mã OTP 6 số ngẫu nhiên chuẩn mật mã (100000 - 999999)
+        const otp = randomInt(100000, 1000000).toString();
         const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 phút
 
         // Xóa các OTP cũ của email này
