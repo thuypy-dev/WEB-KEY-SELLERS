@@ -10,7 +10,6 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
 import axiosClient from '../../../store/axiosClient';
 
 // --- TIỆN ÍCH FORMAT ---
@@ -84,7 +83,7 @@ const OrderListPage = () => {
     try {
       const res = await axiosClient.get(`/admin/orders/${id}`);
       setSelectedOrder(res);
-    } catch (error) {
+    } catch {
       alert('Không thể tải chi tiết đơn hàng');
     }
   };

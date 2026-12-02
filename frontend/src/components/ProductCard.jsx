@@ -6,11 +6,6 @@ import useAuthStore from '../store/useAuthStore';
 import useLanguageStore from '../store/useLanguageStore';
 import axiosClient from '../store/axiosClient';
 
-const formatCurrency = (amount) =>
-  new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(
-    amount,
-  );
-
 const ProductCard = ({ product }) => {
   const addToCart = useCartStore((state) => state.addToCart);
   const user = useAuthStore((state) => state.user);

@@ -15,7 +15,6 @@ import {
   Sparkles,
   Home,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
 import useAuthStore from '../../store/useAuthStore';
 import useLanguageStore from '../../store/useLanguageStore';
 import axiosClient from '../../store/axiosClient';

@@ -17,6 +17,7 @@ import {
   RefreshCw,
   Loader2,
 } from 'lucide-react';
+// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import { useGoogleLogin } from '@react-oauth/google';
 import useAuthStore from '../store/useAuthStore';

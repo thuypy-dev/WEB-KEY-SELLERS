@@ -77,7 +77,7 @@ const SettingsPage = () => {
     try {
       await axiosClient.patch('/admin/settings', config);
       alert('Đã lưu cấu hình hệ thống!');
-    } catch (error) {
+    } catch {
       alert('Lỗi lưu cấu hình.');
     } finally {
       setLoading(false);

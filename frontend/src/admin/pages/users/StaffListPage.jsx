@@ -72,7 +72,7 @@ const StaffListPage = () => {
         try {
             const res = await axiosClient.get(`/admin/users/${id}`);
             setSelectedUser(res);
-        } catch (error) {
+        } catch {
             alert("Lỗi tải chi tiết");
         }
     };

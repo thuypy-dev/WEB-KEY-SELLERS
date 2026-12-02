@@ -30,7 +30,7 @@ const ProductDetail = () => {
   const { id, slug } = useParams();
   const currentParam = slug || id;
   const navigate = useNavigate();
-  const { t, translateCategory, translateProductName, formatPrice } = useLanguageStore();
+  const { t, translateCategory, translateProductName } = useLanguageStore();
 
   // Store
   const addToCart = useCartStore((state) => state.addToCart);

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronLeft,
@@ -161,16 +162,16 @@ const Banner = () => {
   const [current, setCurrent] = useState(0);
   const { t } = useLanguageStore();
 
+  const nextSlide = () => {
+    setCurrent((prev) => (prev === SLIDES.length - 1 ? 0 : prev + 1));
+  };
+
   useEffect(() => {
     const timer = setInterval(() => {
       nextSlide();
     }, 8000);
     return () => clearInterval(timer);
   }, [current]);
-
-  const nextSlide = () => {
-    setCurrent((prev) => (prev === SLIDES.length - 1 ? 0 : prev + 1));
-  };
 
   const prevSlide = () => {
     setCurrent((prev) => (prev === 0 ? SLIDES.length - 1 : prev - 1));

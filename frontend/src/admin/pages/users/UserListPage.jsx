@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Search, Eye, Users, User, DollarSign, ShoppingBag, ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion } from 'framer-motion';
 import axiosClient from '../../../store/axiosClient';
 
 // Format tiền & Ngày
@@ -64,7 +63,7 @@ const UserListPage = () => {
         try {
             const res = await axiosClient.get(`/admin/users/${id}`);
             setSelectedUser(res);
-        } catch (error) {
+        } catch {
             alert("Lỗi tải chi tiết");
         }
     };

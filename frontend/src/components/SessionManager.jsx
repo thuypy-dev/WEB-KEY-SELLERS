@@ -5,7 +5,7 @@ import useAuthStore from '../store/useAuthStore';
 import axiosClient from '../store/axiosClient';
 
 const SessionManager = () => {
-  const { isAuthenticated, logout, user, checkAuth } = useAuthStore();
+  const { isAuthenticated, logout, checkAuth } = useAuthStore();
   const navigate = useNavigate();
 
   const [showModal, setShowModal] = useState(false);
@@ -21,11 +21,9 @@ const SessionManager = () => {
   const logoutTimerRef = useRef(null);
 
   // Hàm reset lại đồng hồ đếm ngược
-  const resetTimers = () => {
+  const setupTimers = () => {
     if (timerRef.current) clearTimeout(timerRef.current);
     if (logoutTimerRef.current) clearTimeout(logoutTimerRef.current);
-
-    setShowModal(false);
 
     // 1. Hẹn giờ hiện thông báo
     timerRef.current = setTimeout(() => {
@@ -39,13 +37,20 @@ const SessionManager = () => {
     }, TIMEOUT_DURATION);
   };
 
+  const resetTimers = () => {
+    setShowModal(false);
+    setupTimers();
+  };
+
   // Hàm xử lý Logout bắt buộc
   const handleForceLogout = async () => {
     setShowModal(false);
     // Gọi API logout để hủy token trên server
     try {
       await axiosClient.post('/auth/logout');
-    } catch (e) {}
+    } catch {
+      // Bỏ qua lỗi mạng khi logout
+    }
 
     logout(); // Xóa client
     navigate('/login');
@@ -70,14 +75,13 @@ const SessionManager = () => {
   // Effect: Chạy khi trạng thái đăng nhập thay đổi
   useEffect(() => {
     if (isAuthenticated) {
-      resetTimers();
+      setupTimers();
       // Đồng bộ thông tin user mới nhất từ backend (role, fullName, balance...)
       checkAuth?.();
     } else {
       // Nếu chưa đăng nhập thì xóa hết timer
       if (timerRef.current) clearTimeout(timerRef.current);
       if (logoutTimerRef.current) clearTimeout(logoutTimerRef.current);
-      setShowModal(false);
     }
 
     // Cleanup khi component bị hủy

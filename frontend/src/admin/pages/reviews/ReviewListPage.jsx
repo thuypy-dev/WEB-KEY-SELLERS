@@ -19,9 +19,8 @@ import {
   Award,
   Zap,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import axiosClient from '../../../store/axiosClient';
-import useLanguageStore from '../../../store/useLanguageStore';
 
 // Mẫu câu trả lời nhanh (Quick Templates) phong cách Raveno
 const REPLY_TEMPLATES = [
@@ -67,7 +66,6 @@ const getInitials = (name = '') => {
 };
 
 const ReviewListPage = () => {
-  const { t } = useLanguageStore();
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedReviewId, setSelectedReviewId] = useState(null);
@@ -157,7 +155,7 @@ const ReviewListPage = () => {
         const remaining = reviews.filter((r) => r.id !== id);
         setSelectedReviewId(remaining.length > 0 ? remaining[0].id : null);
       }
-    } catch (error) {
+    } catch {
       alert('Lỗi khi xóa đánh giá');
     }
   };

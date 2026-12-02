@@ -10,7 +10,6 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
 import axiosClient from '../../../store/axiosClient';
 
 const CategoryListPage = () => {

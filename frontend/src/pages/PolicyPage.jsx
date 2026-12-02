@@ -11,20 +11,16 @@ import {
   RefreshCw,
 } from 'lucide-react';
 
-const PolicyPage = () => {
-  const { type } = useParams();
-
-  // Component con: Thẻ nội dung thống nhất (Đã nâng cấp)
-  const PolicySection = ({
-    number,
-    title,
-    icon,
-    children,
-    colorClass = 'text-vtv-green',
-    isWarning = false,
-  }) => (
-    <div
-      className={`
+// Component con: Thẻ nội dung thống nhất
+const PolicySection = ({
+  number,
+  title,
+  children,
+  colorClass = 'text-vtv-green',
+  isWarning = false,
+}) => (
+  <div
+    className={`
         border rounded-xl p-6 transition-all duration-300
         ${
           isWarning
@@ -32,27 +28,30 @@ const PolicyPage = () => {
             : 'bg-slate-800/40 border-slate-700 hover:bg-slate-800/60 hover:border-slate-600'
         } // Style thường
     `}
+  >
+    <h3
+      className={`text-lg font-bold mb-4 flex items-center gap-3 ${isWarning ? 'text-red-400' : 'text-white'}`}
     >
-      <h3
-        className={`text-lg font-bold mb-4 flex items-center gap-3 ${isWarning ? 'text-red-400' : 'text-white'}`}
-      >
-        <span
-          className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-sm shadow-sm
+      <span
+        className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-sm shadow-sm
                 ${isWarning ? 'bg-red-500 text-white' : 'bg-slate-700 ' + colorClass}
             `}
-        >
-          {number}
-        </span>
-        {title}
-      </h3>
-      {/* Nội dung bên trong: Nếu là Warning thì dùng màu trắng sáng (text-gray-100) để dễ đọc nhất */}
-      <div
-        className={`pl-11 leading-relaxed text-sm md:text-base space-y-2 ${isWarning ? 'text-gray-100' : 'text-gray-300'}`}
       >
-        {children}
-      </div>
+        {number}
+      </span>
+      {title}
+    </h3>
+    {/* Nội dung bên trong: Nếu là Warning thì dùng màu trắng sáng (text-gray-100) để dễ đọc nhất */}
+    <div
+      className={`pl-11 leading-relaxed text-sm md:text-base space-y-2 ${isWarning ? 'text-gray-100' : 'text-gray-300'}`}
+    >
+      {children}
     </div>
-  );
+  </div>
+);
+
+const PolicyPage = () => {
+  const { type } = useParams();
 
   const contentMap = {
     warranty: {

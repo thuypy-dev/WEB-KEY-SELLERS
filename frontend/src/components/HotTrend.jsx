@@ -7,7 +7,7 @@ import React, {
 } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ShoppingCart, Zap } from 'lucide-react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useMotionValue, useSpring } from 'framer-motion';
 import useCartStore from '../store/useCartStore';
 import useAuthStore from '../store/useAuthStore';
 import useLanguageStore from '../store/useLanguageStore';
@@ -173,12 +173,7 @@ const HotTrend = ({ products }) => {
 
   const hotProducts = useMemo(() => {
     const filtered = products.filter((p) => p.isHot === true);
-    const shuffled = [...filtered];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
+    return [...filtered].sort((a, b) => ((a.id * 2654435761) % 97) - ((b.id * 2654435761) % 97));
   }, [products]);
 
   const totalItems = hotProducts.length;

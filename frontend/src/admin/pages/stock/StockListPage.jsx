@@ -384,7 +384,7 @@ const ImportStockModal = ({ onClose, onSuccess }) => {
 
         // Reset input file để chọn lại được file cũ nếu muốn
         e.target.value = null;
-      } catch (error) {
+      } catch {
         alert('Lỗi đọc file Excel.');
         setInputMode('MANUAL');
       }

@@ -82,7 +82,7 @@ const ChatWidget = () => {
             setMessages(historyMessages);
           }
           return;
-        } catch (err) {
+        } catch {
           console.warn('Session expired or not found, creating new one...');
         }
       }
