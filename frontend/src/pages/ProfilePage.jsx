@@ -11,6 +11,8 @@ import {
   XCircle,
   Save,
   ChevronRight,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import axiosClient from '../store/axiosClient';
 import useAuthStore from '../store/useAuthStore';
@@ -26,6 +28,30 @@ const formatDate = (dateString) =>
     month: '2-digit',
     year: 'numeric',
   });
+
+const PasswordField = ({ label, value, onChange, show, onToggle }) => (
+  <div>
+    <label className="block text-sm text-gray-400 mb-1">{label}</label>
+    <div className="relative">
+      <input
+        type={show ? 'text' : 'password'}
+        value={value}
+        onChange={onChange}
+        className="w-full bg-slate-950 border border-slate-700 rounded-xl py-2.5 pl-4 pr-11 text-white focus:border-vtv-green outline-none transition"
+        placeholder="••••••••"
+      />
+      <button
+        type="button"
+        onClick={onToggle}
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 rounded transition cursor-pointer"
+        title={show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+        aria-label={show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+      >
+        {show ? <EyeOff size={18} /> : <Eye size={18} />}
+      </button>
+    </div>
+  </div>
+);
 
 const ProfilePage = () => {
   const navigate = useNavigate();
@@ -64,6 +90,15 @@ const ProfilePage = () => {
     newPassword: '',
     confirmPassword: '',
   });
+  const [showPasswords, setShowPasswords] = useState({
+    current: false,
+    new: false,
+    confirm: false,
+  });
+
+  const togglePasswordVisibility = (field) => {
+    setShowPasswords((prev) => ({ ...prev, [field]: !prev[field] }));
+  };
 
   // 1. Fetch dữ liệu đơn hàng (API CHUẨN)
   useEffect(() => {
@@ -378,55 +413,40 @@ const ProfilePage = () => {
               <Lock size={20} className="text-red-400" /> Đổi mật khẩu
             </h3>
             <form onSubmit={handleChangePassword} className="space-y-4">
-              <div>
-                <label className="block text-sm text-gray-400 mb-1">
-                  Mật khẩu hiện tại
-                </label>
-                <input
-                  type="password"
-                  value={passData.currentPassword}
+              <PasswordField
+                label="Mật khẩu hiện tại"
+                value={passData.currentPassword}
+                onChange={(e) =>
+                  setPassData({
+                    ...passData,
+                    currentPassword: e.target.value,
+                  })
+                }
+                show={showPasswords.current}
+                onToggle={() => togglePasswordVisibility('current')}
+              />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <PasswordField
+                  label="Mật khẩu mới"
+                  value={passData.newPassword}
+                  onChange={(e) =>
+                    setPassData({ ...passData, newPassword: e.target.value })
+                  }
+                  show={showPasswords.new}
+                  onToggle={() => togglePasswordVisibility('new')}
+                />
+                <PasswordField
+                  label="Xác nhận mật khẩu mới"
+                  value={passData.confirmPassword}
                   onChange={(e) =>
                     setPassData({
                       ...passData,
-                      currentPassword: e.target.value,
+                      confirmPassword: e.target.value,
                     })
                   }
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-4 text-white focus:border-vtv-green outline-none transition"
-                  placeholder="••••••••"
+                  show={showPasswords.confirm}
+                  onToggle={() => togglePasswordVisibility('confirm')}
                 />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm text-gray-400 mb-1">
-                    Mật khẩu mới
-                  </label>
-                  <input
-                    type="password"
-                    value={passData.newPassword}
-                    onChange={(e) =>
-                      setPassData({ ...passData, newPassword: e.target.value })
-                    }
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-4 text-white focus:border-vtv-green outline-none transition"
-                    placeholder="••••••••"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm text-gray-400 mb-1">
-                    Xác nhận mật khẩu mới
-                  </label>
-                  <input
-                    type="password"
-                    value={passData.confirmPassword}
-                    onChange={(e) =>
-                      setPassData({
-                        ...passData,
-                        confirmPassword: e.target.value,
-                      })
-                    }
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-4 text-white focus:border-vtv-green outline-none transition"
-                    placeholder="••••••••"
-                  />
-                </div>
               </div>
               <div className="flex justify-end mt-4">
                 <button
