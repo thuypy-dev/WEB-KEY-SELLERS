@@ -202,8 +202,8 @@ const ChatWidget = () => {
     };
 
     return (
-      <div className="min-w-[160px] w-[160px] bg-slate-800 rounded-xl border border-slate-700 overflow-hidden flex flex-col shadow-lg mr-3 snap-start">
-        <div className="h-24 w-full bg-slate-900 relative">
+      <div className="min-w-[160px] w-[160px] bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col shadow-md mr-3 snap-start">
+        <div className="h-24 w-full bg-slate-100 dark:bg-slate-900 relative">
           <img
             src={product.thumbnail || 'https://via.placeholder.com/150'}
             alt={product.name}
@@ -211,11 +211,11 @@ const ChatWidget = () => {
           />
         </div>
         <div className="p-2 flex flex-col flex-1">
-          <h4 className="text-white text-xs font-bold line-clamp-2 mb-1">
+          <h4 className="text-slate-900 dark:text-white text-xs font-bold line-clamp-2 mb-1">
             {product.name}
           </h4>
           <div className="mt-auto">
-            <p className="text-vtv-green text-xs font-bold">
+            <p className="text-emerald-600 dark:text-vtv-green text-xs font-bold">
               {product.variants?.[0]?.price?.toLocaleString()
                 ? `${product.variants[0].price.toLocaleString()}đ`
                 : 'Hết hàng'}
@@ -223,7 +223,7 @@ const ChatWidget = () => {
             <div className="mt-2 flex items-center gap-1.5 w-full">
               <Link
                 to={`/product/${product.slug || product.id}`}
-                className="flex-1 text-center bg-white/10 hover:bg-white/20 text-white text-[10px] font-semibold py-1.5 rounded transition"
+                className="flex-1 text-center bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white text-[10px] font-semibold py-1.5 rounded transition"
               >
                 Xem
               </Link>
@@ -270,32 +270,32 @@ const ChatWidget = () => {
                 fixed inset-x-3 bottom-20 max-h-[calc(100vh-6rem)] h-[75vh] 
                 sm:static sm:inset-auto
                 ${isExpanded ? 'sm:w-[800px] sm:h-[85vh]' : 'sm:w-[420px] sm:h-[600px]'}
-                bg-vtv-card border border-slate-700 
+                bg-white dark:bg-vtv-card border border-slate-200 dark:border-slate-700 
                 rounded-2xl shadow-2xl flex flex-col overflow-hidden 
                 transition-all duration-300 ease-out origin-bottom-right
                 ${isOpen ? 'opacity-100 scale-100 translate-y-0 sm:translate-x-0' : 'opacity-0 scale-90 translate-y-4 sm:translate-x-10 pointer-events-none absolute'}
             `}
         >
           {/* Header */}
-          <div className="bg-vtv-dark/95 backdrop-blur-md p-4 border-b border-vtv-green/30 flex justify-between items-center shadow-md">
+          <div className="bg-slate-50/95 dark:bg-vtv-dark/95 backdrop-blur-md p-4 border-b border-slate-200 dark:border-vtv-green/30 flex justify-between items-center shadow-sm">
             <div className="flex items-center space-x-3">
               <div className="relative">
-                <div className="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center border border-vtv-green/50 overflow-hidden">
+                <div className="w-10 h-10 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center border border-emerald-500/40 dark:border-vtv-green/50 overflow-hidden">
                   <img
                     src="/Fairy.gif"
                     alt="AI Avatar"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="absolute bottom-0 right-0 w-3 h-3 bg-vtv-green rounded-full border-2 border-vtv-dark animate-pulse"></div>
+                <div className="absolute bottom-0 right-0 w-3 h-3 bg-vtv-green rounded-full border-2 border-white dark:border-vtv-dark animate-pulse"></div>
               </div>
               <div>
-                <h3 className="font-bold text-white text-base">
+                <h3 className="font-bold text-slate-900 dark:text-white text-base">
                   Trợ Lý AI - FAIRY
                 </h3>
                 <div className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-vtv-green animate-pulse"></span>
-                  <p className="text-xs text-gray-300 font-medium">
+                  <p className="text-xs text-slate-500 dark:text-gray-300 font-medium">
                     Sẵn sàng hỗ trợ
                   </p>
                 </div>
@@ -306,21 +306,21 @@ const ChatWidget = () => {
               <button
                 onClick={() => setIsExpanded(!isExpanded)}
                 title={isExpanded ? 'Thu nhỏ' : 'Phóng to'}
-                className="text-gray-400 hover:text-vtv-green hover:bg-slate-800 rounded-full p-2 transition-colors"
+                className="text-slate-500 dark:text-gray-400 hover:text-emerald-600 dark:hover:text-vtv-green hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded-full p-2 transition-colors"
               >
                 {isExpanded ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
               </button>
               <button
                 onClick={() => handleResetSession(true)}
                 title="Tạo cuộc trò chuyện mới"
-                className="text-gray-400 hover:text-vtv-green hover:bg-slate-800 rounded-full p-2 transition-colors"
+                className="text-slate-500 dark:text-gray-400 hover:text-emerald-600 dark:hover:text-vtv-green hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded-full p-2 transition-colors"
               >
                 <RefreshCcw size={18} />
               </button>
 
               <button
                 onClick={() => setIsOpen(false)}
-                className="text-gray-400 hover:text-white hover:bg-slate-800 rounded-full p-2 transition-colors"
+                className="text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded-full p-2 transition-colors"
               >
                 <X size={20} />
               </button>
@@ -328,7 +328,7 @@ const ChatWidget = () => {
           </div>
 
           {/* List tin nhắn */}
-          <div className="flex-1 p-4 overflow-y-auto bg-[#0B1221] flex flex-col space-y-4 custom-scrollbar">
+          <div className="flex-1 p-4 overflow-y-auto bg-slate-50 dark:bg-[#0B1221] flex flex-col space-y-4 custom-scrollbar">
             {messages.map((msg, index) => {
               const isUser = msg.sender === 'user';
               return (
@@ -340,7 +340,7 @@ const ChatWidget = () => {
                     className={`max-w-[85%] p-3 rounded-2xl text-sm shadow-sm ${
                       isUser
                         ? 'bg-vtv-green text-black font-medium rounded-tr-none'
-                        : 'bg-slate-700 text-gray-100 rounded-tl-none border border-slate-600'
+                        : 'bg-white dark:bg-slate-700 text-slate-800 dark:text-gray-100 rounded-tl-none border border-slate-200 dark:border-slate-600'
                     }`}
                   >
                     <p className="leading-relaxed whitespace-pre-wrap">
@@ -351,8 +351,8 @@ const ChatWidget = () => {
                   {!isUser && msg.products && msg.products.length > 0 && (
                     <div className="mt-3 w-full max-w-[95%]">
                       <div className="flex items-center gap-2 mb-2">
-                        <ShoppingBag size={12} className="text-vtv-green" />
-                        <span className="text-[10px] text-gray-400 uppercase font-bold">
+                        <ShoppingBag size={12} className="text-emerald-600 dark:text-vtv-green" />
+                        <span className="text-[10px] text-slate-500 dark:text-gray-400 uppercase font-bold">
                           Gợi ý cho bạn
                         </span>
                       </div>
@@ -365,7 +365,7 @@ const ChatWidget = () => {
                   )}
 
                   <span
-                    className={`text-[10px] mt-1 ${isUser ? 'text-gray-500 mr-1' : 'text-gray-500 ml-1'}`}
+                    className={`text-[10px] mt-1 ${isUser ? 'text-slate-400 dark:text-gray-500 mr-1' : 'text-slate-400 dark:text-gray-500 ml-1'}`}
                   >
                     {msg.timestamp
                       ? new Date(msg.timestamp).toLocaleTimeString([], {
@@ -380,9 +380,9 @@ const ChatWidget = () => {
 
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-slate-700 p-3 rounded-2xl rounded-tl-none flex items-center space-x-2 border border-slate-600">
-                  <Loader2 size={16} className="animate-spin text-vtv-green" />
-                  <span className="text-gray-400 text-xs">{loadingText}</span>
+                <div className="bg-white dark:bg-slate-700 p-3 rounded-2xl rounded-tl-none flex items-center space-x-2 border border-slate-200 dark:border-slate-600">
+                  <Loader2 size={16} className="animate-spin text-emerald-600 dark:text-vtv-green" />
+                  <span className="text-slate-500 dark:text-gray-400 text-xs">{loadingText}</span>
                 </div>
               </div>
             )}
@@ -392,14 +392,14 @@ const ChatWidget = () => {
           {/* Input Area */}
           <form
             onSubmit={handleSendMessage}
-            className="p-3 bg-vtv-card border-t border-slate-700 flex items-center space-x-2"
+            className="p-3 bg-white dark:bg-vtv-card border-t border-slate-200 dark:border-slate-700 flex items-center space-x-2"
           >
             <input
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Hỏi về sản phẩm..."
-              className="flex-1 bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-vtv-green focus:ring-1 focus:ring-vtv-green transition placeholder-gray-500"
+              className="flex-1 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-vtv-green focus:ring-1 focus:ring-vtv-green transition placeholder-slate-400 dark:placeholder-gray-500"
               disabled={isLoading}
             />
             <button
@@ -407,7 +407,7 @@ const ChatWidget = () => {
               disabled={isLoading || !inputValue.trim()}
               className={`p-3 rounded-xl transition-all shadow-lg flex-shrink-0 flex items-center justify-center ${
                 isLoading || !inputValue.trim()
-                  ? 'bg-slate-800 text-gray-500 cursor-not-allowed'
+                  ? 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-gray-500 cursor-not-allowed'
                   : 'bg-vtv-green text-black hover:bg-green-400'
               }`}
             >
@@ -419,8 +419,8 @@ const ChatWidget = () => {
             </button>
           </form>
 
-          <div className="bg-vtv-card py-1 text-center border-t border-slate-800">
-            <p className="text-[10px] text-gray-500">
+          <div className="bg-slate-50 dark:bg-vtv-card py-1 text-center border-t border-slate-200 dark:border-slate-800">
+            <p className="text-[10px] text-slate-500 dark:text-gray-500">
               Powered by PDT AI System
             </p>
           </div>
