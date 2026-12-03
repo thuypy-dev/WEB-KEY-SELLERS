@@ -98,7 +98,7 @@ export const translations = {
     refundPolicy: 'Chính sách hoàn tiền',
     connectWithUs: 'Kết nối với chúng tôi',
     supportHotline: 'Hotline hỗ trợ 24/7:',
-    allRightsReserved: 'Bản quyền thuộc về PDTKey. Tất cả các quyền được bảo lưu.',
+    allRightsReserved: 'Tất cả các quyền được bảo lưu.',
 
     // --- Admin Sidebar & Header ---
     adminSearchPlaceholder: 'Tìm đơn hàng, sản phẩm, email...',
@@ -239,7 +239,7 @@ export const translations = {
     refundPolicy: 'Refund Policy',
     connectWithUs: 'Connect With Us',
     supportHotline: '24/7 Hotline Support:',
-    allRightsReserved: 'Copyright © PDTKey. All rights reserved.',
+    allRightsReserved: 'All rights reserved.',
 
     // --- Admin Sidebar & Header ---
     adminSearchPlaceholder: 'Search orders, products, email...',

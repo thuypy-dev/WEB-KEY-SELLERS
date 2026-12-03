@@ -35,7 +35,7 @@ const ContactPage = () => {
                   <p className="text-xs text-gray-500 font-bold uppercase mb-1">
                     Hotline
                   </p>
-                  <p className="text-white font-medium">078829507</p>
+                  <p className="text-white font-medium">0788829507</p>
                 </div>
               </li>
               <li className="flex items-center gap-4">

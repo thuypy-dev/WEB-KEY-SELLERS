@@ -19,148 +19,200 @@ const SLIDES = [
   {
     id: 1,
     title: 'Spotify Premium',
-    subtitle: 'NGHE NHẠC KHÔNG GIỚI HẠN',
-    desc: 'Nâng cấp chính chủ, bảo hành trọn đời. Tận hưởng âm nhạc chất lượng cao không quảng cáo.',
-    price: 'Chỉ từ 35k/tháng',
-    color: 'from-green-900 via-green-950 to-black',
-    highlightColor: 'text-green-400',
-    btnColor: 'bg-green-500 hover:bg-green-400 text-black shadow-green-500/50',
+    subtitle: { vi: 'NGHE NHẠC KHÔNG GIỚI HẠN', en: 'UNLIMITED MUSIC STREAMING' },
+    desc: {
+      vi: 'Nâng cấp chính chủ, bảo hành trọn đời. Tận hưởng âm nhạc chất lượng cao không quảng cáo.',
+      en: 'Official account upgrade with lifetime warranty. Enjoy high-quality ad-free music.',
+    },
+    price: { vi: 'Chỉ từ 35k/tháng', en: 'From 35k VND/mo' },
+    color: 'from-emerald-950 via-green-950 to-black',
+    highlightColor: 'text-emerald-200',
+    btnColor: 'bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-emerald-500/40',
     image:
       'https://res.cloudinary.com/diap7lvcv/image/upload/v1766673506/spotify_qe10by.png',
     url: '/product/spotify-premium',
-    features: ['Không quảng cáo', 'Nghe Offline', 'Âm thanh 320kbps'],
+    features: {
+      vi: ['Không quảng cáo', 'Nghe Offline', 'Âm thanh 320kbps'],
+      en: ['Ad-free', 'Offline listening', '320kbps Audio'],
+    },
   },
   // 2. Netflix
   {
     id: 2,
     title: 'Netflix Ultra HD',
-    subtitle: 'RẠP PHIM TẠI GIA',
-    desc: 'Xem phim 4K HDR sắc nét. Tài khoản dùng riêng, không chung đụng, hỗ trợ mọi thiết bị.',
-    price: 'Giảm 67% hôm nay',
-    color: 'from-red-900 via-red-950 to-black',
-    highlightColor: 'text-red-500',
+    subtitle: { vi: 'RẠP PHIM TẠI GIA', en: 'HOME CINEMA EXPERIENCE' },
+    desc: {
+      vi: 'Xem phim 4K HDR sắc nét. Tài khoản dùng riêng, không chung đụng, hỗ trợ mọi thiết bị.',
+      en: 'Crisp 4K HDR streaming. Private profile, no sharing conflicts, works on all devices.',
+    },
+    price: { vi: 'Giảm 67% hôm nay', en: '67% Off Today' },
+    color: 'from-red-950 via-rose-950 to-black',
+    highlightColor: 'text-red-300',
     btnColor: 'bg-red-600 hover:bg-red-500 text-white shadow-red-600/50',
     image:
       'https://res.cloudinary.com/diap7lvcv/image/upload/v1767000120/netflixpremium_uwk2y5.webp',
     url: '/product/netflix-premium',
-    features: ['Chất lượng 4K HDR', 'Profile riêng', 'Việt Sub chuẩn'],
+    features: {
+      vi: ['Chất lượng 4K HDR', 'Profile riêng', 'Việt Sub chuẩn'],
+      en: ['4K HDR Quality', 'Private Profile', 'Full Subtitles'],
+    },
   },
   // 3. ChatGPT
   {
     id: 3,
     title: 'ChatGPT Plus (GPT-4o)',
-    subtitle: 'TRỢ LÝ AI SỐ 1 THẾ GIỚI',
-    desc: 'Mở khóa sức mạnh GPT-4o, DALL-E 3. Tăng tốc công việc của bạn gấp 10 lần với AI.',
-    price: 'Chỉ 140k/tháng',
-    color: 'from-emerald-900 via-teal-900 to-black',
-    highlightColor: 'text-teal-400',
-    btnColor: 'bg-teal-500 hover:bg-teal-400 text-black shadow-teal-500/50',
+    subtitle: { vi: 'TRỢ LÝ AI SỐ 1 THẾ GIỚI', en: '#1 AI ASSISTANT WORLDWIDE' },
+    desc: {
+      vi: 'Mở khóa sức mạnh GPT-4o, DALL-E 3. Tăng tốc công việc của bạn gấp 10 lần với AI.',
+      en: 'Unlock GPT-4o and DALL-E 3. Boost your daily productivity 10x with AI.',
+    },
+    price: { vi: 'Chỉ 140k/tháng', en: 'Only 140k VND/mo' },
+    color: 'from-emerald-950 via-teal-950 to-black',
+    highlightColor: 'text-teal-200',
+    btnColor: 'bg-teal-400 hover:bg-teal-300 text-slate-950 shadow-teal-500/50',
     image:
       'https://res.cloudinary.com/diap7lvcv/image/upload/v1766673043/vtv-key-products/qbrup4dilo4zppo9dnuz.png',
     url: '/product/chatgpt-plus',
-    features: ['Model GPT-4o', 'Vẽ tranh DALL-E 3', 'Phân tích dữ liệu'],
+    features: {
+      vi: ['Model GPT-4o', 'Vẽ tranh DALL-E 3', 'Phân tích dữ liệu'],
+      en: ['GPT-4o Model', 'DALL-E 3 Image Gen', 'Data Analysis'],
+    },
   },
   // 4. Office 365
   {
     id: 4,
     title: 'Office 365 Family',
-    subtitle: 'GIẢI PHÁP VĂN PHÒNG',
-    desc: 'Full bộ Office bản quyền (Word, Excel, PowerPoint) + 1TB OneDrive lưu trữ an toàn.',
-    price: 'Chỉ 45k/tháng',
-    color: 'from-orange-900 via-red-900 to-black',
-    highlightColor: 'text-orange-400',
+    subtitle: { vi: 'GIẢI PHÁP VĂN PHÒNG', en: 'COMPLETE OFFICE SUITE' },
+    desc: {
+      vi: 'Full bộ Office bản quyền (Word, Excel, PowerPoint) + 1TB OneDrive lưu trữ an toàn.',
+      en: 'Genuine Word, Excel, PowerPoint + 1TB OneDrive cloud storage.',
+    },
+    price: { vi: 'Chỉ 45k/tháng', en: 'Only 45k VND/mo' },
+    color: 'from-orange-950 via-red-950 to-black',
+    highlightColor: 'text-orange-200',
     btnColor:
       'bg-orange-500 hover:bg-orange-400 text-white shadow-orange-500/50',
     image:
       'https://res.cloudinary.com/diap7lvcv/image/upload/v1766673865/familyoffice_yefir8.png',
     url: '/product/office-365',
-    features: ['1TB OneDrive', 'Chia sẻ 5 thiết bị', 'Bản quyền mới nhất'],
+    features: {
+      vi: ['1TB OneDrive', 'Chia sẻ 5 thiết bị', 'Bản quyền mới nhất'],
+      en: ['1TB OneDrive', 'Up to 5 Devices', 'Latest License'],
+    },
   },
   // 5. Windows 11
   {
     id: 5,
     title: 'Windows 11 Pro',
-    subtitle: 'HIỆU SUẤT & BẢO MẬT',
-    desc: 'Hệ điều hành hiện đại nhất. Giao diện mượt mà, bảo mật BitLocker, tối ưu cho Gaming và Work.',
-    price: 'Chỉ 150k/key vĩnh viễn',
-    color: 'from-blue-800 via-sky-900 to-black',
-    highlightColor: 'text-sky-400',
+    subtitle: { vi: 'HIỆU SUẤT & BẢO MẬT', en: 'PERFORMANCE & SECURITY' },
+    desc: {
+      vi: 'Hệ điều hành hiện đại nhất. Giao diện mượt mà, bảo mật BitLocker, tối ưu cho Gaming và Work.',
+      en: 'Modern OS with BitLocker security, smooth UI, optimized for Gaming and Work.',
+    },
+    price: { vi: 'Chỉ 150k/key vĩnh viễn', en: '150k VND / Lifetime Key' },
+    color: 'from-blue-900 via-sky-950 to-black',
+    highlightColor: 'text-sky-200',
     btnColor: 'bg-sky-500 hover:bg-sky-400 text-white shadow-sky-500/50',
     image:
       'https://keyoff.net/wp-content/uploads/2021/10/Key-Windows-11-gia-re.jpg',
     url: '/product/windows-11-pro',
-    features: ['Key vĩnh viễn', 'Update chính hãng', 'Kích hoạt Online'],
+    features: {
+      vi: ['Key vĩnh viễn', 'Update chính hãng', 'Kích hoạt Online'],
+      en: ['Lifetime Key', 'Official Updates', 'Online Activation'],
+    },
   },
   // 6. Envato
   {
     id: 6,
     title: 'Envato Elements',
-    subtitle: 'KHO TÀI NGUYÊN VÔ TẬN',
-    desc: 'Tải xuống không giới hạn hơn 6 triệu tài nguyên: Theme Web, Video Template, Nhạc, Đồ họa 3D.',
-    price: 'Chỉ 150k/tháng',
-    color: 'from-lime-900 via-green-800 to-black',
-    highlightColor: 'text-lime-400',
-    btnColor: 'bg-lime-500 hover:bg-lime-400 text-black shadow-lime-500/50',
+    subtitle: { vi: 'KHO TÀI NGUYÊN VÔ TẬN', en: 'UNLIMITED CREATIVE ASSETS' },
+    desc: {
+      vi: 'Tải xuống không giới hạn hơn 6 triệu tài nguyên: Theme Web, Video Template, Nhạc, Đồ họa 3D.',
+      en: 'Unlimited downloads from 6M+ assets: Web Themes, Video Templates, Audio & 3D.',
+    },
+    price: { vi: 'Chỉ 150k/tháng', en: 'Only 150k VND/mo' },
+    color: 'from-lime-950 via-green-950 to-black',
+    highlightColor: 'text-lime-200',
+    btnColor: 'bg-lime-400 hover:bg-lime-300 text-slate-950 shadow-lime-500/50',
     image:
       'https://res.cloudinary.com/diap7lvcv/image/upload/v1766676218/evanto_eqqg80.png',
     url: '/product/envato-elements-premium',
-    features: [
-      'Download Unlimited',
-      'Giấy phép thương mại',
-      'Update hàng ngày',
-    ],
+    features: {
+      vi: ['Download Unlimited', 'Giấy phép thương mại', 'Update hàng ngày'],
+      en: ['Unlimited Downloads', 'Commercial License', 'Daily Updates'],
+    },
   },
   // 7. CapCut
   {
     id: 7,
     title: 'CapCut Pro',
-    subtitle: 'DỰNG VIDEO CHUYÊN NGHIỆP',
-    desc: 'Mở khóa full tính năng AI: Xóa phông, làm nét, phụ đề tự động. Đồng bộ PC & Mobile.',
-    price: 'Chỉ 350k/năm',
-    color: 'from-gray-900 via-slate-800 to-black',
-    highlightColor: 'text-cyan-400',
-    btnColor: 'bg-cyan-500 hover:bg-cyan-400 text-black shadow-cyan-500/50',
+    subtitle: { vi: 'DỰNG VIDEO CHUYÊN NGHIỆP', en: 'PRO VIDEO EDITING' },
+    desc: {
+      vi: 'Mở khóa full tính năng AI: Xóa phông, làm nét, phụ đề tự động. Đồng bộ PC & Mobile.',
+      en: 'Unlock all AI tools: background removal, auto-captions, cloud sync on PC & Mobile.',
+    },
+    price: { vi: 'Chỉ 350k/năm', en: 'Only 350k VND/yr' },
+    color: 'from-gray-900 via-slate-900 to-black',
+    highlightColor: 'text-cyan-200',
+    btnColor: 'bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-cyan-500/50',
     image:
       'https://res.cloudinary.com/diap7lvcv/image/upload/v1766675822/capcut_mfyyni.png',
     url: '/product/capcut-pro-full',
-    features: ['Xóa logo', 'Hiệu ứng VIP', 'AI Smart Features'],
+    features: {
+      vi: ['Xóa logo', 'Hiệu ứng VIP', 'AI Smart Features'],
+      en: ['No Watermark', 'VIP Effects', 'AI Smart Features'],
+    },
   },
   // 8. Adobe
   {
     id: 8,
     title: 'Adobe All Apps',
-    subtitle: 'SÁNG TẠO KHÔNG GIỚI HẠN',
-    desc: 'Trọn bộ 20+ App bản quyền: Photoshop, Illustrator, Premiere... Kèm 100GB Cloud & AI Firefly.',
-    price: 'Tiết kiệm 68%',
-    color: 'from-purple-900 via-fuchsia-900 to-black',
-    highlightColor: 'text-fuchsia-400',
+    subtitle: { vi: 'SÁNG TẠO KHÔNG GIỚI HẠN', en: 'CREATE WITHOUT LIMITS' },
+    desc: {
+      vi: 'Trọn bộ 20+ App bản quyền: Photoshop, Illustrator, Premiere... Kèm 100GB Cloud & AI Firefly.',
+      en: 'Full 20+ Creative Cloud apps (Photoshop, Illustrator, Premiere...) + 100GB Cloud & Firefly AI.',
+    },
+    price: { vi: 'Tiết kiệm 68%', en: 'Save 68%' },
+    color: 'from-purple-950 via-fuchsia-950 to-black',
+    highlightColor: 'text-fuchsia-200',
     btnColor:
       'bg-fuchsia-600 hover:bg-fuchsia-500 text-white shadow-fuchsia-600/50',
     image:
       'https://res.cloudinary.com/diap7lvcv/image/upload/v1767000637/ADOBE_pobkrt.png',
     url: '/product/adobe-all-apps',
-    features: ['20+ Ứng dụng', 'AI Generative Fill', '100GB Cloud'],
+    features: {
+      vi: ['20+ Ứng dụng', 'AI Generative Fill', '100GB Cloud'],
+      en: ['20+ Apps Included', 'AI Generative Fill', '100GB Cloud'],
+    },
   },
   // 9. Gemini
   {
     id: 9,
     title: 'Gemini Advanced',
-    subtitle: 'ĐỈNH CAO AI CỦA GOOGLE',
-    desc: 'Sử dụng model Ultra 1.0 mạnh nhất. Tích hợp sâu vào Google Docs, Gmail. Tặng 2TB Google One.',
-    price: 'Chỉ 90k/tháng',
-    color: 'from-blue-900 via-indigo-800 to-black',
-    highlightColor: 'text-blue-300',
+    subtitle: { vi: 'ĐỈNH CAO AI CỦA GOOGLE', en: 'GOOGLE ADVANCED AI' },
+    desc: {
+      vi: 'Sử dụng model Ultra 1.0 mạnh nhất. Tích hợp sâu vào Google Docs, Gmail. Tặng 2TB Google One.',
+      en: 'Powered by Google Gemini Pro/Ultra, integrated into Docs & Gmail with 2TB Google One.',
+    },
+    price: { vi: 'Chỉ 90k/tháng', en: 'Only 90k VND/mo' },
+    color: 'from-blue-950 via-indigo-950 to-black',
+    highlightColor: 'text-blue-200',
     btnColor: 'bg-blue-500 hover:bg-blue-400 text-white shadow-blue-500/50',
     image:
       'https://res.cloudinary.com/diap7lvcv/image/upload/v1766673121/google-gemini-icon_o6inzu.png',
     url: '/product/gemini-advanced',
-    features: ['Model Ultra 1.0', 'Tặng 2TB Storage', 'Tích hợp Workspace'],
+    features: {
+      vi: ['Model Ultra 1.0', 'Tặng 2TB Storage', 'Tích hợp Workspace'],
+      en: ['Top Gemini Model', '2TB Google One', 'Workspace Integration'],
+    },
   },
 ];
 
 const Banner = () => {
   const [current, setCurrent] = useState(0);
-  const { t } = useLanguageStore();
+  const { t, language } = useLanguageStore();
+  const lang = language === 'en' ? 'en' : 'vi';
+  const slide = SLIDES[current];
 
   const nextSlide = () => {
     setCurrent((prev) => (prev === SLIDES.length - 1 ? 0 : prev + 1));
@@ -213,9 +265,9 @@ const Banner = () => {
                     className="text-yellow-400 fill-yellow-400 animate-spin-slow"
                   />
                   <span
-                    className={`text-xs font-bold uppercase tracking-widest ${SLIDES[current].highlightColor}`}
+                    className={`text-xs font-bold uppercase tracking-widest ${slide.highlightColor}`}
                   >
-                    {SLIDES[current].subtitle}
+                    {slide.subtitle[lang]}
                   </span>
                 </motion.div>
 
@@ -225,16 +277,16 @@ const Banner = () => {
                   transition={{ delay: 0.3 }}
                   className="text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight drop-shadow-lg"
                 >
-                  {SLIDES[current].title}
+                  {slide.title}
                 </motion.h1>
 
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4 }}
-                  className="text-gray-300 text-sm md:text-lg max-w-lg mx-auto md:mx-0 leading-relaxed line-clamp-2 md:line-clamp-3"
+                  className="text-slate-100 text-sm md:text-lg max-w-lg mx-auto md:mx-0 leading-relaxed line-clamp-2 md:line-clamp-3"
                 >
-                  {SLIDES[current].desc}
+                  {slide.desc[lang]}
                 </motion.p>
 
                 <motion.div
@@ -243,12 +295,12 @@ const Banner = () => {
                   transition={{ delay: 0.5 }}
                   className="flex flex-wrap justify-center md:justify-start gap-3"
                 >
-                  {SLIDES[current].features.map((feat, idx) => (
+                  {slide.features[lang].map((feat, idx) => (
                     <span
                       key={idx}
-                      className="flex items-center gap-1 text-xs text-gray-300 bg-black/20 px-2 py-1 rounded border border-white/5 whitespace-nowrap"
+                      className="flex items-center gap-1.5 text-xs text-slate-100 bg-black/45 px-2.5 py-1 rounded border border-white/15 whitespace-nowrap"
                     >
-                      <ShieldCheck size={12} className="text-vtv-green" />{' '}
+                      <ShieldCheck size={12} className="text-emerald-300" />{' '}
                       {feat}
                     </span>
                   ))}
@@ -261,8 +313,8 @@ const Banner = () => {
                   className="flex flex-col md:flex-row items-center gap-4 sm:gap-5 pt-3 sm:pt-4 pb-12 md:pb-0"
                 >
                   <Link
-                    to={SLIDES[current].url}
-                    className={`${SLIDES[current].btnColor} px-8 py-4 rounded-xl font-bold shadow-lg transform hover:scale-105 active:scale-95 transition-all flex items-center gap-2 group/btn`}
+                    to={slide.url}
+                    className={`${slide.btnColor} px-8 py-4 rounded-xl font-bold shadow-lg transform hover:scale-105 active:scale-95 transition-all flex items-center gap-2 group/btn`}
                   >
                     {t('buyNow')}{' '}
                     <ArrowRight
@@ -272,11 +324,11 @@ const Banner = () => {
                   </Link>
 
                   <div className="text-center md:text-left">
-                    <p className="text-gray-400 text-xs font-medium uppercase">
+                    <p className="text-slate-200 text-xs font-medium uppercase">
                       {t('specialPrice')}
                     </p>
                     <p className="text-white font-bold text-xl md:text-2xl">
-                      {SLIDES[current].price}
+                      {slide.price[lang]}
                     </p>
                   </div>
                 </motion.div>

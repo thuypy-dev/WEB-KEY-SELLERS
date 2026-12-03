@@ -2,6 +2,14 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import axiosClient from './axiosClient';
 
+if (typeof window !== 'undefined') {
+  try {
+    localStorage.removeItem('vtv-auth-storage');
+  } catch {
+    // Bỏ qua nếu trình duyệt chặn localStorage
+  }
+}
+
 const useAuthStore = create(
   persist(
     (set) => ({
