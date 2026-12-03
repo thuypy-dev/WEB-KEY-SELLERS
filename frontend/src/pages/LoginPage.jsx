@@ -211,7 +211,7 @@ const LoginPage = () => {
         const res = await axiosClient.post('/auth/google', {
           accessToken: tokenResponse.access_token,
         });
-        loginSuccess(res.user, res.accessToken);
+        loginSuccess(res.user);
         const userRole = String(res.user?.role).toUpperCase();
         if (['ADMIN', 'SUPPORT', 'STAFF'].includes(userRole)) {
           navigate('/admin');
@@ -284,7 +284,7 @@ const LoginPage = () => {
       const data = await axiosClient.post(`/auth/${endpoint}`, payload);
 
       if (isLogin) {
-        loginSuccess(data.user, data.accessToken);
+        loginSuccess(data.user);
         const userRole = String(data.user?.role).toUpperCase();
         if (['ADMIN', 'SUPPORT', 'STAFF'].includes(userRole)) {
           navigate('/admin'); // Quản trị viên và Nhân sự thì vào Dashboard quản trị

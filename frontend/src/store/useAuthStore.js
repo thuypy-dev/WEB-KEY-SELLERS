@@ -5,15 +5,13 @@ import axiosClient from './axiosClient';
 const useAuthStore = create(
   persist(
     (set) => ({
-      user: null, 
-      isAuthenticated: false, 
-      token: null, 
+      user: null,
+      isAuthenticated: false,
 
-      // Hàm đăng nhập thành công
-      loginSuccess: (userData, token) =>
+      // Hàm đăng nhập thành công (token được lưu an toàn trong httpOnly cookie)
+      loginSuccess: (userData) =>
         set({
           user: userData,
-          token: token,
           isAuthenticated: true,
         }),
 
@@ -21,30 +19,34 @@ const useAuthStore = create(
       logout: () =>
         set({
           user: null,
-          token: null,
           isAuthenticated: false,
         }),
 
       checkAuth: async () => {
         try {
           // Nếu backend là @Controller('users'), endpoint là /users/me
-          const res = await axiosClient.get('/users/me'); 
-          
-          set({ 
-            user: res, 
-            isAuthenticated: true 
+          const res = await axiosClient.get('/users/me');
+
+          set({
+            user: res,
+            isAuthenticated: true,
           });
           return res;
         } catch (error) {
           console.error("Lỗi xác thực lại:", error);
-          // Nếu token hết hạn thì logout luôn cho an toàn
-          // set({ user: null, token: null, isAuthenticated: false });
+          if (error?.response?.status === 401) {
+            set({ user: null, isAuthenticated: false });
+          }
         }
       },
 
     }),
     {
-      name: 'vtv-auth-storage', 
+      name: 'pdt-auth-storage',
+      partialize: (state) => ({
+        user: state.user,
+        isAuthenticated: state.isAuthenticated,
+      }),
     },
   ),
 );

@@ -176,6 +176,7 @@ const ProfilePage = () => {
         newPassword: passData.newPassword,
       });
       alert('Đổi mật khẩu thành công! Vui lòng đăng nhập lại.');
+      await axiosClient.post('/auth/logout').catch(() => {});
       logout();
       navigate('/login');
     } catch (error) {

@@ -15,13 +15,9 @@ const axiosClient = axios.create({
   withCredentials: true,
 });
 
-// Request Interceptor (Giữ nguyên)
+// Request Interceptor (Cookie httpOnly được trình duyệt tự động gửi kèm qua withCredentials)
 axiosClient.interceptors.request.use(
   (config) => {
-    const token = useAuthStore.getState().token;
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
     // Khi gửi FormData, xóa Content-Type để Axios và browser tự động thiết lập multipart/form-data kèm boundary chuẩn
     if (config.data instanceof FormData) {
       delete config.headers['Content-Type'];
@@ -72,8 +68,8 @@ axiosClient.interceptors.response.use(
       try {
         console.log('⚠️ Token hết hạn! Đang gọi Refresh Token...');
 
-        // Dùng axios gốc để tránh vòng lặp interceptor
-        const res = await axios.post(
+        // Dùng axios gốc để tránh vòng lặp interceptor; cookie httpOnly mới sẽ tự được cập nhật
+        await axios.post(
           `${baseURL}/auth/refresh`,
           {},
           {
@@ -81,19 +77,7 @@ axiosClient.interceptors.response.use(
           },
         );
 
-        const newAccessToken = res.data.accessToken;
-        //console.log('✅ Đã lấy được Token mới:', newAccessToken);
-
-        // Lưu vào store
-        const currentUser = useAuthStore.getState().user;
-        useAuthStore.getState().loginSuccess(currentUser, newAccessToken);
-
-        // Gắn token mới vào header
-        axios.defaults.headers.common['Authorization'] =
-          `Bearer ${newAccessToken}`;
-        originalRequest.headers['Authorization'] = `Bearer ${newAccessToken}`;
-
-        // Gọi lại request cũ
+        // Gọi lại request cũ với cookie accessToken mới
         return axiosClient(originalRequest);
       } catch (refreshError) {
         console.error('Phiên đăng nhập hết hạn hẳn:', refreshError);

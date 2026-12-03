@@ -57,12 +57,8 @@ const SettingsPage = () => {
       });
 
       // Cập nhật lại Auth Store (để hiển thị tên mới trên Sidebar ngay lập tức)
-      // Lưu ý: Token giữ nguyên, chỉ update thông tin user
       const updatedUser = { ...user, fullName: profile.fullName };
-      // Giả lập cập nhật store (cần check lại hàm loginSuccess của bạn hỗ trợ tham số nào)
-      // Nếu loginSuccess cần token, bạn có thể lấy token cũ từ store
-      const token = useAuthStore.getState().token;
-      loginSuccess(updatedUser, token);
+      loginSuccess(updatedUser);
 
       alert('Cập nhật thông tin thành công!');
       setProfile((prev) => ({ ...prev, password: '', confirmPassword: '' })); // Reset ô pass

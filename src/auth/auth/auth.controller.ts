@@ -20,12 +20,23 @@ import { GoogleLoginDto } from '../dto/google-login.dto';
 export class AuthController {
     constructor(private readonly authService: AuthService) { }
 
+    private getAccessCookieOptions() {
+        return {
+            httpOnly: true,
+            sameSite: 'lax' as const,
+            secure: process.env.NODE_ENV === 'production',
+            maxAge: 15 * 60 * 1000, // 15 phút
+            path: '/',
+        };
+    }
+
     private getRefreshCookieOptions() {
         return {
             httpOnly: true, // cấm JS đọc, tránh hacker trộm token bằng mã độc (XSS)
             sameSite: 'lax' as const, // hạn chế gửi chéo tránh web lạ gửi lệnh mạo danh
             secure: process.env.NODE_ENV === 'production', // chỉ gửi qua HTTPS ở production
             maxAge: 30 * 24 * 60 * 60 * 1000, // tự hủy token (30 ngày)
+            path: '/',
         };
     }
 
@@ -37,9 +48,9 @@ export class AuthController {
 
         const data = await this.authService.signup(dto);
 
+        res.cookie('accessToken', data.accessToken, this.getAccessCookieOptions());
         res.cookie('refreshToken', data.refreshToken, this.getRefreshCookieOptions());
         return {
-            accessToken: data.accessToken,
             user: data['user'] // Trick để lấy user nếu có
         }
     }
@@ -53,9 +64,9 @@ export class AuthController {
     ) {
 
         const { accessToken, refreshToken, user } = await this.authService.login(dto);
+        res.cookie('accessToken', accessToken, this.getAccessCookieOptions());
         res.cookie('refreshToken', refreshToken, this.getRefreshCookieOptions());
         return {
-            accessToken,
             user
         }
     }
@@ -68,9 +79,9 @@ export class AuthController {
         @Res({ passthrough: true }) res: express.Response
     ) {
         const { accessToken, refreshToken, user } = await this.authService.googleLogin(dto.credential, dto.accessToken);
+        res.cookie('accessToken', accessToken, this.getAccessCookieOptions());
         res.cookie('refreshToken', refreshToken, this.getRefreshCookieOptions());
         return {
-            accessToken,
             user
         };
     }
@@ -85,12 +96,14 @@ export class AuthController {
         if (token) {
             await this.authService.logout(token);
         }
-        // Xóa Cookie
-        res.clearCookie('refreshToken', {
+        const clearOpts = {
             httpOnly: true,
-            sameSite: 'lax',
+            sameSite: 'lax' as const,
             secure: process.env.NODE_ENV === 'production',
-        });
+            path: '/',
+        };
+        res.clearCookie('accessToken', clearOpts);
+        res.clearCookie('refreshToken', clearOpts);
 
         return {
             message: 'Đăng xuất thành công'
@@ -108,8 +121,9 @@ export class AuthController {
             throw new UnauthorizedException('Access Denied (Missing JTI)');
         }
         const { accessToken, refreshToken } = await this.authService.refreshToken(userId, role, oldJti);
+        res.cookie('accessToken', accessToken, this.getAccessCookieOptions());
         res.cookie('refreshToken', refreshToken, this.getRefreshCookieOptions());
-        return { accessToken };
+        return { ok: true };
 
     }
 
