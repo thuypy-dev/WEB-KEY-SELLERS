@@ -14,8 +14,12 @@ async function bootstrap() {
   // Đảm bảo ThrottlerGuard chặn đúng IP thực của kẻ tấn công thay vì chặn IP nội bộ của proxy
   app.set('trust proxy', 1);
 
-  // 2. Bảo mật Header (Che thông tin server, chống XSS, clickjacking)
-  app.use(helmet());
+  // 2. Bảo mật Header (Che thông tin server, chống XSS, clickjacking; cho phép popup Google OAuth)
+  app.use(
+    helmet({
+      crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+    }),
+  );
 
   // 3. Chống DoS: Giới hạn kích thước Body tối đa 2MB (Tránh treo RAM server do Payload Bomb)
   app.use(express.json({ limit: '2mb' }));
