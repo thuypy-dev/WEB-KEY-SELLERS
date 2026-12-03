@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Save, User, Lock, Shield, CreditCard } from 'lucide-react';
+import { Save, User, Lock, Shield, CreditCard, Eye, EyeOff } from 'lucide-react';
 import useAuthStore from '../../../store/useAuthStore';
 import axiosClient from '../../../store/axiosClient';
 
@@ -15,6 +15,8 @@ const SettingsPage = () => {
     password: '',
     confirmPassword: '',
   });
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // --- STATE 2: SYSTEM CONFIG ---
   const [config, setConfig] = useState({
@@ -144,37 +146,59 @@ const SettingsPage = () => {
                   <h3 className="text-white font-bold mb-3 flex items-center gap-2">
                     <Lock size={16} /> Đổi mật khẩu
                   </h3>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm text-gray-400 mb-1">
                         Mật khẩu mới
                       </label>
-                      <input
-                        type="password"
-                        value={profile.password}
-                        onChange={(e) =>
-                          setProfile({ ...profile, password: e.target.value })
-                        }
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-white focus:border-vtv-green outline-none"
-                        placeholder="Nhập mật khẩu mới"
-                      />
+                      <div className="relative">
+                        <input
+                          type={showPassword ? 'text' : 'password'}
+                          value={profile.password}
+                          onChange={(e) =>
+                            setProfile({ ...profile, password: e.target.value })
+                          }
+                          className="w-full bg-slate-950 border border-slate-700 rounded-lg py-3 pl-3 pr-11 text-white focus:border-vtv-green outline-none"
+                          placeholder="Nhập mật khẩu mới"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword((prev) => !prev)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 rounded transition cursor-pointer"
+                          title={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                          aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                        >
+                          {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                        </button>
+                      </div>
                     </div>
                     <div>
                       <label className="block text-sm text-gray-400 mb-1">
                         Xác nhận mật khẩu
                       </label>
-                      <input
-                        type="password"
-                        value={profile.confirmPassword}
-                        onChange={(e) =>
-                          setProfile({
-                            ...profile,
-                            confirmPassword: e.target.value,
-                          })
-                        }
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-white focus:border-vtv-green outline-none"
-                        placeholder="Nhập lại mật khẩu mới"
-                      />
+                      <div className="relative">
+                        <input
+                          type={showConfirmPassword ? 'text' : 'password'}
+                          value={profile.confirmPassword}
+                          onChange={(e) =>
+                            setProfile({
+                              ...profile,
+                              confirmPassword: e.target.value,
+                            })
+                          }
+                          className="w-full bg-slate-950 border border-slate-700 rounded-lg py-3 pl-3 pr-11 text-white focus:border-vtv-green outline-none"
+                          placeholder="Nhập lại mật khẩu mới"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowConfirmPassword((prev) => !prev)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 rounded transition cursor-pointer"
+                          title={showConfirmPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                          aria-label={showConfirmPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                        >
+                          {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
