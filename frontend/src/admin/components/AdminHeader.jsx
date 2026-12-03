@@ -1,10 +1,55 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Search, Bell, Sun, Moon, X, Package, User, ShoppingCart, Loader, Sparkles, Home, ArrowLeft } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import {
+  Search,
+  Bell,
+  Sun,
+  Moon,
+  X,
+  Package,
+  User,
+  ShoppingCart,
+  Loader,
+  Sparkles,
+  Home,
+  ArrowLeft,
+  AlertTriangle,
+  Star,
+  CheckCheck,
+  RefreshCw,
+} from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import axiosClient from '../../store/axiosClient';
 import useThemeStore from '../../store/useThemeStore';
 import useLanguageStore from '../../store/useLanguageStore';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
+
+const READ_NOTIFS_KEY = 'pdt_admin_read_notifs';
+
+const NOTIF_META = {
+  order: {
+    icon: ShoppingCart,
+    badgeClass: 'bg-blue-500/15 text-blue-500 border-blue-500/20',
+  },
+  stock: {
+    icon: AlertTriangle,
+    badgeClass: 'bg-amber-500/15 text-amber-500 border-amber-500/20',
+  },
+  review: {
+    icon: Star,
+    badgeClass: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/20',
+  },
+};
+
+const formatRelativeTime = (dateValue) => {
+  const diffMs = Date.now() - new Date(dateValue).getTime();
+  const minutes = Math.floor(diffMs / 60000);
+  if (minutes < 1) return 'Vừa xong';
+  if (minutes < 60) return `${minutes} phút trước`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} giờ trước`;
+  const days = Math.floor(hours / 24);
+  return `${days} ngày trước`;
+};
 
 const AdminHeader = () => {
   const navigate = useNavigate();
@@ -16,6 +61,62 @@ const AdminHeader = () => {
   const [showDropdown, setShowDropdown] = useState(false);
   const searchRef = useRef(null);
   const inputRef = useRef(null);
+
+  // Thông báo Admin
+  const [notifications, setNotifications] = useState([]);
+  const [notifLoading, setNotifLoading] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [readIds, setReadIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem(READ_NOTIFS_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const notifRef = useRef(null);
+
+  const fetchNotifications = useCallback(async (silent = false) => {
+    if (!silent) setNotifLoading(true);
+    try {
+      const res = await axiosClient.get('/admin/dashboard/notifications');
+      setNotifications(Array.isArray(res?.notifications) ? res.notifications : []);
+    } catch (error) {
+      console.error('Lỗi tải thông báo:', error);
+    } finally {
+      if (!silent) setNotifLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchNotifications();
+    const interval = setInterval(() => fetchNotifications(true), 60000);
+    return () => clearInterval(interval);
+  }, [fetchNotifications]);
+
+  const unreadCount = notifications.filter((n) => !readIds.includes(n.id)).length;
+
+  const persistReadIds = (nextIds) => {
+    setReadIds(nextIds);
+    try {
+      localStorage.setItem(READ_NOTIFS_KEY, JSON.stringify(nextIds.slice(-100)));
+    } catch {
+      // Bỏ qua lỗi quota localStorage
+    }
+  };
+
+  const handleMarkAllRead = () => {
+    const merged = Array.from(new Set([...readIds, ...notifications.map((n) => n.id)]));
+    persistReadIds(merged);
+  };
+
+  const handleNotificationClick = (item) => {
+    if (!readIds.includes(item.id)) {
+      persistReadIds([...readIds, item.id]);
+    }
+    setShowNotifications(false);
+    if (item.link) navigate(item.link);
+  };
 
   // Phím tắt Ctrl + K cho Admin
   useEffect(() => {
@@ -52,15 +153,28 @@ const AdminHeader = () => {
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Đóng dropdown khi click ra ngoài
+  // Đóng dropdown khi click ra ngoài hoặc bấm Escape
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (searchRef.current && !searchRef.current.contains(e.target)) {
         setShowDropdown(false);
       }
+      if (notifRef.current && !notifRef.current.contains(e.target)) {
+        setShowNotifications(false);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        setShowDropdown(false);
+        setShowNotifications(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   const handleNavigate = (path) => {
@@ -229,11 +343,124 @@ const AdminHeader = () => {
           )}
         </button>
 
-        <button className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-white/10 transition-colors relative">
-          <Bell size={19} />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full animate-ping"></span>
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full"></span>
-        </button>
+        {/* CHUÔNG THÔNG BÁO */}
+        <div className="relative" ref={notifRef}>
+          <button
+            type="button"
+            onClick={() => {
+              const nextOpen = !showNotifications;
+              setShowNotifications(nextOpen);
+              if (nextOpen) fetchNotifications(notifications.length > 0);
+            }}
+            aria-label="Thông báo"
+            title="Thông báo"
+            className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-white/10 transition-colors relative cursor-pointer"
+          >
+            <Bell size={19} />
+            {unreadCount > 0 && (
+              <>
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full animate-ping" />
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow">
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              </>
+            )}
+          </button>
+
+          {showNotifications && (
+            <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden z-50">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-900/60">
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-sm text-slate-900 dark:text-white">
+                    Thông báo
+                  </span>
+                  {unreadCount > 0 && (
+                    <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-rose-500/15 text-rose-500">
+                      {unreadCount} mới
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => fetchNotifications()}
+                    disabled={notifLoading}
+                    title="Làm mới"
+                    className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition cursor-pointer"
+                  >
+                    <RefreshCw size={14} className={notifLoading ? 'animate-spin' : ''} />
+                  </button>
+                  {unreadCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleMarkAllRead}
+                      title="Đánh dấu đã đọc tất cả"
+                      className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 transition cursor-pointer"
+                    >
+                      <CheckCheck size={14} />
+                      <span>Đọc hết</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="max-h-96 overflow-y-auto divide-y divide-slate-100 dark:divide-white/5">
+                {notifLoading && notifications.length === 0 ? (
+                  <div className="py-10 flex flex-col items-center justify-center text-slate-400 gap-2">
+                    <Loader size={20} className="animate-spin" />
+                    <span className="text-xs">Đang tải thông báo...</span>
+                  </div>
+                ) : notifications.length === 0 ? (
+                  <div className="py-10 px-4 text-center text-slate-400">
+                    <Bell size={24} className="mx-auto mb-2 opacity-50" />
+                    <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                      Chưa có thông báo mới
+                    </p>
+                    <p className="text-xs mt-1">
+                      Đơn chờ xử lý, cảnh báo kho key và đánh giá mới sẽ hiển thị tại đây.
+                    </p>
+                  </div>
+                ) : (
+                  notifications.map((item) => {
+                    const meta = NOTIF_META[item.type] || NOTIF_META.order;
+                    const Icon = meta.icon;
+                    const isUnread = !readIds.includes(item.id);
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleNotificationClick(item)}
+                        className={`w-full text-left px-4 py-3 flex items-start gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition cursor-pointer ${
+                          isUnread ? 'bg-blue-50/60 dark:bg-blue-500/5' : ''
+                        }`}
+                      >
+                        <div className={`p-2 rounded-xl border shrink-0 mt-0.5 ${meta.badgeClass}`}>
+                          <Icon size={16} />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                              {item.title}
+                            </p>
+                            {isUnread && (
+                              <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
+                            )}
+                          </div>
+                          <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mt-0.5">
+                            {item.description}
+                          </p>
+                          <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
+                            {formatRelativeTime(item.createdAt)}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

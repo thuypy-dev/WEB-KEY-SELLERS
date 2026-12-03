@@ -77,6 +77,100 @@ export class AdminDashboardService {
     };
   }
 
+  /**
+   * Tổng hợp thông báo thực tế cho Admin/Staff: đơn hàng chờ xử lý, kho sắp hết key, đánh giá mới.
+   */
+  async getNotifications() {
+    const [pendingOrders, variantsWithStock, recentReviews] = await Promise.all([
+      this.prisma.order.findMany({
+        where: { status: 'PENDING' },
+        take: 5,
+        orderBy: { createdAt: 'desc' },
+        select: {
+          id: true,
+          code: true,
+          totalAmount: true,
+          createdAt: true,
+          user: { select: { fullName: true, email: true } },
+        },
+      }),
+      this.prisma.productVariant.findMany({
+        where: {
+          isDeleted: false,
+          product: { isDeleted: false, isActive: true },
+        },
+        select: {
+          id: true,
+          name: true,
+          updatedAt: true,
+          product: { select: { name: true } },
+          _count: {
+            select: {
+              stockItems: { where: { status: StockStatus.AVAILABLE } },
+            },
+          },
+        },
+      }),
+      this.prisma.review.findMany({
+        where: { isDeleted: false },
+        take: 5,
+        orderBy: { createdAt: 'desc' },
+        select: {
+          id: true,
+          rating: true,
+          comment: true,
+          createdAt: true,
+          user: { select: { fullName: true, email: true } },
+          product: { select: { name: true } },
+        },
+      }),
+    ]);
+
+    const lowStockVariants = variantsWithStock
+      .filter((v) => v._count.stockItems <= 2)
+      .sort((a, b) => a._count.stockItems - b._count.stockItems)
+      .slice(0, 5);
+
+    const notifications = [
+      ...pendingOrders.map((order) => ({
+        id: `order-${order.id}`,
+        type: 'order' as const,
+        title: `Đơn hàng chờ xử lý #${order.code}`,
+        description: `${order.user?.fullName || order.user?.email || 'Khách hàng'} • ${Number(order.totalAmount).toLocaleString('vi-VN')}đ`,
+        link: '/admin/orders',
+        createdAt: order.createdAt,
+      })),
+      ...lowStockVariants.map((variant) => {
+        const remaining = variant._count.stockItems;
+        return {
+          id: `stock-${variant.id}-${remaining}`,
+          type: 'stock' as const,
+          title: remaining === 0 ? 'Hết key trong kho' : `Sắp hết key (còn ${remaining})`,
+          description: `${variant.product.name} — ${variant.name}`,
+          link: '/admin/stock',
+          createdAt: variant.updatedAt,
+        };
+      }),
+      ...recentReviews.map((review) => ({
+        id: `review-${review.id}`,
+        type: 'review' as const,
+        title: `Đánh giá ${review.rating}★ mới`,
+        description: `${review.user?.fullName || review.user?.email || 'Khách hàng'} về ${review.product.name}`,
+        link: '/admin/reviews',
+        createdAt: review.createdAt,
+      })),
+    ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+    return {
+      notifications,
+      summary: {
+        pendingOrders: pendingOrders.length,
+        lowStock: lowStockVariants.length,
+        recentReviews: recentReviews.length,
+      },
+    };
+  }
+
   // Helper: Gom đơn hàng theo ngày để vẽ biểu đồ
   private groupRevenueByDay(orders: any[]) {
     const days = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];

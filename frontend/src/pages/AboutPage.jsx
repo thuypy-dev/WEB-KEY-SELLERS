@@ -12,7 +12,7 @@ const AboutPage = () => {
             <span className="text-blue-500">KEY</span>
           </h1>
           <p className="text-lg text-gray-400">
-            Hệ thống cung cấp phần mềm bản quyền & giải pháp số hàng đầu Việt
+            Hệ thống cung cấp phần mềm bản quyền &amp; giải pháp số hàng đầu Việt
             Nam.
           </p>
         </div>

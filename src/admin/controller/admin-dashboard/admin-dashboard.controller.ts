@@ -15,4 +15,9 @@ export class AdminDashboardController {
   async getDashboard() {
     return await this.dashboardService.getDashboardData();
   }
+
+  @Get('notifications')
+  async getNotifications() {
+    return await this.dashboardService.getNotifications();
+  }
 }
