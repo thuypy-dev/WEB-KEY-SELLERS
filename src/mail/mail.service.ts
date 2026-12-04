@@ -164,11 +164,11 @@ export class MailService {
           subject: `[${appName}] Mã xác thực đặt lại mật khẩu: ${otp}`,
           html: htmlContent,
         });
-        this.logger.log(`✅ Đã gửi email OTP thành công tới ${toEmail}`);
+        this.logger.log(`Đã gửi email OTP thành công tới ${toEmail}`);
         return true;
       } catch (err) {
         this.logger.error(
-          `❌ Gửi email qua SMTP thất bại: ${err.message}`,
+          `Gửi email qua SMTP thất bại: ${err.message}`,
           err.stack,
         );
         return false;
@@ -190,7 +190,7 @@ export class MailService {
     }).format(totalAmount);
 
     this.logger.log(
-      `🛒 [NEW ORDER] ${orderCode} - ${formattedTotal} -> Notify: ${toEmail}`,
+      `[NEW ORDER] ${orderCode} - ${formattedTotal} -> Notify: ${toEmail}`,
     );
 
     if (!this.transporter || !toEmail) {
@@ -214,7 +214,7 @@ export class MailService {
       return true;
     } catch (err) {
       this.logger.error(
-        `❌ Gửi email thông báo đơn hàng thất bại: ${err.message}`,
+        `Gửi email thông báo đơn hàng thất bại: ${err.message}`,
       );
       return false;
     }

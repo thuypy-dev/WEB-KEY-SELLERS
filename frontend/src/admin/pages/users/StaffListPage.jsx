@@ -131,7 +131,7 @@ const StaffListPage = () => {
 
         try {
             await axiosClient.patch(`/admin/users/${userId}`, { role: newRole });
-            alert(`✅ Cập nhật vai trò thành công sang: ${roleLabels[newRole] || newRole}`);
+            alert(`Cập nhật vai trò thành công sang: ${roleLabels[newRole] || newRole}`);
             fetchUsers(pagination.page);
         } catch (error) {
             alert('Lỗi cập nhật vai trò: ' + (error.response?.data?.message || error.message));

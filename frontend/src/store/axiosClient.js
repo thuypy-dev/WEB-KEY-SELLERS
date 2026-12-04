@@ -46,7 +46,7 @@ axiosClient.interceptors.response.use(
     // --- LOG LỖI SERVER (500) ĐỂ DỄ DEBUG ---
     if (error.response?.status === 500) {
       console.error(
-        `🔥 Lỗi Server (500) tại ${originalRequest.url}:`,
+        `Lỗi Server (500) tại ${originalRequest.url}:`,
         error.response.data,
       );
     }
@@ -66,7 +66,7 @@ axiosClient.interceptors.response.use(
       originalRequest._retry = true;
 
       try {
-        console.log('⚠️ Token hết hạn! Đang gọi Refresh Token...');
+        console.log('Token hết hạn! Đang gọi Refresh Token...');
 
         // Dùng axios gốc để tránh vòng lặp interceptor; cookie httpOnly mới sẽ tự được cập nhật
         await axios.post(

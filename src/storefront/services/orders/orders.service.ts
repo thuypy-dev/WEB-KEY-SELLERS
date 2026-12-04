@@ -90,12 +90,12 @@ export class OrdersService {
       // --- 3. LOGIC MỚI: CỘNG ĐIỂM PURCHASE CHO AI ---
       // Lưu ý: Dùng try-catch riêng để nếu lỗi log điểm cũng không làm lỗi đơn hàng của khách
       this.logPurchaseScore(userId, items).catch((err) =>
-        console.error('⚠️ Lỗi background log điểm Purchase:', err),
+        console.error('Lỗi background log điểm Purchase:', err),
       );
 
       // --- 4. GỬI EMAIL THÔNG BÁO ĐƠN HÀNG MỚI NẾU ĐƯỢC BẬT TRONG CÀI ĐẶT ---
       this.notifyAdminNewOrder(result.code, totalAmount).catch((err) =>
-        console.error('⚠️ Lỗi gửi email thông báo đơn hàng:', err),
+        console.error('Lỗi gửi email thông báo đơn hàng:', err),
       );
 
       return result;

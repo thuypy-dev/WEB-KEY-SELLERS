@@ -145,7 +145,7 @@ const DashboardPage = () => {
       {/* 4. TOP SẢN PHẨM BÁN CHẠY */}
       <div className="rounded-2xl border border-slate-200 dark:border-white/10 dark:bg-[#111827]/75 bg-white p-6 shadow-sm backdrop-blur-md">
         <h3 className="text-base font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2">
-          <Crown size={19} className="text-amber-500"/> {t('adminBestSellersTitle', 'Top sản phẩm bán chạy (Cần đẩy HOT 🔥)')}
+          <Crown size={19} className="text-amber-500"/> {t('adminBestSellersTitle', 'Top sản phẩm bán chạy (Cần đẩy HOT)')}
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">

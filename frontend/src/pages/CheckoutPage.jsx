@@ -83,7 +83,7 @@ const CheckoutPage = () => {
       items: validItems,
     };
 
-    console.log('📦 Dữ liệu gửi đi thanh toán:', orderData); // Xem log này trong Console (F12) để debug
+    console.log('Dữ liệu gửi đi thanh toán:', orderData); // Xem log này trong Console (F12) để debug
 
     try {
       // --- SỬA ĐỔI: Dùng axiosClient ---

@@ -303,7 +303,7 @@ const ProductFormPage = () => {
               <option value="">{t('adminSelectCategory', '-- Chọn danh mục --')}</option>
               {categories.map((cat) => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
             </select>
-            <div className="flex items-center gap-3"><input type="checkbox" name="isHot" checked={formData.isHot} onChange={handleChange} className="w-4 h-4" /> <label className="text-sm text-white">{t('adminIsHotLabel', 'Sản phẩm HOT 🔥')}</label></div>
+            <div className="flex items-center gap-3"><input type="checkbox" name="isHot" checked={formData.isHot} onChange={handleChange} className="w-4 h-4" /> <label className="text-sm text-white">{t('adminIsHotLabel', 'Sản phẩm HOT')}</label></div>
             <div className="flex items-center gap-3"><input type="checkbox" name="isActive" checked={formData.isActive} onChange={handleChange} className="w-4 h-4" /> <label className="text-sm text-white">{t('adminIsActiveLabel', 'Đang hoạt động')}</label></div>
           </div>
 

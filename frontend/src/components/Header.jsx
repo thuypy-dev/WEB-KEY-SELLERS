@@ -477,22 +477,22 @@ const Header = () => {
             </div>
             <div className="grid grid-cols-2 gap-2 text-sm font-semibold">
               <Link to="/products" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 hover:text-blue-500">
-                ⚡ {t('allProducts', 'Tất cả sản phẩm')}
+                {t('allProducts', 'Tất cả sản phẩm')}
               </Link>
               <Link to="/category/hot" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 hover:text-blue-500">
-                🔥 {t('mobileCatHot', 'Hot Trend')}
+                {t('mobileCatHot', 'Hot Trend')}
               </Link>
               <Link to="/category/ai" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 hover:text-blue-500">
-                🤖 {t('mobileCatAi', 'Trí tuệ AI')}
+                {t('mobileCatAi', 'Trí tuệ AI')}
               </Link>
               <Link to="/category/entertainment" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 hover:text-blue-500">
-                🎬 {t('mobileCatEntertainment', 'Phim ảnh & Giải trí')}
+                {t('mobileCatEntertainment', 'Phim ảnh & Giải trí')}
               </Link>
               <Link to="/category/game" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 hover:text-blue-500">
-                🎮 {t('mobileCatGame', 'Game bản quyền')}
+                {t('mobileCatGame', 'Game bản quyền')}
               </Link>
               <Link to="/category/software" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 hover:text-blue-500">
-                💻 {t('mobileCatSoftware', 'Phần mềm & Windows')}
+                {t('mobileCatSoftware', 'Phần mềm & Windows')}
               </Link>
             </div>
 
@@ -502,16 +502,16 @@ const Header = () => {
               </div>
               <div className="space-y-1 text-sm font-medium">
                 <Link to="/policy/guide" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-slate-600 dark:text-slate-400 hover:text-blue-500">
-                  📖 {t('buyingGuide')}
+                  {t('buyingGuide')}
                 </Link>
                 <Link to="/policy/warranty" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-slate-600 dark:text-slate-400 hover:text-blue-500">
-                  🛡️ {t('warrantyPolicy')}
+                  {t('warrantyPolicy')}
                 </Link>
                 <Link to="/about" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-slate-600 dark:text-slate-400 hover:text-blue-500">
-                  ℹ️ {t('aboutUs')}
+                  {t('aboutUs')}
                 </Link>
                 <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-slate-600 dark:text-slate-400 hover:text-blue-500">
-                  📞 {t('partnership')}
+                  {t('partnership')}
                 </Link>
               </div>
             </div>
