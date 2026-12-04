@@ -34,7 +34,9 @@ export const DEFAULT_EXTENDED_SETTINGS: ExtendedSystemSettings = {
   webhookSecret: '',
 };
 
-export function parseExtendedSettings(settingsJson?: string | null): ExtendedSystemSettings {
+export function parseExtendedSettings(
+  settingsJson?: string | null,
+): ExtendedSystemSettings {
   if (!settingsJson) {
     return { ...DEFAULT_EXTENDED_SETTINGS };
   }
@@ -49,13 +51,22 @@ export function parseExtendedSettings(settingsJson?: string | null): ExtendedSys
   }
 }
 
-export function extractExtendedPayload(data: Record<string, any>): ExtendedSystemSettings {
+export function extractExtendedPayload(
+  data: Record<string, any>,
+): ExtendedSystemSettings {
   const result: ExtendedSystemSettings = { ...DEFAULT_EXTENDED_SETTINGS };
-  (Object.keys(DEFAULT_EXTENDED_SETTINGS) as Array<keyof ExtendedSystemSettings>).forEach((key) => {
+  (
+    Object.keys(DEFAULT_EXTENDED_SETTINGS) as Array<
+      keyof ExtendedSystemSettings
+    >
+  ).forEach((key) => {
     const defaultVal = DEFAULT_EXTENDED_SETTINGS[key];
     if (typeof defaultVal === 'boolean' && typeof data?.[key] === 'boolean') {
       (result[key] as boolean) = data[key];
-    } else if (typeof defaultVal === 'string' && typeof data?.[key] === 'string') {
+    } else if (
+      typeof defaultVal === 'string' &&
+      typeof data?.[key] === 'string'
+    ) {
       (result[key] as string) = data[key].trim();
     }
   });

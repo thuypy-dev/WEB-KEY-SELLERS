@@ -33,19 +33,25 @@ const encryptionService = new EncryptionService(mockConfigService);
 /**
  * Hàm hỗ trợ nạp sản phẩm theo mảng dữ liệu
  */
-async function seedProducts(products: any[], categories: Record<string, number>, createdKeywords: Record<string, any>) {
+async function seedProducts(
+  products: any[],
+  categories: Record<string, number>,
+  createdKeywords: Record<string, any>,
+) {
   for (const p of products) {
     if (!categories[p.categorySlug]) {
-      console.warn(`⚠️ Không tìm thấy Category cho sản phẩm: ${p.name} (${p.categorySlug})`);
+      console.warn(
+        `⚠️ Không tìm thấy Category cho sản phẩm: ${p.name} (${p.categorySlug})`,
+      );
       continue;
     }
 
     // Kết nối từ khóa
     const getKeywordConnect = (names: string[]) => ({
       connect: (names || [])
-        .map(name => createdKeywords[name])
-        .filter(k => k)
-        .map(k => ({ id: k.id }))
+        .map((name) => createdKeywords[name])
+        .filter((k) => k)
+        .map((k) => ({ id: k.id })),
     });
 
     const product = await prisma.product.upsert({
@@ -78,13 +84,13 @@ async function seedProducts(products: any[], categories: Record<string, number>,
     // Tạo Biến thể (Variants) & Kho (Stock)
     for (const v of p.variants) {
       let variant = await prisma.productVariant.findFirst({
-        where: { productId: product.id, name: v.name }
+        where: { productId: product.id, name: v.name },
       });
 
       if (variant) {
         variant = await prisma.productVariant.update({
           where: { id: variant.id },
-          data: { price: v.price, orginalPrice: v.orginalPrice }
+          data: { price: v.price, orginalPrice: v.orginalPrice },
         });
       } else {
         variant = await prisma.productVariant.create({
@@ -93,24 +99,26 @@ async function seedProducts(products: any[], categories: Record<string, number>,
             price: v.price,
             orginalPrice: v.orginalPrice,
             productId: product.id,
-          }
+          },
         });
       }
 
       // Kiểm tra tồn kho để tránh nạp trùng lặp quá nhiều
-      const existingStock = await prisma.stockItem.count({ where: { variantId: variant.id }});
+      const existingStock = await prisma.stockItem.count({
+        where: { variantId: variant.id },
+      });
       if (existingStock < 5) {
-         const stockData: any[] = [];
-         for(let i = 0; i < 5; i++) {
-           const rawKey = `VTV-${p.slug.toUpperCase().slice(0,4)}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
-           const encryptedKey = encryptionService.encryptionCredential(rawKey);
-           stockData.push({
-               credential: encryptedKey,
-               variantId: variant.id,
-               status: StockStatus.AVAILABLE
-           });
-         }
-         await prisma.stockItem.createMany({ data: stockData });
+        const stockData: any[] = [];
+        for (let i = 0; i < 5; i++) {
+          const rawKey = `VTV-${p.slug.toUpperCase().slice(0, 4)}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+          const encryptedKey = encryptionService.encryptionCredential(rawKey);
+          stockData.push({
+            credential: encryptedKey,
+            variantId: variant.id,
+            status: StockStatus.AVAILABLE,
+          });
+        }
+        await prisma.stockItem.createMany({ data: stockData });
       }
     }
   }
@@ -143,28 +151,193 @@ async function main() {
   // --- 2. TẠO TỪ KHÓA (KEYWORDS) ---
   const allKeywordNames = [
     // --- Nhóm AI & Công nghệ mới ---
-    "chatgpt", "gpt-4o", "openai", "midjourney", "claude", "gemini", "google", "copilot", "quillbot", "ai", "bot", "jasper", "perplexity", "trợ lý ảo", "viết code", "gpt-4", "vẽ tranh ai", "tạo ảnh", "nghệ thuật số", "google ai", "gemini ultra", "google one", "adguard", "security",
-    "nâng cấp chatgpt", "midjourney pro", "anthropic", "viết văn", "claude ai", "xử lý văn bản", "claude 3 opus", "gemini advanced", "claude pro", "lập trình ai", "viết lách", "claude 3.5", "dev tools", "github ai", "quillbot premium", "tìm kiếm ai", "tra cứu thông tin", "phân tích dữ liệu", "perplexity pro", "giọng nói", "lồng tiếng ai", "tts", "speech synthesis", "elevenlabs",
+    'chatgpt',
+    'gpt-4o',
+    'openai',
+    'midjourney',
+    'claude',
+    'gemini',
+    'google',
+    'copilot',
+    'quillbot',
+    'ai',
+    'bot',
+    'jasper',
+    'perplexity',
+    'trợ lý ảo',
+    'viết code',
+    'gpt-4',
+    'vẽ tranh ai',
+    'tạo ảnh',
+    'nghệ thuật số',
+    'google ai',
+    'gemini ultra',
+    'google one',
+    'adguard',
+    'security',
+    'nâng cấp chatgpt',
+    'midjourney pro',
+    'anthropic',
+    'viết văn',
+    'claude ai',
+    'xử lý văn bản',
+    'claude 3 opus',
+    'gemini advanced',
+    'claude pro',
+    'lập trình ai',
+    'viết lách',
+    'claude 3.5',
+    'dev tools',
+    'github ai',
+    'quillbot premium',
+    'tìm kiếm ai',
+    'tra cứu thông tin',
+    'phân tích dữ liệu',
+    'perplexity pro',
+    'giọng nói',
+    'lồng tiếng ai',
+    'tts',
+    'speech synthesis',
+    'elevenlabs',
 
     // --- Giải Trí & Phim Ảnh ---
-    "netflix", "youtube", "spotify", "k+", "vieon", "fpt", "hbo", "disney", "phim", "nhạc", "4k", "amazon", "apple", "tidal", "crunchyroll", "premium", "youtube không quảng cáo", "youtube music", "nâng cấp mail chính chủ", "ytb premium", "xem phim 4k", "phim mỹ", "nghe nhạc", "âm thanh chất lượng cao",
-    
+    'netflix',
+    'youtube',
+    'spotify',
+    'k+',
+    'vieon',
+    'fpt',
+    'hbo',
+    'disney',
+    'phim',
+    'nhạc',
+    '4k',
+    'amazon',
+    'apple',
+    'tidal',
+    'crunchyroll',
+    'premium',
+    'youtube không quảng cáo',
+    'youtube music',
+    'nâng cấp mail chính chủ',
+    'ytb premium',
+    'xem phim 4k',
+    'phim mỹ',
+    'nghe nhạc',
+    'âm thanh chất lượng cao',
+
     // --- Game Bản Quyền ---
-    "steam", "valorant", "lienminh", "gta", "minecraft", "roblox", "wukong", "fc24", "fifa", "game", "napthe", "xbox", "playstation", "cyberpunk", "pubg", "game hành động", "nhập vai", "tây du ký", "souls-like", "nạp game", "skin súng", "riot games", "nạp steam", "mua game bản quyền", "thẻ steam",
-    
+    'steam',
+    'valorant',
+    'lienminh',
+    'gta',
+    'minecraft',
+    'roblox',
+    'wukong',
+    'fc24',
+    'fifa',
+    'game',
+    'napthe',
+    'xbox',
+    'playstation',
+    'cyberpunk',
+    'pubg',
+    'game hành động',
+    'nhập vai',
+    'tây du ký',
+    'souls-like',
+    'nạp game',
+    'skin súng',
+    'riot games',
+    'nạp steam',
+    'mua game bản quyền',
+    'thẻ steam',
+
     // --- Phần mềm & Hệ thống ---
-    "windows", "office", "microsoft", "idm", "winrar", "driver", "key", "banquyen", "google-drive", "jetbrains", "vmware", "winzip", "key win 11", "bản quyền windows", "hệ điều hành", "word", "excel", "powerpoint", "lưu trữ đám mây", "tải nhanh", "bắt link video", "download manager",
-    
+    'windows',
+    'office',
+    'microsoft',
+    'idm',
+    'winrar',
+    'driver',
+    'key',
+    'banquyen',
+    'google-drive',
+    'jetbrains',
+    'vmware',
+    'winzip',
+    'key win 11',
+    'bản quyền windows',
+    'hệ điều hành',
+    'word',
+    'excel',
+    'powerpoint',
+    'lưu trữ đám mây',
+    'tải nhanh',
+    'bắt link video',
+    'download manager',
+
     // --- Học tập & VPN ---
-    "duolingo", "coursera", "udemy", "grammarly", "zoom", "elsa", "vpn", "nordvpn", "expressvpn", "ip", "skillshare", "linkedin", "scribd", "study", "học tiếng anh", "ngoại ngữ", "app học tập", "fake ip", "bảo mật internet", "riêng tư",
-    
+    'duolingo',
+    'coursera',
+    'udemy',
+    'grammarly',
+    'zoom',
+    'elsa',
+    'vpn',
+    'nordvpn',
+    'expressvpn',
+    'ip',
+    'skillshare',
+    'linkedin',
+    'scribd',
+    'study',
+    'học tiếng anh',
+    'ngoại ngữ',
+    'app học tập',
+    'fake ip',
+    'bảo mật internet',
+    'riêng tư',
+
     // --- Design & Đồ họa ---
-    "canva", "adobe", "photoshop", "capcut", "freepik", "envato", "lightroom", "edit", "figma", "motion", "pikbest", "thiết kế online", "xóa phông", "làm slide", "chỉnh sửa ảnh", "dựng phim", "đồ họa", "design",
-    
+    'canva',
+    'adobe',
+    'photoshop',
+    'capcut',
+    'freepik',
+    'envato',
+    'lightroom',
+    'edit',
+    'figma',
+    'motion',
+    'pikbest',
+    'thiết kế online',
+    'xóa phông',
+    'làm slide',
+    'chỉnh sửa ảnh',
+    'dựng phim',
+    'đồ họa',
+    'design',
+
     // --- Diệt Virus & Bảo Mật ---
-    "kaspersky", "bitdefender", "malwarebytes", "virus", "dietvirus", "bao-mat", "norton", "bkav", "eset", "mcafee", "diệt virus", "bảo mật", "chống hacker", "chặn quảng cáo", "lọc web", "quyền riêng tư"
+    'kaspersky',
+    'bitdefender',
+    'malwarebytes',
+    'virus',
+    'dietvirus',
+    'bao-mat',
+    'norton',
+    'bkav',
+    'eset',
+    'mcafee',
+    'diệt virus',
+    'bảo mật',
+    'chống hacker',
+    'chặn quảng cáo',
+    'lọc web',
+    'quyền riêng tư',
   ];
-  
+
   const createdKeywords: Record<string, any> = {};
   for (const name of allKeywordNames) {
     const keyword = await prisma.keywords.upsert({
@@ -204,8 +377,8 @@ async function main() {
     create: {
       maintenanceMode: false,
       emailNotification: true,
-      bankInfo: "MB BANK - 000011112222 - ADMIN DEP TRAI"
-    }
+      bankInfo: 'MB BANK - 000011112222 - ADMIN DEP TRAI',
+    },
   });
 
   console.log('✅ Hoàn tất quá trình Seeding dữ liệu thành công.');

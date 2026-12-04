@@ -7,7 +7,7 @@ import { JwtAuthGuard } from '../../../auth/guards/jwt-auth.guard';
 export class ProductsController {
   constructor(
     private readonly productsService: ProductsService,
-    private readonly searchService: SearchService 
+    private readonly searchService: SearchService,
   ) {}
 
   // --- SEED DATA ---
@@ -29,10 +29,10 @@ export class ProductsController {
 
   // --- LẤY SẢN PHẨM RECOMMENDATION
   @Get('recommendations')
-  @UseGuards(JwtAuthGuard) 
+  @UseGuards(JwtAuthGuard)
   async getRecommendations(@Req() req) {
-      const userId = req.user.userId;
-      return this.productsService.getRecommendations(userId);
+    const userId = req.user.userId;
+    return this.productsService.getRecommendations(userId);
   }
 
   // --- LẤY TẤT CẢ ---
@@ -46,7 +46,7 @@ export class ProductsController {
   findOne(@Param('idOrSlug') idOrSlug: string) {
     const isNumeric = /^\d+$/.test(idOrSlug);
     const query = isNumeric ? parseInt(idOrSlug) : idOrSlug;
-    
+
     return this.productsService.findOne(query);
   }
 }

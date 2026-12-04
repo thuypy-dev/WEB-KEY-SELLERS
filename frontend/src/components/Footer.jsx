@@ -127,26 +127,26 @@ const Footer = () => {
               {settings.hotline || '0788829507'}
             </p>
             <div className="flex gap-2.5">
-              {socialItems.map(({ label, url, icon: Icon, hover }) =>
-                url ? (
+              {socialItems.map((item) =>
+                item.url ? (
                   <a
-                    key={label}
-                    href={url}
+                    key={item.label}
+                    href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={label}
-                    className={`w-9 h-9 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-white ${hover} transition shadow-sm`}
+                    aria-label={item.label}
+                    className={`w-9 h-9 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-white ${item.hover} transition shadow-sm`}
                   >
-                    <Icon size={16} />
+                    {React.createElement(item.icon, { size: 16 })}
                   </a>
                 ) : (
                   <Link
-                    key={label}
+                    key={item.label}
                     to="/contact"
-                    aria-label={label}
-                    className={`w-9 h-9 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-white ${hover} transition shadow-sm`}
+                    aria-label={item.label}
+                    className={`w-9 h-9 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-white ${item.hover} transition shadow-sm`}
                   >
-                    <Icon size={16} />
+                    {React.createElement(item.icon, { size: 16 })}
                   </Link>
                 ),
               )}

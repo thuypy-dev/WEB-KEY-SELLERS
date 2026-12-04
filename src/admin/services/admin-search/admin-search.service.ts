@@ -17,18 +17,18 @@ export class AdminSearchService {
         where: {
           OR: [
             { code: { contains: keyword } }, // Tìm theo mã đơn
-            { user: { email: { contains: keyword } } } // Tìm theo email khách
-          ]
+            { user: { email: { contains: keyword } } }, // Tìm theo email khách
+          ],
         },
         take: 5, // Chỉ lấy 5 kết quả
-        orderBy: { createdAt: 'desc' }
+        orderBy: { createdAt: 'desc' },
       }),
 
       // 2. Tìm sản phẩm (theo Tên)
       this.prisma.product.findMany({
         where: { name: { contains: keyword } }, // Tìm tương đối (LIKE)
         take: 5,
-        select: { id: true, name: true, thumbnail: true }
+        select: { id: true, name: true, thumbnail: true },
       }),
 
       // 3. Tìm khách hàng (theo Email hoặc Tên)
@@ -36,13 +36,13 @@ export class AdminSearchService {
         where: {
           OR: [
             { email: { contains: keyword } },
-            { fullName: { contains: keyword } }
+            { fullName: { contains: keyword } },
           ],
-          role: 'USER' // Chỉ tìm khách thường
+          role: 'USER', // Chỉ tìm khách thường
         },
         take: 5,
-        select: { id: true, email: true, fullName: true }
-      })
+        select: { id: true, email: true, fullName: true },
+      }),
     ]);
 
     return { orders, products, users };

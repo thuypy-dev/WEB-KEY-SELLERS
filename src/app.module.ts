@@ -17,13 +17,15 @@ import { MailModule } from './mail/mail.module';
 @Module({
   imports: [
     ConfigModule.forRoot({
-      isGlobal: true
+      isGlobal: true,
     }),
     ScheduleModule.forRoot(),
-    ThrottlerModule.forRoot([{
-      ttl: 60000, // Thời gian sống: 60000ms = 60 giây
-      limit: 150, // Giới hạn: Tối đa 100 request mỗi 60 giây cho 1 IP
-    }]),
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000, // Thời gian sống: 60000ms = 60 giây
+        limit: 150, // Giới hạn: Tối đa 100 request mỗi 60 giây cho 1 IP
+      },
+    ]),
     MailModule,
     AuthModule,
     PrismaModule,
@@ -31,9 +33,7 @@ import { MailModule } from './mail/mail.module';
     AdminModule,
     StorefrontModule,
   ],
-  controllers: [
-    AuthController,
-  ],
+  controllers: [AuthController],
   providers: [
     AuthService,
     // Rate limiting guard
@@ -48,4 +48,4 @@ import { MailModule } from './mail/mail.module';
     },
   ],
 })
-export class AppModule { }
+export class AppModule {}

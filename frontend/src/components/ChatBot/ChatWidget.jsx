@@ -14,8 +14,10 @@ import { Link } from 'react-router-dom';
 import axiosClient from '../../store/axiosClient';
 import useAuthStore from '../../store/useAuthStore';
 import useCartStore from '../../store/useCartStore';
+import useLanguageStore from '../../store/useLanguageStore';
 
 const ChatWidget = () => {
+  const { t } = useLanguageStore();
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [inputValue, setInputValue] = useState('');

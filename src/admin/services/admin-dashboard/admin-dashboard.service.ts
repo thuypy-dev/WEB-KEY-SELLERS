@@ -8,30 +8,34 @@ export class AdminDashboardService {
 
   async getDashboardData() {
     // 1. Thống kê tổng quan (Stats)
-    const [totalRevenue, totalOrders, totalUsers, totalProducts] = await Promise.all([
-      this.prisma.order.aggregate({ _sum: { totalAmount: true }, where: { status: 'COMPLETED' } }),
-      this.prisma.order.count(),
-      this.prisma.user.count({ where: { role: 'USER' } }),
-      this.prisma.product.count({ where: { isDeleted: false } }),
-    ]);
+    const [totalRevenue, totalOrders, totalUsers, totalProducts] =
+      await Promise.all([
+        this.prisma.order.aggregate({
+          _sum: { totalAmount: true },
+          where: { status: 'COMPLETED' },
+        }),
+        this.prisma.order.count(),
+        this.prisma.user.count({ where: { role: 'USER' } }),
+        this.prisma.product.count({ where: { isDeleted: false } }),
+      ]);
 
     // 2. Đơn hàng gần đây (5 đơn mới nhất)
     const recentOrders = await this.prisma.order.findMany({
       take: 5,
       orderBy: { createdAt: 'desc' },
-      include: { user: { select: { fullName: true, email: true } } }
+      include: { user: { select: { fullName: true, email: true } } },
     });
 
     // 3. Biểu đồ doanh thu (7 ngày gần nhất)
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-    
+
     const ordersLast7Days = await this.prisma.order.findMany({
       where: {
         createdAt: { gte: sevenDaysAgo },
-        status: 'COMPLETED'
+        status: 'COMPLETED',
       },
-      select: { createdAt: true, totalAmount: true }
+      select: { createdAt: true, totalAmount: true },
     });
 
     // Gom nhóm doanh thu theo ngày
@@ -47,33 +51,35 @@ export class AdminDashboardService {
     });
 
     // Lấy thông tin chi tiết sản phẩm từ các variant bán chạy
-    const bestSellers = await Promise.all(topVariants.map(async (item) => {
+    const bestSellers = await Promise.all(
+      topVariants.map(async (item) => {
         const variant = await this.prisma.productVariant.findUnique({
-            where: { id: item.variantId },
-            include: { product: true }
+          where: { id: item.variantId },
+          include: { product: true },
         });
         return {
-            productId: variant?.product.id,
-            name: variant?.product.name, // Hoặc variant?.name nếu muốn chi tiết
-            productName: variant?.product.name,
-            variantName: variant?.name,
-            thumbnail: variant?.product.thumbnail,
-            isHot: variant?.product.isHot,
-            sold: item._sum.quantity,
-            revenue: Number(variant?.price) * (item._sum.quantity || 0)
+          productId: variant?.product.id,
+          name: variant?.product.name, // Hoặc variant?.name nếu muốn chi tiết
+          productName: variant?.product.name,
+          variantName: variant?.name,
+          thumbnail: variant?.product.thumbnail,
+          isHot: variant?.product.isHot,
+          sold: item._sum.quantity,
+          revenue: Number(variant?.price) * (item._sum.quantity || 0),
         };
-    }));
+      }),
+    );
 
     return {
       stats: {
         revenue: totalRevenue._sum.totalAmount || 0,
         orders: totalOrders,
         users: totalUsers,
-        products: totalProducts
+        products: totalProducts,
       },
       recentOrders,
       chartData,
-      bestSellers
+      bestSellers,
     };
   }
 
@@ -81,50 +87,52 @@ export class AdminDashboardService {
    * Tổng hợp thông báo thực tế cho Admin/Staff: đơn hàng chờ xử lý, kho sắp hết key, đánh giá mới.
    */
   async getNotifications() {
-    const [pendingOrders, variantsWithStock, recentReviews] = await Promise.all([
-      this.prisma.order.findMany({
-        where: { status: 'PENDING' },
-        take: 5,
-        orderBy: { createdAt: 'desc' },
-        select: {
-          id: true,
-          code: true,
-          totalAmount: true,
-          createdAt: true,
-          user: { select: { fullName: true, email: true } },
-        },
-      }),
-      this.prisma.productVariant.findMany({
-        where: {
-          isDeleted: false,
-          product: { isDeleted: false, isActive: true },
-        },
-        select: {
-          id: true,
-          name: true,
-          updatedAt: true,
-          product: { select: { name: true } },
-          _count: {
-            select: {
-              stockItems: { where: { status: StockStatus.AVAILABLE } },
+    const [pendingOrders, variantsWithStock, recentReviews] = await Promise.all(
+      [
+        this.prisma.order.findMany({
+          where: { status: 'PENDING' },
+          take: 5,
+          orderBy: { createdAt: 'desc' },
+          select: {
+            id: true,
+            code: true,
+            totalAmount: true,
+            createdAt: true,
+            user: { select: { fullName: true, email: true } },
+          },
+        }),
+        this.prisma.productVariant.findMany({
+          where: {
+            isDeleted: false,
+            product: { isDeleted: false, isActive: true },
+          },
+          select: {
+            id: true,
+            name: true,
+            updatedAt: true,
+            product: { select: { name: true } },
+            _count: {
+              select: {
+                stockItems: { where: { status: StockStatus.AVAILABLE } },
+              },
             },
           },
-        },
-      }),
-      this.prisma.review.findMany({
-        where: { isDeleted: false },
-        take: 5,
-        orderBy: { createdAt: 'desc' },
-        select: {
-          id: true,
-          rating: true,
-          comment: true,
-          createdAt: true,
-          user: { select: { fullName: true, email: true } },
-          product: { select: { name: true } },
-        },
-      }),
-    ]);
+        }),
+        this.prisma.review.findMany({
+          where: { isDeleted: false },
+          take: 5,
+          orderBy: { createdAt: 'desc' },
+          select: {
+            id: true,
+            rating: true,
+            comment: true,
+            createdAt: true,
+            user: { select: { fullName: true, email: true } },
+            product: { select: { name: true } },
+          },
+        }),
+      ],
+    );
 
     const lowStockVariants = variantsWithStock
       .filter((v) => v._count.stockItems <= 2)
@@ -145,7 +153,10 @@ export class AdminDashboardService {
         return {
           id: `stock-${variant.id}-${remaining}`,
           type: 'stock' as const,
-          title: remaining === 0 ? 'Hết key trong kho' : `Sắp hết key (còn ${remaining})`,
+          title:
+            remaining === 0
+              ? 'Hết key trong kho'
+              : `Sắp hết key (còn ${remaining})`,
           description: `${variant.product.name} — ${variant.name}`,
           link: '/admin/stock',
           createdAt: variant.updatedAt,
@@ -159,7 +170,10 @@ export class AdminDashboardService {
         link: '/admin/reviews',
         createdAt: review.createdAt,
       })),
-    ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    ].sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    );
 
     return {
       notifications,
@@ -174,22 +188,22 @@ export class AdminDashboardService {
   // Helper: Gom đơn hàng theo ngày để vẽ biểu đồ
   private groupRevenueByDay(orders: any[]) {
     const days = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
-    
+
     const result: { name: string; fullDate: string; revenue: number }[] = [];
-    
+
     // Tạo mảng 7 ngày gần nhất (ngược về quá khứ)
     for (let i = 6; i >= 0; i--) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
-        const dateStr = d.toISOString().split('T')[0]; // YYYY-MM-DD
-        const dayLabel = days[d.getDay()]; // T2, T3...
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const dateStr = d.toISOString().split('T')[0]; // YYYY-MM-DD
+      const dayLabel = days[d.getDay()]; // T2, T3...
 
-        // Tính tổng tiền của ngày đó
-        const total = orders
-            .filter(o => o.createdAt.toISOString().startsWith(dateStr))
-            .reduce((sum, o) => sum + Number(o.totalAmount), 0);
+      // Tính tổng tiền của ngày đó
+      const total = orders
+        .filter((o) => o.createdAt.toISOString().startsWith(dateStr))
+        .reduce((sum, o) => sum + Number(o.totalAmount), 0);
 
-        result.push({ name: dayLabel, fullDate: dateStr, revenue: total });
+      result.push({ name: dayLabel, fullDate: dateStr, revenue: total });
     }
     return result;
   }

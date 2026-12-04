@@ -22,7 +22,7 @@ export class CreateOrderDto {
   @ValidateNested({ each: true })
   @Type(() => OrderItemDto)
   items: OrderItemDto[]; // Danh sách các món hàng
-  
+
   @IsNumber()
   totalAmount: number; // Tổng tiền thanh toán
 }

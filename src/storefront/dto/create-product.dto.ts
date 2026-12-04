@@ -9,4 +9,3 @@ export class CreateProductDto {
   @IsNotEmpty()
   slug: string;
 }
-

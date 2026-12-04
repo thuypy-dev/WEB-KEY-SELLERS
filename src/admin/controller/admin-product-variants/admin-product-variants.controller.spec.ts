@@ -9,7 +9,9 @@ describe('AdminProductVariantsController', () => {
       controllers: [AdminProductVariantsController],
     }).compile();
 
-    controller = module.get<AdminProductVariantsController>(AdminProductVariantsController);
+    controller = module.get<AdminProductVariantsController>(
+      AdminProductVariantsController,
+    );
   });
 
   it('should be defined', () => {

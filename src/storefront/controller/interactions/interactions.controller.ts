@@ -9,14 +9,20 @@ export class InteractionsController {
 
   @Post('log')
   // @UseGuards(JwtAuthGuard) // Mở nếu muốn bắt buộc login
-  async logAction(@Body() body: { userId: string; productId: number; type: InteractionType }) {
-    return this.interactionsService.logInteraction(body.userId, body.productId, body.type);
+  async logAction(
+    @Body() body: { userId: string; productId: number; type: InteractionType },
+  ) {
+    return this.interactionsService.logInteraction(
+      body.userId,
+      body.productId,
+      body.type,
+    );
   }
 
   @Get('recommend')
   async getRecommend(@Req() req) {
     // Lấy userId từ token hoặc query param
-    const userId = req.query.userId as string; 
+    const userId = req.query.userId as string;
     return this.interactionsService.getRecommendations(userId);
   }
 }

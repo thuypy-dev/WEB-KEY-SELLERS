@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { HttpModule } from "@nestjs/axios";
+import { HttpModule } from '@nestjs/axios';
 
 import { AdminProductService } from './services/admin-product/admin-product.service';
 import { AdminCategoryService } from './services/admin-category/admin-category.service';
@@ -27,34 +27,34 @@ import { AdminReviewsService } from './services/admin-reviews/admin-reviews.serv
 import { AdminReviewsController } from './controller/admin-reviews/admin-reviews.controller';
 
 @Module({
-    imports: [HttpModule],
-    controllers: [
-        AdminCategoryController,
-        AdminProductController,
-        AdminProductVariantsController,
-        AdminStockitemController,
-        UserController,
-        AdminOrdersController,
-        AdminSettingsController,
-        ChatController,
-        AdminDashboardController,
-        AdminSearchController,
-        AdminReviewsController
-    ],
-    providers: [
-        CloudinaryService,
-        AdminProductService,
-        AdminCategoryService,
-        AdminProductVariantsService,
-        AdminStockitemService,
-        EncryptionService,
-        AdminUserService,
-        AdminOrdersService,
-        AdminSettingsService,
-        ChatService,
-        AdminDashboardService,
-        AdminSearchService,
-        AdminReviewsService,
-    ]
+  imports: [HttpModule],
+  controllers: [
+    AdminCategoryController,
+    AdminProductController,
+    AdminProductVariantsController,
+    AdminStockitemController,
+    UserController,
+    AdminOrdersController,
+    AdminSettingsController,
+    ChatController,
+    AdminDashboardController,
+    AdminSearchController,
+    AdminReviewsController,
+  ],
+  providers: [
+    CloudinaryService,
+    AdminProductService,
+    AdminCategoryService,
+    AdminProductVariantsService,
+    AdminStockitemService,
+    EncryptionService,
+    AdminUserService,
+    AdminOrdersService,
+    AdminSettingsService,
+    ChatService,
+    AdminDashboardService,
+    AdminSearchService,
+    AdminReviewsService,
+  ],
 })
 export class AdminModule {}

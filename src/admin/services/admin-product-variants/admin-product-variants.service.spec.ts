@@ -9,7 +9,9 @@ describe('AdminProductVariantsService', () => {
       providers: [AdminProductVariantsService],
     }).compile();
 
-    service = module.get<AdminProductVariantsService>(AdminProductVariantsService);
+    service = module.get<AdminProductVariantsService>(
+      AdminProductVariantsService,
+    );
   });
 
   it('should be defined', () => {

@@ -27,7 +27,9 @@ describe('AdminProductController', () => {
         {
           provide: CloudinaryService,
           useValue: {
-            uploadImage: jest.fn().mockResolvedValue('http://example.com/image.jpg'),
+            uploadImage: jest
+              .fn()
+              .mockResolvedValue('http://example.com/image.jpg'),
           },
         },
       ],

@@ -173,18 +173,18 @@ const SettingsPage = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         {/* Sidebar Menu */}
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-2 h-fit space-y-1">
-          {tabs.map(({ id, label, icon: Icon }) => (
+          {tabs.map((tab) => (
             <button
-              key={id}
+              key={tab.id}
               type="button"
-              onClick={() => setActiveTab(id)}
+              onClick={() => setActiveTab(tab.id)}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${
-                activeTab === id
+                activeTab === tab.id
                   ? 'bg-slate-800 text-white'
                   : 'text-gray-400 hover:text-white'
               }`}
             >
-              <Icon size={18} /> {label}
+              {React.createElement(tab.icon, { size: 18 })} {tab.label}
             </button>
           ))}
         </div>

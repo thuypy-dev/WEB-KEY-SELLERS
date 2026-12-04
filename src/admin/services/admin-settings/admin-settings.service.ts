@@ -15,7 +15,9 @@ export class AdminSettingsService {
         process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS,
       ),
       googleOAuthConfigured: Boolean(process.env.GOOGLE_CLIENT_ID),
-      aiServiceConfigured: Boolean(process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000'),
+      aiServiceConfigured: Boolean(
+        process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000',
+      ),
     };
   }
 
@@ -52,7 +54,10 @@ export class AdminSettingsService {
       where: { id: 1 },
     });
     const currentExtended = parseExtendedSettings(existing?.settingsJson);
-    const mergedExtended = extractExtendedPayload({ ...currentExtended, ...data });
+    const mergedExtended = extractExtendedPayload({
+      ...currentExtended,
+      ...data,
+    });
 
     const updated = await this.prisma.systemConfig.upsert({
       where: { id: 1 },
@@ -60,15 +65,15 @@ export class AdminSettingsService {
         maintenanceMode:
           typeof data.maintenanceMode === 'boolean'
             ? data.maintenanceMode
-            : existing?.maintenanceMode ?? false,
+            : (existing?.maintenanceMode ?? false),
         emailNotification:
           typeof data.emailNotification === 'boolean'
             ? data.emailNotification
-            : existing?.emailNotification ?? true,
+            : (existing?.emailNotification ?? true),
         bankInfo:
           typeof data.bankInfo === 'string'
             ? data.bankInfo
-            : existing?.bankInfo ?? '',
+            : (existing?.bankInfo ?? ''),
         settingsJson: JSON.stringify(mergedExtended),
       },
       create: {

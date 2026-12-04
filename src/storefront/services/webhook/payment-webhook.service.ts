@@ -21,7 +21,9 @@ export class PaymentWebhookService {
 
   constructor(private readonly prisma: PrismaService) {}
 
-  private extractHeaderToken(headers: Record<string, string | string[] | undefined>): string {
+  private extractHeaderToken(
+    headers: Record<string, string | string[] | undefined>,
+  ): string {
     const authHeader = String(headers['authorization'] || '');
     if (authHeader.toLowerCase().startsWith('apikey ')) {
       return authHeader.slice(7).trim();
@@ -42,7 +44,9 @@ export class PaymentWebhookService {
     return timingSafeEqual(a, b);
   }
 
-  private normalizeTransactions(payload: Record<string, any>): NormalizedTransaction[] {
+  private normalizeTransactions(
+    payload: Record<string, any>,
+  ): NormalizedTransaction[] {
     // 1. Casso format: { error: 0, data: [{ amount, description }] }
     if (Array.isArray(payload?.data)) {
       return payload.data
@@ -55,7 +59,10 @@ export class PaymentWebhookService {
     }
 
     // 2. SePay format: { transferType: 'in', transferAmount, content, description }
-    if (payload?.transferType && String(payload.transferType).toLowerCase() !== 'in') {
+    if (
+      payload?.transferType &&
+      String(payload.transferType).toLowerCase() !== 'in'
+    ) {
       return [];
     }
 
@@ -66,7 +73,9 @@ export class PaymentWebhookService {
       {
         amount,
         content: String(payload?.content || payload?.description || ''),
-        explicitOrderCode: payload?.orderCode ? String(payload.orderCode) : undefined,
+        explicitOrderCode: payload?.orderCode
+          ? String(payload.orderCode)
+          : undefined,
       },
     ];
   }
@@ -82,7 +91,9 @@ export class PaymentWebhookService {
     payload: Record<string, any>,
     headers: Record<string, string | string[] | undefined>,
   ) {
-    const config = await this.prisma.systemConfig.findUnique({ where: { id: 1 } });
+    const config = await this.prisma.systemConfig.findUnique({
+      where: { id: 1 },
+    });
     const extended = parseExtendedSettings(config?.settingsJson);
 
     if (!extended.autoPaymentEnabled) {
@@ -94,7 +105,9 @@ export class PaymentWebhookService {
     }
 
     if (!extended.webhookSecret) {
-      throw new UnauthorizedException('Chưa cấu hình Webhook Secret trên hệ thống.');
+      throw new UnauthorizedException(
+        'Chưa cấu hình Webhook Secret trên hệ thống.',
+      );
     }
 
     const providedToken = this.extractHeaderToken(headers);
@@ -104,7 +117,11 @@ export class PaymentWebhookService {
 
     const transactions = this.normalizeTransactions(payload);
     if (transactions.length === 0) {
-      return { success: true, processed: 0, message: 'Không có giao dịch tiền vào hợp lệ.' };
+      return {
+        success: true,
+        processed: 0,
+        message: 'Không có giao dịch tiền vào hợp lệ.',
+      };
     }
 
     const results: Array<{ orderCode: string; status: string }> = [];
@@ -112,7 +129,9 @@ export class PaymentWebhookService {
     for (const tx of transactions) {
       const bareCode = this.extractOrderCode(tx);
       if (!bareCode) {
-        this.logger.warn(`Webhook bỏ qua giao dịch không chứa mã đơn: "${tx.content}"`);
+        this.logger.warn(
+          `Webhook bỏ qua giao dịch không chứa mã đơn: "${tx.content}"`,
+        );
         continue;
       }
 
@@ -175,7 +194,9 @@ export class PaymentWebhookService {
         data: { status: OrderStatus.COMPLETED },
       });
 
-      this.logger.log(`✅ Auto-fulfilled order ${order.code} (${receivedAmount}đ)`);
+      this.logger.log(
+        `✅ Auto-fulfilled order ${order.code} (${receivedAmount}đ)`,
+      );
       return { orderCode: order.code, status: 'COMPLETED' };
     });
   }

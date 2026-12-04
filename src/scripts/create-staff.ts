@@ -20,8 +20,10 @@ async function createStaff() {
         role: Role.STAFF,
       },
       {
-        email: configService.get<string>('EMAIL_SUPPORT') || 'support@pdtkey.com',
-        password: configService.get<string>('PASSWORD_SUPPORT') || 'Staff@123456',
+        email:
+          configService.get<string>('EMAIL_SUPPORT') || 'support@pdtkey.com',
+        password:
+          configService.get<string>('PASSWORD_SUPPORT') || 'Staff@123456',
         fullName: 'Chăm sóc Khách hàng',
         role: Role.SUPPORT,
       },
@@ -41,7 +43,9 @@ async function createStaff() {
           role: item.role,
         },
       });
-      console.log(`✅ Đã khởi tạo nhân viên: ${staff.fullName} (${staff.email}) - Vai trò: ${staff.role}`);
+      console.log(
+        `✅ Đã khởi tạo nhân viên: ${staff.fullName} (${staff.email}) - Vai trò: ${staff.role}`,
+      );
     }
   } catch (error) {
     console.error('❌ Tự khởi tạo nhân viên thất bại:', error);

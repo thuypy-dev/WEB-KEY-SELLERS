@@ -9,17 +9,21 @@ export class SearchController {
   @Public()
   @Get()
   async globalSearch(
-      @Query('q') q: string,
-      @Query('sort') sort: string,
-      @Query('category') category: string // Nhận thêm param category
+    @Query('q') q: string,
+    @Query('sort') sort: string,
+    @Query('category') category: string, // Nhận thêm param category
   ) {
-    return this.searchService.searchAll(q, sort, category ? Number(category) : undefined);
+    return this.searchService.searchAll(
+      q,
+      sort,
+      category ? Number(category) : undefined,
+    );
   }
 
   // API mới để lấy danh sách filter
   @Public()
   @Get('filters')
   async getFilters() {
-      return this.searchService.getCategoriesForFilter();
+    return this.searchService.getCategoriesForFilter();
   }
 }

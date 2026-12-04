@@ -1,4 +1,15 @@
-import { Controller, Get, Post, Param, Query, UseGuards, DefaultValuePipe, ParseIntPipe, Patch, Body } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Param,
+  Query,
+  UseGuards,
+  DefaultValuePipe,
+  ParseIntPipe,
+  Patch,
+  Body,
+} from '@nestjs/common';
 import { AdminUserService } from '../../services/admin-user/admin-user.service';
 import { JwtAuthGuard } from '../../../auth/guards/jwt-auth.guard';
 import { RoleGuard } from '../../guard/role.guard';
@@ -27,16 +38,17 @@ export class UserController {
   ) {
     let roleFilter: Role[] | undefined = undefined;
     if (roles) {
-        roleFilter = roles.split(',').map(r => r.trim() as Role);
+      roleFilter = roles.split(',').map((r) => r.trim() as Role);
     }
     return this.userService.findAll({ page, limit, search, role: roleFilter });
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) { // User ID là String
+  findOne(@Param('id') id: string) {
+    // User ID là String
     return this.userService.findOne(id);
   }
-  
+
   @Patch(':id')
   @Roles(Role.ADMIN)
   update(@Param('id') id: string, @Body() data: any) {

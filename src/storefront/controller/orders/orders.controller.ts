@@ -21,7 +21,7 @@ export class OrdersController {
     // BẢO MẬT: Lấy userId từ Token gán đè vào DTO
     // Tránh việc User A gửi request nhưng điền userId của User B
     createOrderDto.userId = req.user.userId;
-    
+
     return this.ordersService.create(createOrderDto);
   }
 

@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Body, Param, UseGuards, ParseIntPipe, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  UseGuards,
+  ParseIntPipe,
+  Query,
+} from '@nestjs/common';
 import { ReviewsService } from '../../services/reviews/reviews.service';
 import { CreateReviewDto } from '../../dto/create-review.dto';
 import { JwtAuthGuard } from '../../../auth/guards/jwt-auth.guard';
@@ -18,7 +27,7 @@ export class ReviewsController {
   @UseGuards(JwtAuthGuard)
   async createReview(
     @GetUser('userId') userId: string,
-    @Body() dto: CreateReviewDto
+    @Body() dto: CreateReviewDto,
   ) {
     return this.reviewsService.create(userId, dto);
   }
@@ -29,9 +38,12 @@ export class ReviewsController {
   @UseGuards(JwtAuthGuard)
   async checkEligibility(
     @GetUser('userId') userId: string,
-    @Param('productId', ParseIntPipe) productId: number
+    @Param('productId', ParseIntPipe) productId: number,
   ) {
-    const isEligible = await this.reviewsService.checkEligibility(userId, productId);
+    const isEligible = await this.reviewsService.checkEligibility(
+      userId,
+      productId,
+    );
     return { canReview: isEligible };
   }
 }

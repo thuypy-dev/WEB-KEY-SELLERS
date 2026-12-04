@@ -8,14 +8,18 @@ export class InteractionsService {
 
   // BẢNG QUY ĐỔI ĐIỂM SỐ (Trọng số)
   private readonly SCORE_MAP = {
-    [InteractionType.VIEW]: 1,          // Xem lướt qua: 1 điểm
-    [InteractionType.READ_MORE]: 2,     // Đọc kỹ mô tả: 2 điểm
-    [InteractionType.ADD_TO_CART]: 5,   // Thêm giỏ hàng: 5 điểm
-    [InteractionType.PURCHASE]: 10,     // Mua hàng: 10 điểm
+    [InteractionType.VIEW]: 1, // Xem lướt qua: 1 điểm
+    [InteractionType.READ_MORE]: 2, // Đọc kỹ mô tả: 2 điểm
+    [InteractionType.ADD_TO_CART]: 5, // Thêm giỏ hàng: 5 điểm
+    [InteractionType.PURCHASE]: 10, // Mua hàng: 10 điểm
   };
 
   // Hàm ghi nhận tương tác
-  async logInteraction(userId: string, productId: number, type: InteractionType) {
+  async logInteraction(
+    userId: string,
+    productId: number,
+    type: InteractionType,
+  ) {
     const score = this.SCORE_MAP[type] || 1;
 
     return this.prisma.userInteraction.create({
@@ -37,10 +41,10 @@ export class InteractionsService {
       include: {
         product: {
           include: {
-            variants: { take: 1, select: { price: true, orginalPrice: true } }
-          }
-        }
-      }
+            variants: { take: 1, select: { price: true, orginalPrice: true } },
+          },
+        },
+      },
     });
   }
 }

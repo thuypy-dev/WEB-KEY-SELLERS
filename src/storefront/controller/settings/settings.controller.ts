@@ -13,8 +13,11 @@ export class SettingsController {
     });
 
     const extended = parseExtendedSettings(config?.settingsJson);
-    const { adminNotifyEmail: _hiddenEmail, webhookSecret: _hiddenSecret, ...publicFields } =
-      extended;
+    const {
+      adminNotifyEmail: _hiddenEmail,
+      webhookSecret: _hiddenSecret,
+      ...publicFields
+    } = extended;
 
     return {
       maintenanceMode: config?.maintenanceMode ?? false,

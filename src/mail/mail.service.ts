@@ -23,7 +23,9 @@ export class MailService {
         secure: port === 465,
         auth: { user, pass },
       });
-      this.logger.log(`SMTP Mailer initialized successfully with ${host}:${port}`);
+      this.logger.log(
+        `SMTP Mailer initialized successfully with ${host}:${port}`,
+      );
     } else {
       this.logger.warn(
         'SMTP credentials not fully provided in .env (SMTP_HOST, SMTP_USER, SMTP_PASS). Emails will be logged to Console for Development.',
@@ -31,7 +33,11 @@ export class MailService {
     }
   }
 
-  async sendPasswordResetOtp(toEmail: string, otp: string, userName?: string): Promise<boolean> {
+  async sendPasswordResetOtp(
+    toEmail: string,
+    otp: string,
+    userName?: string,
+  ): Promise<boolean> {
     const displayName = userName || 'Quý khách';
     const appName = 'PDTKEY';
     const supportEmail = process.env.EMAIL_SUPPORT || 'support@pdtkey.com';
@@ -161,7 +167,10 @@ export class MailService {
         this.logger.log(`✅ Đã gửi email OTP thành công tới ${toEmail}`);
         return true;
       } catch (err) {
-        this.logger.error(`❌ Gửi email qua SMTP thất bại: ${err.message}`, err.stack);
+        this.logger.error(
+          `❌ Gửi email qua SMTP thất bại: ${err.message}`,
+          err.stack,
+        );
         return false;
       }
     }
@@ -180,7 +189,9 @@ export class MailService {
       currency: 'VND',
     }).format(totalAmount);
 
-    this.logger.log(`🛒 [NEW ORDER] ${orderCode} - ${formattedTotal} -> Notify: ${toEmail}`);
+    this.logger.log(
+      `🛒 [NEW ORDER] ${orderCode} - ${formattedTotal} -> Notify: ${toEmail}`,
+    );
 
     if (!this.transporter || !toEmail) {
       return true;
@@ -202,7 +213,9 @@ export class MailService {
       });
       return true;
     } catch (err) {
-      this.logger.error(`❌ Gửi email thông báo đơn hàng thất bại: ${err.message}`);
+      this.logger.error(
+        `❌ Gửi email thông báo đơn hàng thất bại: ${err.message}`,
+      );
       return false;
     }
   }

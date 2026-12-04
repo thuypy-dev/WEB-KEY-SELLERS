@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from '@nestjs/common';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { Prisma, Role } from '@prisma/client';
 import * as argon2 from 'argon2';
@@ -9,17 +13,21 @@ export class AdminUserService {
   constructor(private readonly prisma: PrismaService) {}
 
   // --- 1. LẤY DANH SÁCH USER ---
-  async findAll(params: { page?: number; limit?: number; search?: string; role?: Role[] }) {
+  async findAll(params: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    role?: Role[];
+  }) {
     const { page = 1, limit = 10, search, role } = params;
     const skip = (page - 1) * limit;
 
     const where: Prisma.UserWhereInput = {
       role: role && role.length > 0 ? { in: role } : undefined,
-      
-      OR: search ? [
-        { email: { contains: search } },
-        { fullName: { contains: search } }
-      ] : undefined,
+
+      OR: search
+        ? [{ email: { contains: search } }, { fullName: { contains: search } }]
+        : undefined,
     };
 
     const [users, total] = await Promise.all([
@@ -28,7 +36,8 @@ export class AdminUserService {
         skip,
         take: limit,
         orderBy: { createdAt: 'desc' },
-        select: { // Chỉ lấy các trường cần thiết, BỎ PASSWORD
+        select: {
+          // Chỉ lấy các trường cần thiết, BỎ PASSWORD
           id: true,
           email: true,
           fullName: true,
@@ -36,11 +45,11 @@ export class AdminUserService {
           balance: true,
           createdAt: true,
           _count: {
-            select: { orders: true } // Đếm số đơn hàng
-          }
-        }
+            select: { orders: true }, // Đếm số đơn hàng
+          },
+        },
       }),
-      this.prisma.user.count({ where })
+      this.prisma.user.count({ where }),
     ]);
 
     return {
@@ -49,13 +58,14 @@ export class AdminUserService {
         total,
         page,
         limit,
-        totalPage: Math.ceil(total / limit)
-      }
+        totalPage: Math.ceil(total / limit),
+      },
     };
   }
 
   // --- 2. LẤY CHI TIẾT 1 USER (KÈM LỊCH SỬ GIAO DỊCH) ---
-  async findOne(id: string) { // Lưu ý: ID User là String (CUID)
+  async findOne(id: string) {
+    // Lưu ý: ID User là String (CUID)
     const user = await this.prisma.user.findUnique({
       where: { id },
       include: {
@@ -63,19 +73,19 @@ export class AdminUserService {
           take: 5, // Lấy 5 đơn gần nhất
           orderBy: { createdAt: 'desc' },
           include: {
-             _count: { select: { items: true } }
-          }
+            _count: { select: { items: true } },
+          },
         },
         _count: {
-            select: { orders: true, reviews: true }
-        }
-      }
+          select: { orders: true, reviews: true },
+        },
+      },
     });
 
     if (!user) throw new NotFoundException('Người dùng không tồn tại');
-    
+
     // Loại bỏ password trước khi trả về
-    const { password, ...result } = user; 
+    const { password, ...result } = user;
     return result;
   }
 
@@ -88,10 +98,16 @@ export class AdminUserService {
       throw new BadRequestException('Email này đã được sử dụng');
     }
 
-    const rawPassword = data.password && data.password.trim() !== '' ? data.password : 'Staff@123456';
+    const rawPassword =
+      data.password && data.password.trim() !== ''
+        ? data.password
+        : 'Staff@123456';
     const passwordHash = await argon2.hash(rawPassword);
 
-    const assignedRole = data.role && Object.values(Role).includes(data.role) ? data.role : Role.STAFF;
+    const assignedRole =
+      data.role && Object.values(Role).includes(data.role)
+        ? data.role
+        : Role.STAFF;
 
     const staff = await this.prisma.user.create({
       data: {

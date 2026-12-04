@@ -1,6 +1,14 @@
-import { Injectable, InternalServerErrorException, Logger } from '@nestjs/common';
-import { v2 as cloudinary, UploadApiErrorResponse, UploadApiResponse } from 'cloudinary';
-import { Readable } from 'stream'; 
+import {
+  Injectable,
+  InternalServerErrorException,
+  Logger,
+} from '@nestjs/common';
+import {
+  v2 as cloudinary,
+  UploadApiErrorResponse,
+  UploadApiResponse,
+} from 'cloudinary';
+import { Readable } from 'stream';
 
 @Injectable()
 export class CloudinaryService {
@@ -32,8 +40,14 @@ export class CloudinaryService {
       const upload = cloudinary.uploader.upload_stream(
         { folder: 'vtv-key-products', resource_type: 'auto' },
         (error: UploadApiErrorResponse, result: UploadApiResponse) => {
-          if (error) return reject(new InternalServerErrorException(error.message));
-          if (!result) return reject(new InternalServerErrorException('Cloudinary upload failed to return a result.'));
+          if (error)
+            return reject(new InternalServerErrorException(error.message));
+          if (!result)
+            return reject(
+              new InternalServerErrorException(
+                'Cloudinary upload failed to return a result.',
+              ),
+            );
           resolve(result.secure_url);
         },
       );

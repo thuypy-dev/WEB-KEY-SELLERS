@@ -15,15 +15,15 @@ export class AdminReviewsService {
         orderBy: { createdAt: 'desc' },
         include: {
           user: { select: { email: true, fullName: true } },
-          product: { select: { name: true } }
-        }
+          product: { select: { name: true } },
+        },
       }),
-      this.prisma.review.count()
+      this.prisma.review.count(),
     ]);
 
     return {
       data: reviews,
-      meta: { total, page, limit, totalPage: Math.ceil(total / limit) }
+      meta: { total, page, limit, totalPage: Math.ceil(total / limit) },
     };
   }
 
@@ -36,7 +36,7 @@ export class AdminReviewsService {
     // Đồng thời có thể update lại avgRating của Product nếu muốn xịn (tùy chọn)
     return await this.prisma.review.update({
       where: { id },
-      data: { isDeleted: true }
+      data: { isDeleted: true },
     });
   }
 }

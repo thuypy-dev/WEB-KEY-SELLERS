@@ -1,4 +1,14 @@
-import { Controller, Get, Param, Query, Patch, Body, ParseIntPipe, UseGuards, DefaultValuePipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  Query,
+  Patch,
+  Body,
+  ParseIntPipe,
+  UseGuards,
+  DefaultValuePipe,
+} from '@nestjs/common';
 import { AdminOrdersService } from '../../services/admin-orders/admin-orders.service';
 import { JwtAuthGuard } from '../../../auth/guards/jwt-auth.guard';
 import { RoleGuard } from '../../guard/role.guard';
@@ -16,7 +26,7 @@ export class AdminOrdersController {
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
     @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
     @Query('search') search: string,
-    @Query('status') status: OrderStatus
+    @Query('status') status: OrderStatus,
   ) {
     return this.ordersService.findAll({ page, limit, search, status });
   }

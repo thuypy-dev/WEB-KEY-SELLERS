@@ -1,4 +1,9 @@
-import { CanActivate, ExecutionContext, Injectable, ServiceUnavailableException } from '@nestjs/common';
+import {
+  CanActivate,
+  ExecutionContext,
+  Injectable,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { Reflector } from '@nestjs/core';
 
@@ -6,7 +11,7 @@ import { Reflector } from '@nestjs/core';
 export class MaintenanceGuard implements CanActivate {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly reflector: Reflector
+    private readonly reflector: Reflector,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -28,7 +33,7 @@ export class MaintenanceGuard implements CanActivate {
     // Lưu ý: Để tối ưu hiệu năng thực tế, nên lưu biến này vào Redis hoặc Memory Cache
     // thay vì query DB mỗi lần. Nhưng với mức độ MVP, query DB vẫn ổn.
     const config = await this.prisma.systemConfig.findUnique({
-      where: { id: 1 }
+      where: { id: 1 },
     });
 
     // Nếu không có config hoặc bảo trì đang TẮT -> Cho qua
@@ -38,11 +43,11 @@ export class MaintenanceGuard implements CanActivate {
 
     // 3. NẾU ĐANG BẢO TRÌ -> CHẶN
     // (Nâng cao: Nếu user đang login và là ADMIN thì vẫn cho qua)
-    // Đoạn này cần logic check token để biết là Admin hay không, 
+    // Đoạn này cần logic check token để biết là Admin hay không,
     // nhưng để an toàn tuyệt đối cho Client, ta cứ chặn hết Guest.
     throw new ServiceUnavailableException({
-        message: 'Hệ thống đang bảo trì. Vui lòng quay lại sau!',
-        maintenance: true
+      message: 'Hệ thống đang bảo trì. Vui lòng quay lại sau!',
+      maintenance: true,
     });
   }
 }
