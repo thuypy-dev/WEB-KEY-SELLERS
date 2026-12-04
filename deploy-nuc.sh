@@ -35,10 +35,14 @@ echo "⏳ Đang đồng bộ cấu trúc database Prisma..."
 sleep 5
 $COMPOSE_CMD exec -T key-backend npx prisma db push || true
 
-echo "🌱 Đang nạp dữ liệu mẫu (Sản phẩm, Danh mục, Admin, Support)..."
-$COMPOSE_CMD exec -T key-backend npm run seed || true
-$COMPOSE_CMD exec -T key-backend npm run seed:admin || true
-$COMPOSE_CMD exec -T key-backend npm run seed:staff || true
+if grep -q '^RUN_SEED=false' .env 2>/dev/null; then
+    echo "⏭️  Bỏ qua seed dữ liệu mẫu (RUN_SEED=false)."
+else
+    echo "🌱 Đang nạp dữ liệu mẫu (Sản phẩm, Danh mục, Admin, Support)..."
+    $COMPOSE_CMD exec -T key-backend npm run seed || true
+    $COMPOSE_CMD exec -T key-backend npm run seed:admin || true
+    $COMPOSE_CMD exec -T key-backend npm run seed:staff || true
+fi
 
 echo ""
 echo "========================================================"
