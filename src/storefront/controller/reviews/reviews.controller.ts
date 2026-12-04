@@ -6,7 +6,6 @@ import {
   Param,
   UseGuards,
   ParseIntPipe,
-  Query,
 } from '@nestjs/common';
 import { ReviewsService } from '../../services/reviews/reviews.service';
 import { CreateReviewDto } from '../../dto/create-review.dto';

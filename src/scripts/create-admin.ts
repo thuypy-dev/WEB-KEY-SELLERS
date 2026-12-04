@@ -4,9 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../prisma/prisma.service';
 import * as argon2 from 'argon2';
 import { Role } from '@prisma/client';
-import { PrismaClient } from '@prisma/client';
 
-const prisma = new PrismaClient();
 async function create() {
   const app = await NestFactory.createApplicationContext(AppModule);
   const configService = app.get(ConfigService);
@@ -36,7 +34,7 @@ async function create() {
   }
 }
 
-create().catch((error) => {
+create().catch((_error) => {
   // console.log(error);
   process.exit(1);
 }); //.finally(async() => {

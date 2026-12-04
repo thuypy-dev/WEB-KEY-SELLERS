@@ -18,10 +18,12 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      - name: Install Backend dependencies & Build
+      - name: Install Backend dependencies, Lint, Test & Build
         run: |
           npm ci
           npx prisma generate
+          npx eslint src/ --quiet
+          npx jest src/storefront/services/webhook/payment-webhook.service.spec.ts src/storefront/services/orders/orders.service.spec.ts
           npm run build
 
       - name: Install Frontend dependencies, Lint & Build

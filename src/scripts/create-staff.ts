@@ -55,6 +55,6 @@ async function createStaff() {
   }
 }
 
-createStaff().catch((error) => {
+createStaff().catch((_error) => {
   process.exit(1);
 });

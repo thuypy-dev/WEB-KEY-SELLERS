@@ -85,7 +85,7 @@ export class AuthService {
     const tokens = await this.issueTokens(user.id, user.role);
 
     // Loại bỏ password trước khi trả về
-    const { password, ...rest } = user;
+    const { password: _password, ...rest } = user;
     return { ...tokens, user: rest };
   }
 
@@ -154,7 +154,7 @@ export class AuthService {
     }
 
     const tokens = await this.issueTokens(user.id, user.role);
-    const { password, ...rest } = user;
+    const { password: _password, ...rest } = user;
     return { ...tokens, user: rest };
   }
 
@@ -192,7 +192,7 @@ export class AuthService {
         where: { tokenId: oldJti },
         data: { revoked: true },
       });
-    } catch (error) {
+    } catch (_error) {
       throw new UnauthorizedException('Access denied');
     }
 

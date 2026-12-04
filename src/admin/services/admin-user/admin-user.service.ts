@@ -85,7 +85,7 @@ export class AdminUserService {
     if (!user) throw new NotFoundException('Người dùng không tồn tại');
 
     // Loại bỏ password trước khi trả về
-    const { password, ...result } = user;
+    const { password: _password, ...result } = user;
     return result;
   }
 

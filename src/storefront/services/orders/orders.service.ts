@@ -185,7 +185,7 @@ export class OrdersService {
                 stock.credential,
               ),
             };
-          } catch (e) {
+          } catch (_e) {
             return stock;
           }
         }),

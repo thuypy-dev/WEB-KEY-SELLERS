@@ -145,7 +145,7 @@ YÊU CẦU ĐỊNH DẠNG TRẢ VỀ DUY NHẤT LÀ JSON:
             textOutput =
               response.data?.candidates?.[0]?.content?.parts?.[0]?.text;
             if (textOutput) break; // Thành công, thoát vòng lặp
-          } catch (modelError: any) {
+          } catch (_modelError: any) {
             console.warn(
               `Thử model ${modelName} thất bại, chuyển sang model kế tiếp...`,
             );

@@ -5,10 +5,8 @@ import {
   Param,
   ParseIntPipe,
   Post,
-  UseGuards,
 } from '@nestjs/common';
 import { ChatService } from '../../services/chat/chat.service';
-import { JwtAuthGuard } from '../../../auth/guards/jwt-auth.guard';
 
 @Controller('chat')
 export class ChatController {

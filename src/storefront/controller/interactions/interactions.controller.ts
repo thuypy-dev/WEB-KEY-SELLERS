@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Get, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Post, Get, Req } from '@nestjs/common';
 import { InteractionsService } from '../../services/interactions/interactions.service';
 import { InteractionType } from '@prisma/client';
 // import { JwtAuthGuard } from ...

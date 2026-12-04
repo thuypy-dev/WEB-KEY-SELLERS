@@ -16,7 +16,7 @@ const parseJson = ({ value }: any) => {
   if (typeof value === 'string') {
     try {
       return JSON.parse(value);
-    } catch (error) {
+    } catch (_error) {
       return value; // Trả về nguyên gốc để Validator báo lỗi sau
     }
   }

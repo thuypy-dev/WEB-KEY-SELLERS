@@ -3,8 +3,6 @@ import {
   ConflictException,
   Injectable,
   NotFoundException,
-  Param,
-  UseGuards,
 } from '@nestjs/common';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { CreateProduct } from '../../dto/create-product.dto';
@@ -12,8 +10,6 @@ import { Prisma } from '@prisma/client';
 import slugify from 'slugify';
 import { FindAllProductDto } from '../../dto/findAll-product.dto';
 import { UpdateProduct } from '../../dto/update-product.dto';
-import { JwtAuthGuard } from '../../../auth/guards/jwt-auth.guard';
-import { RoleGuard } from '../../guard/role.guard';
 import { StockStatus } from '@prisma/client';
 
 @Injectable()

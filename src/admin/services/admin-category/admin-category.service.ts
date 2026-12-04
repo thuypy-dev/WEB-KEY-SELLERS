@@ -3,14 +3,11 @@ import {
   Injectable,
   InternalServerErrorException,
   NotFoundException,
-  Search,
 } from '@nestjs/common';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { CreateCategory } from '../../dto/create_category.dto';
 import slugify from 'slugify';
-import { constants } from 'buffer';
 import { UpdateCategoryDto } from '../../dto/update_category.dto';
-import e from 'express';
 import { Prisma } from '@prisma/client';
 
 @Injectable()

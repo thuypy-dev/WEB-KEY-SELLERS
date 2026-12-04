@@ -4,7 +4,6 @@ import { Type } from 'class-transformer';
 import {
   IsArray,
   IsEnum,
-  IsIn,
   IsInt,
   IsNotEmpty,
   IsOptional,
