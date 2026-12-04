@@ -1,7 +1,7 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings) :
-    DATABASE_URL : str = "mysql+aiomysql://root:RootPassword123@key_mysql:3306/vtv_key_sellers"
+    DATABASE_URL : str = "mysql+aiomysql://root:RootPassword123@key_mysql:3306/key_sellers"
     GEMINI_API_KEY : str = ""
 
     PROJECT_NAME : str = "VTV key sellers"
