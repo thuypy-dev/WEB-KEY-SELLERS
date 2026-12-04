@@ -52,8 +52,8 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=0611
-      - DATABASE_URL=${DATABASE_URL:-mysql://root:${MYSQL_ROOT_PASSWORD}@key_mysql:3306/${MYSQL_DATABASE:-key_sellers}}
-      - AI_SERVICE_URL=${AI_SERVICE_URL:-http://key_ai:8000/api/v1/ask}
+      - DATABASE_URL=mysql://root:${MYSQL_ROOT_PASSWORD}@key_mysql:3306/${MYSQL_DATABASE:-key_sellers}
+      - AI_SERVICE_URL=http://key_ai:8000/api/v1/ask
       - RUN_SEED=${RUN_SEED:-true}
       - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET is required}
       - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET is required}
