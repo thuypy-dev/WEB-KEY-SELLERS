@@ -134,7 +134,7 @@ export class MailService {
               © 2026 ${appName} • Nền tảng bản quyền số & phần mềm chính hãng
             </div>
             <div>
-              Hỗ trợ: <a href="mailto:${supportEmail}" style="color: #38bdf8; text-decoration: none;">${supportEmail}</a> &nbsp;|&nbsp; Hotline: <span style="color: #cbd5e1;">078829507</span>
+              Hỗ trợ: <a href="mailto:${supportEmail}" style="color: #38bdf8; text-decoration: none;">${supportEmail}</a> &nbsp;|&nbsp; Hotline: <span style="color: #cbd5e1;">0788829507</span>
             </div>
           </td>
         </tr>
@@ -167,5 +167,43 @@ export class MailService {
     }
 
     return true;
+  }
+
+  async sendNewOrderNotification(
+    toEmail: string,
+    orderCode: string,
+    totalAmount: number,
+    storeName = 'PDTKEY',
+  ): Promise<boolean> {
+    const formattedTotal = new Intl.NumberFormat('vi-VN', {
+      style: 'currency',
+      currency: 'VND',
+    }).format(totalAmount);
+
+    this.logger.log(`🛒 [NEW ORDER] ${orderCode} - ${formattedTotal} -> Notify: ${toEmail}`);
+
+    if (!this.transporter || !toEmail) {
+      return true;
+    }
+
+    try {
+      await this.transporter.sendMail({
+        from: `"${storeName}" <${process.env.SMTP_USER}>`,
+        to: toEmail,
+        subject: `[${storeName}] Đơn hàng mới ${orderCode} (${formattedTotal})`,
+        html: `
+          <div style="font-family: Inter, Arial, sans-serif; background:#0b1120; color:#e2e8f0; padding:24px; border-radius:12px;">
+            <h2 style="color:#38bdf8; margin:0 0 12px;">Có đơn hàng mới trên ${storeName}</h2>
+            <p style="margin:6px 0;">Mã đơn hàng: <strong>${orderCode}</strong></p>
+            <p style="margin:6px 0;">Tổng thanh toán: <strong style="color:#4ade80;">${formattedTotal}</strong></p>
+            <p style="margin-top:16px; font-size:12px; color:#94a3b8;">Thông báo tự động từ cấu hình hệ thống.</p>
+          </div>
+        `,
+      });
+      return true;
+    } catch (err) {
+      this.logger.error(`❌ Gửi email thông báo đơn hàng thất bại: ${err.message}`);
+      return false;
+    }
   }
 }

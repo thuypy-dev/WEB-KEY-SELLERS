@@ -78,11 +78,21 @@ const ProductCard = ({ product }) => {
                 <img
                   src={product.thumbnail}
                   alt={product.name}
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                    if (e.currentTarget.nextElementSibling) {
+                      e.currentTarget.nextElementSibling.style.display = 'flex';
+                    }
+                  }}
                   className="w-full h-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-110"
                 />
-              ) : (
-                <span className="text-2xl">📦</span>
-              )}
+              ) : null}
+              <span
+                className="text-2xl items-center justify-center w-full h-full"
+                style={{ display: product.thumbnail ? 'none' : 'flex' }}
+              >
+                📦
+              </span>
             </div>
 
             {/* Tên & Tag Danh Mục */}

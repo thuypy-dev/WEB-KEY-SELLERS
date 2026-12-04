@@ -27,7 +27,7 @@ export const productsPart4 = [
     slug: 'nord-vpn', 
     categorySlug: 'education',
     description: 'NordVPN là giải pháp bảo mật Internet hàng đầu thế giới, giúp bảo vệ tuyệt đối dữ liệu cá nhân và quyền riêng tư trực tuyến của bạn trước các mối đe dọa mạng. Với khả năng thay đổi địa chỉ IP sang hơn 60 quốc gia khác nhau, bạn có thể dễ dàng truy cập vào các nội dung bị chặn địa lý như Netflix US, Disney+ với tốc độ cực nhanh và ổn định. Dịch vụ hỗ trợ bảo vệ tối đa trên 6 thiết bị cùng lúc với công nghệ mã hóa tiên tiến, đảm bảo mọi hoạt động duyệt web của bạn luôn được ẩn danh.',
-    thumbnail: 'https://i0.wp.com/software.centrix.asia/wp-content/uploads/unnamed.jpg?fit=512%2C512&ssl=1',
+    thumbnail: 'https://s1.nordcdn.com/nordvpn/media/1.1583.0/images/global/favicon/apple-touch-icon-180x180.png',
     isHot: true, 
     avgRating: 4.7, 
     keywordNames: ["nordvpn", "vpn", "ip"],

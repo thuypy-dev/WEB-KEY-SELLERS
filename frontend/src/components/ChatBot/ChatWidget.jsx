@@ -253,7 +253,7 @@ const ChatWidget = () => {
         {/* Nút X to / Mở Chat */}
         <button
           onClick={() => setIsOpen((prev) => !prev)}
-          aria-label={isOpen ? 'Đóng chat' : 'Mở chat với trợ lý AI Fairy'}
+          aria-label={isOpen ? t('closeChat') : t('openAiChat')}
           className={`
             pointer-events-auto w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-2xl flex items-center justify-center 
             text-black transition-all duration-300 transform hover:scale-110 active:scale-95

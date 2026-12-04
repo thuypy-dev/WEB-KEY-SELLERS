@@ -1,7 +1,9 @@
 import React from 'react';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import useSettingsStore from '../store/useSettingsStore';
 
 const ContactPage = () => {
+  const settings = useSettingsStore((state) => state.settings);
   return (
     <div className="py-12 text-gray-300">
       <div className="container mx-auto px-4 max-w-5xl">
@@ -24,7 +26,7 @@ const ContactPage = () => {
                   <p className="text-xs text-gray-500 font-bold uppercase mb-1">
                     Email
                   </p>
-                  <p className="text-white font-medium">support@pdtkey.com</p>
+                  <p className="text-white font-medium">{settings.supportEmail || 'support@pdtkey.com'}</p>
                 </div>
               </li>
               <li className="flex items-center gap-4">
@@ -35,7 +37,7 @@ const ContactPage = () => {
                   <p className="text-xs text-gray-500 font-bold uppercase mb-1">
                     Hotline
                   </p>
-                  <p className="text-white font-medium">0788829507</p>
+                  <p className="text-white font-medium">{settings.hotline || '0788829507'}</p>
                 </div>
               </li>
               <li className="flex items-center gap-4">
@@ -47,7 +49,7 @@ const ContactPage = () => {
                     Địa chỉ
                   </p>
                   <p className="text-white font-medium">
-                    Tòa nhà PDT, TP Hồ Chí Minh, Việt Nam
+                    {settings.address || 'Tòa nhà PDT, TP Hồ Chí Minh, Việt Nam'}
                   </p>
                 </div>
               </li>

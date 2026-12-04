@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { ShieldCheck, QrCode, ArrowLeft, Loader, Copy, Check, Download, AlertCircle } from 'lucide-react';
 import useCartStore from '../store/useCartStore';
 import useAuthStore from '../store/useAuthStore';
+import useSettingsStore from '../store/useSettingsStore';
 import axiosClient from '../store/axiosClient';
 
 const formatCurrency = (amount) =>
@@ -14,15 +15,16 @@ const CheckoutPage = () => {
   const navigate = useNavigate();
   const { cart, clearCart } = useCartStore();
   const { user } = useAuthStore();
+  const settings = useSettingsStore((state) => state.settings);
 
   const [loading, setLoading] = useState(false);
   const [copiedField, setCopiedField] = useState(null);
 
-  // Cấu hình thông tin thanh toán ngân hàng (ưu tiên biến môi trường VITE_ hoặc mặc định)
-  const BANK_ID = import.meta.env.VITE_BANK_ID || 'MB';
-  const BANK_NAME = import.meta.env.VITE_BANK_NAME || 'MB Bank (Ngân hàng Quân Đội)';
-  const BANK_ACCOUNT_NO = import.meta.env.VITE_BANK_ACCOUNT_NO || '0788829507';
-  const BANK_ACCOUNT_NAME = import.meta.env.VITE_BANK_ACCOUNT_NAME || 'PHAN DUC THUY';
+  // Cấu hình thông tin thanh toán ngân hàng (đồng bộ từ /admin/settings -> SystemConfig)
+  const BANK_ID = settings.bankId || import.meta.env.VITE_BANK_ID || 'MB';
+  const BANK_NAME = settings.bankName || import.meta.env.VITE_BANK_NAME || 'MB Bank (Ngân hàng Quân Đội)';
+  const BANK_ACCOUNT_NO = settings.bankAccountNo || import.meta.env.VITE_BANK_ACCOUNT_NO || '0788829507';
+  const BANK_ACCOUNT_NAME = settings.bankAccountName || import.meta.env.VITE_BANK_ACCOUNT_NAME || 'PHAN DUC THUY';
 
   // Tính tổng tiền
   const totalAmount = cart.reduce((total, item) => {

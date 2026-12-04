@@ -140,9 +140,9 @@ const Header = () => {
           </span>
         </Link>
 
-        {/* --- SEARCH BAR WITH CTRL+K (Platform v2.0 style) --- */}
+        {/* --- SEARCH BAR WITH CTRL+K --- */}
         <div
-          className="flex-1 max-w-xl relative hidden md:block"
+          className="flex-1 min-w-0 max-w-xl relative hidden md:block"
           ref={searchRef}
         >
           <div className="relative flex items-center">
@@ -158,7 +158,7 @@ const Header = () => {
               onFocus={() => query.length >= 2 && setShowDropdown(true)}
               onKeyDown={handleSearchEnter}
               placeholder={t('searchPlaceholder')}
-              className="w-full dark:bg-[#111827] bg-slate-100/90 border border-slate-300 dark:border-white/10 text-sm rounded-xl py-2.5 pl-10 pr-24 dark:text-white text-slate-900 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-500 focus:outline-none transition-all focus:ring-2 focus:ring-blue-500/20 shadow-inner"
+              className="w-full dark:bg-[#111827] bg-slate-100/90 border border-slate-300 dark:border-white/10 text-sm rounded-xl py-2.5 pl-10 pr-9 lg:pr-16 dark:text-white text-slate-900 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-500 focus:outline-none transition-all focus:ring-2 focus:ring-blue-500/20 shadow-inner"
             />
 
             {/* Phím tắt Ctrl K badge + Clear / Loading */}
@@ -177,7 +177,7 @@ const Header = () => {
                 </button>
               ) : null}
 
-              <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700 bg-white text-slate-500 border border-slate-300 shadow-sm pointer-events-none">
+              <kbd className="hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700 bg-white text-slate-500 border border-slate-300 shadow-sm pointer-events-none">
                 <span className="text-xs">⌘</span>K
               </kbd>
             </div>
@@ -189,7 +189,7 @@ const Header = () => {
               {results.length > 0 ? (
                 <>
                   <div className="px-4 py-2 dark:bg-slate-800/50 bg-slate-100 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                    Sản phẩm gợi ý
+                    {t('suggestedProducts')}
                   </div>
                   {results.map((prod) => {
                     const minPrice =
@@ -226,10 +226,10 @@ const Header = () => {
                             <span className="text-blue-600 dark:text-blue-400 font-mono font-semibold">
                               {minPrice > 0
                                 ? formatCurrency(minPrice)
-                                : 'Liên hệ'}
+                                : t('contactPrice')}
                             </span>
                             <span className="text-slate-400">
-                              • {prod.category?.name || 'Phần mềm'}
+                              • {prod.category?.name || t('softwareDefault')}
                             </span>
                           </div>
                         </div>
@@ -315,7 +315,7 @@ const Header = () => {
                 </div>
                 <div className="hidden sm:flex flex-col items-start leading-none">
                   <span className="text-sm font-semibold max-w-[120px] truncate">
-                    {user?.fullName || 'Thành viên'}
+                    {user?.fullName || t('member')}
                   </span>
                 </div>
                 <ChevronDown
@@ -334,7 +334,7 @@ const Header = () => {
                       </p>
                       {['ADMIN', 'SUPPORT', 'STAFF'].includes(String(user?.role || '').toUpperCase()) && (
                         <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/30">
-                          {String(user?.role).toUpperCase() === 'ADMIN' ? t('admin') : (String(user?.role).toUpperCase() === 'STAFF' ? 'Nhân viên' : t('supporter'))}
+                          {String(user?.role).toUpperCase() === 'ADMIN' ? t('admin') : (String(user?.role).toUpperCase() === 'STAFF' ? t('staffRole') : t('supporter'))}
                         </span>
                       )}
                     </div>

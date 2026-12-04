@@ -3,9 +3,11 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle, ArrowRight, Copy, Clock, Smartphone } from 'lucide-react';
 // eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
+import useSettingsStore from '../store/useSettingsStore';
 
 const SuccessPage = () => {
   const [searchParams] = useSearchParams();
+  const settings = useSettingsStore((state) => state.settings);
 
   // Đọc mã đơn hàng an toàn (xử lý cả trường hợp hash URL hoặc mã có dấu #)
   let rawCode = searchParams.get('orderCode');
@@ -23,12 +25,12 @@ const SuccessPage = () => {
   const totalParam = searchParams.get('total');
   const amountNumber = totalParam ? Number(totalParam) : null;
 
-  // Cấu hình thông tin ngân hàng (ưu tiên biến môi trường VITE_ hoặc mặc định thật)
-  const BANK_ID = import.meta.env.VITE_BANK_ID || 'MB';
+  // Cấu hình thông tin ngân hàng (đồng bộ từ /admin/settings -> SystemConfig)
+  const BANK_ID = settings.bankId || import.meta.env.VITE_BANK_ID || 'MB';
   const BANK_INFO = {
-    bankName: import.meta.env.VITE_BANK_NAME || 'MB Bank (Quân Đội)',
-    accountNum: import.meta.env.VITE_BANK_ACCOUNT_NO || '0788829507',
-    accountName: import.meta.env.VITE_BANK_ACCOUNT_NAME || 'PHAN DUC THUY',
+    bankName: settings.bankName || import.meta.env.VITE_BANK_NAME || 'MB Bank (Quân Đội)',
+    accountNum: settings.bankAccountNo || import.meta.env.VITE_BANK_ACCOUNT_NO || '0788829507',
+    accountName: settings.bankAccountName || import.meta.env.VITE_BANK_ACCOUNT_NAME || 'PHAN DUC THUY',
     amount: amountNumber
       ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amountNumber)
       : 'Theo đơn hàng',

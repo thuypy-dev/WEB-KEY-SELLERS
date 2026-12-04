@@ -140,7 +140,7 @@ const LoginPage = () => {
   const handleSendOtp = async (e) => {
     if (e) e.preventDefault();
     if (!forgotEmail.trim()) {
-      setForgotError('Vui lòng nhập địa chỉ email của bạn!');
+      setForgotError(t('enterEmailError'));
       return;
     }
     setForgotLoading(true);
@@ -150,11 +150,11 @@ const LoginPage = () => {
       const res = await axiosClient.post('/auth/forgot-password', {
         email: forgotEmail.trim(),
       });
-      setForgotSuccess(res?.message || 'Mã xác thực OTP đã được gửi đến email của bạn!');
+      setForgotSuccess(res?.message || t('otpSentSuccess'));
       setForgotStep(2);
       setCountdown(60);
     } catch (err) {
-      setForgotError(err.response?.data?.message || 'Không thể gửi mã OTP. Vui lòng thử lại!');
+      setForgotError(err.response?.data?.message || t('sendOtpError'));
     } finally {
       setForgotLoading(false);
     }
@@ -163,16 +163,16 @@ const LoginPage = () => {
   const handleResetPassword = async (e) => {
     e.preventDefault();
     if (!forgotOtp.trim() || !forgotNewPassword) {
-      setForgotError('Vui lòng nhập đầy đủ mã OTP và mật khẩu mới!');
+      setForgotError(t('enterOtpAndPassError'));
       return;
     }
     if (forgotOtp.trim().length !== 6) {
-      setForgotError('Mã OTP phải gồm đúng 6 chữ số!');
+      setForgotError(t('otpLengthError'));
       triggerOtpShake();
       return;
     }
     if (forgotNewPassword.length < 6) {
-      setForgotError('Mật khẩu mới phải có ít nhất 6 ký tự!');
+      setForgotError(t('passwordLengthError'));
       return;
     }
     setForgotLoading(true);
@@ -184,14 +184,14 @@ const LoginPage = () => {
         otp: forgotOtp.trim(),
         newPassword: forgotNewPassword,
       });
-      setForgotSuccess(res?.message || 'Đặt lại mật khẩu thành công!');
+      setForgotSuccess(res?.message || t('resetPasswordSuccess'));
       setTimeout(() => {
         setShowForgotModal(false);
         setIsLogin(true);
         setFormData((prev) => ({ ...prev, email: forgotEmail, password: '' }));
       }, 1500);
     } catch (err) {
-      setForgotError(err.response?.data?.message || 'Xác thực OTP thất bại. Vui lòng thử lại!');
+      setForgotError(err.response?.data?.message || t('otpVerifyFailed'));
       triggerOtpShake();
     } finally {
       setForgotLoading(false);
@@ -220,14 +220,14 @@ const LoginPage = () => {
         }
       } catch (err) {
         console.error('Google Login Error:', err);
-        setError(err.response?.data?.message || 'Đăng nhập Google thất bại');
+        setError(err.response?.data?.message || t('googleLoginFailed'));
         triggerShake();
       } finally {
         setLoading(false);
       }
     },
     onError: () => {
-      setError('Đăng nhập Google thất bại hoặc bị hủy');
+      setError(t('googleLoginCancelled'));
       triggerShake();
     },
   });
@@ -258,13 +258,13 @@ const LoginPage = () => {
     setError('');
 
     if (!formData.email || !formData.password) {
-      setError('Vui lòng nhập đầy đủ thông tin!');
+      setError(t('fillAllFieldsError'));
       triggerShake();
       return;
     }
 
     if (!isLogin && !formData.fullName?.trim()) {
-      setError('Vui lòng nhập họ và tên của bạn!');
+      setError(t('enterFullNameError'));
       triggerShake();
       return;
     }
@@ -292,29 +292,29 @@ const LoginPage = () => {
           navigate('/');      // Khách thì ra Trang chủ
         }
       } else {
-        alert('🎉 Đăng ký thành công! Vui lòng đăng nhập với tài khoản vừa tạo.');
+        alert(t('registerSuccessAlert'));
         setIsLogin(true);
         setFormData({ ...formData, password: '' });
       }
     } catch (err) {
       console.error('Login Error:', err);
 
-      let message = 'Có lỗi xảy ra, vui lòng thử lại.';
+      let message = t('genericLoginError');
       if (err.response) {
         const status = err.response.status;
         if (status === 429) {
-          message = 'Thao tác quá nhanh! Vui lòng đợi trong giây lát 🙏';
+          message = t('tooFastError');
         } else if (status === 401) {
-          message = 'Email hoặc mật khẩu không chính xác!';
+          message = t('invalidCredentialsError');
         } else if (status === 409) {
-          message = 'Email này đã được sử dụng bởi tài khoản khác!';
+          message = t('emailInUseError');
         } else if (err.response.data?.message) {
           message = Array.isArray(err.response.data.message)
             ? err.response.data.message[0]
             : err.response.data.message;
         }
       } else if (err.request) {
-        message = 'Không thể kết nối Server. Vui lòng kiểm tra mạng.';
+        message = t('networkError');
       }
 
       setError(message);
@@ -350,7 +350,7 @@ const LoginPage = () => {
             </span>
           </Link>
           <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-            Nền tảng bản quyền số & phần mềm chính hãng
+            {t('brandTagline')}
           </p>
         </div>
 
@@ -539,7 +539,7 @@ const LoginPage = () => {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-3 text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5 rounded transition"
-                  title={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                  title={showPassword ? t('hidePassword') : t('showPassword')}
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -630,11 +630,7 @@ const LoginPage = () => {
 
             <button
               type="button"
-              onClick={() =>
-                alert(
-                  'Đăng nhập Facebook: Để kích hoạt luồng đăng nhập thật, bạn cần cung cấp FACEBOOK_APP_ID từ Meta for Developers.',
-                )
-              }
+              onClick={() => alert(t('facebookLoginNotConfigured'))}
               className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-slate-300 dark:border-white/10 dark:bg-slate-800/50 bg-slate-100 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold transition shadow-sm active:scale-95"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877F2">
@@ -688,14 +684,14 @@ const LoginPage = () => {
                   <KeyRound size={22} />
                 </div>
                 <h3 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                  {forgotStep === 1 ? 'Khôi phục mật khẩu' : 'Nhập mã xác thực OTP'}
+                  {forgotStep === 1 ? t('forgotPasswordTitle') : t('enterOtpTitle')}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
                   {forgotStep === 1 ? (
-                    'Nhập email tài khoản của bạn để nhận mã OTP 6 chữ số.'
+                    t('forgotPasswordDesc')
                   ) : (
                     <>
-                      Mã xác thực đã được gửi tới{' '}
+                      {t('otpSentTo')}{' '}
                       <span className="text-blue-600 dark:text-cyan-400 font-semibold">
                         {forgotEmail}
                       </span>
@@ -725,7 +721,7 @@ const LoginPage = () => {
                 <form onSubmit={handleSendOtp} className="space-y-4">
                   <div className="space-y-1.5">
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      Email đăng ký <span className="text-rose-500">*</span>
+                      {t('registeredEmail')} <span className="text-rose-500">*</span>
                     </label>
                     <div className="relative group">
                       <Mail
@@ -751,11 +747,11 @@ const LoginPage = () => {
                     {forgotLoading ? (
                       <>
                         <Loader2 size={16} className="animate-spin" />
-                        <span>Đang gửi mã...</span>
+                        <span>{t('sendingOtp')}</span>
                       </>
                     ) : (
                       <>
-                        <span>Gửi mã xác thực OTP</span>
+                        <span>{t('sendOtpBtn')}</span>
                         <ArrowRight size={16} />
                       </>
                     )}
@@ -769,7 +765,7 @@ const LoginPage = () => {
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        Mã OTP (6 chữ số) <span className="text-rose-500">*</span>
+                        {t('otpLabel')} <span className="text-rose-500">*</span>
                       </label>
                       <button
                         type="button"
@@ -779,7 +775,7 @@ const LoginPage = () => {
                         }}
                         className="text-xs font-medium text-blue-500 dark:text-cyan-400 hover:underline"
                       >
-                        Đổi email
+                        {t('changeEmail')}
                       </button>
                     </div>
 
@@ -837,7 +833,7 @@ const LoginPage = () => {
 
                   <div className="space-y-1.5">
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      Mật khẩu mới <span className="text-rose-500">*</span>
+                      {t('newPassword')} <span className="text-rose-500">*</span>
                     </label>
                     <div className="relative group">
                       <Lock
@@ -850,7 +846,7 @@ const LoginPage = () => {
                         required
                         value={forgotNewPassword}
                         onChange={(e) => setForgotNewPassword(e.target.value)}
-                        placeholder="Tối thiểu 6 ký tự"
+                        placeholder={t('min6Chars')}
                         className="w-full py-2.5 pl-10 pr-10 text-sm rounded-xl border border-slate-300 dark:border-white/10 dark:bg-[#10192b] bg-slate-100 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all shadow-inner"
                       />
                       <button
@@ -871,12 +867,12 @@ const LoginPage = () => {
                     {forgotLoading ? (
                       <>
                         <Loader2 size={16} className="animate-spin" />
-                        <span>Đang xử lý...</span>
+                        <span>{t('processing')}</span>
                       </>
                     ) : (
                       <>
                         <Check size={16} />
-                        <span>Xác nhận đổi mật khẩu</span>
+                        <span>{t('confirmResetPassword')}</span>
                       </>
                     )}
                   </button>
@@ -892,8 +888,8 @@ const LoginPage = () => {
                       <RefreshCw size={12} />
                       <span>
                         {countdown > 0
-                          ? `Gửi lại mã sau ${countdown}s`
-                          : 'Chưa nhận được mã? Gửi lại'}
+                          ? `${t('resendOtpIn')} ${countdown}s`
+                          : t('resendOtpPrompt')}
                       </span>
                     </button>
                   </div>

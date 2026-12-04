@@ -274,7 +274,8 @@ model SystemConfig {
   id                Int     @id @default(autoincrement())
   maintenanceMode   Boolean @default(false) // Chế độ bảo trì
   emailNotification Boolean @default(true) // Nhận email
-  bankInfo          String? @db.Text // Thông tin ngân hàng
+  bankInfo          String? @db.Text // Ghi chú chuyển khoản
+  settingsJson      String? @db.Text // Cấu hình mở rộng (Cửa hàng, VietQR, MXH, Thông báo)
 
   updatedAt DateTime @updatedAt
 }

@@ -4,7 +4,9 @@ import { PrismaService } from '../../../prisma/prisma.service';
 import { StockStatus } from '@prisma/client';
 import { EncryptionService } from '../../../admin/utils/encryption/encryption.service';
 import { InteractionType } from '@prisma/client';
-import { InteractionsService } from '../interactions/interactions.service'; 
+import { InteractionsService } from '../interactions/interactions.service';
+import { MailService } from '../../../mail/mail.service';
+import { parseExtendedSettings } from '../../../common/config/system-settings.util';
 
 @Injectable()
 export class OrdersService {
@@ -12,7 +14,8 @@ export class OrdersService {
     private prisma: PrismaService,
     private encryptionService: EncryptionService,
     // 2. INJECT INTERACTIONS SERVICE VÀO ĐÂY
-    private interactionsService: InteractionsService 
+    private interactionsService: InteractionsService,
+    private mailService: MailService,
   ) {}
 
   // --- TẠO ĐƠN HÀNG ---
@@ -84,6 +87,11 @@ export class OrdersService {
           console.error("⚠️ Lỗi background log điểm Purchase:", err)
       );
 
+      // --- 4. GỬI EMAIL THÔNG BÁO ĐƠN HÀNG MỚI NẾU ĐƯỢC BẬT TRONG CÀI ĐẶT ---
+      this.notifyAdminNewOrder(result.code, totalAmount).catch((err) =>
+        console.error('⚠️ Lỗi gửi email thông báo đơn hàng:', err),
+      );
+
       return result;
 
     } catch (error) {
@@ -115,6 +123,23 @@ export class OrdersService {
 
       await Promise.all(promises);
       console.log(`AI System: Đã cộng điểm PURCHASE cho User ${userId}`);
+  }
+
+  private async notifyAdminNewOrder(orderCode: string, totalAmount: number) {
+    const config = await this.prisma.systemConfig.findUnique({ where: { id: 1 } });
+    if (config && !config.emailNotification) return;
+
+    const extended = parseExtendedSettings(config?.settingsJson);
+    const targetEmail =
+      extended.adminNotifyEmail || extended.supportEmail || process.env.EMAIL_SUPPORT;
+    if (!targetEmail) return;
+
+    await this.mailService.sendNewOrderNotification(
+      targetEmail,
+      orderCode,
+      totalAmount,
+      extended.storeName,
+    );
   }
 
   // --- LẤY LỊCH SỬ ĐƠN HÀNG  ---

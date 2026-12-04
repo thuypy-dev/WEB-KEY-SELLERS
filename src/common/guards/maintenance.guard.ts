@@ -13,9 +13,14 @@ export class MaintenanceGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
     const path = request.url;
 
-    // 1. LUÔN CHO PHÉP CÁC API ADMIN VÀ AUTH
+    // 1. LUÔN CHO PHÉP CÁC API ADMIN, AUTH, PUBLIC SETTINGS VÀ WEBHOOK
     // Admin cần vào để tắt chế độ bảo trì chứ! :D
-    if (path.startsWith('/admin') || path.startsWith('/auth')) {
+    if (
+      path.startsWith('/admin') ||
+      path.startsWith('/auth') ||
+      path.startsWith('/settings/public') ||
+      path.startsWith('/webhooks/')
+    ) {
       return true;
     }
 

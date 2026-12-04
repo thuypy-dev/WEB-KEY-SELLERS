@@ -13,6 +13,9 @@ import { InteractionsService } from './services/interactions/interactions.servic
 import { InteractionsController } from './controller/interactions/interactions.controller';
 import { ReviewsService } from './services/reviews/reviews.service';
 import { ReviewsController } from './controller/reviews/reviews.controller';
+import { SettingsController } from './controller/settings/settings.controller';
+import { PaymentWebhookController } from './controller/webhook/payment-webhook.controller';
+import { PaymentWebhookService } from './services/webhook/payment-webhook.service';
 
 @Module({
   controllers: [
@@ -22,6 +25,8 @@ import { ReviewsController } from './controller/reviews/reviews.controller';
     SearchController,
     InteractionsController,
     ReviewsController,
+    SettingsController,
+    PaymentWebhookController,
   ],
   providers: [
     UserService,
@@ -32,6 +37,7 @@ import { ReviewsController } from './controller/reviews/reviews.controller';
     SearchService,
     InteractionsService,
     ReviewsService,
+    PaymentWebhookService,
   ],
   exports: [UserService, ProductsService, SearchService],
 })

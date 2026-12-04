@@ -12,6 +12,7 @@ import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import ChatWidget from './components/ChatBot/ChatWidget';
 import SessionManager from './components/SessionManager';
+import useSettingsStore from './store/useSettingsStore';
 
 // Import Pages (Trang chính load ngay)
 import Home from './pages/Home';
@@ -64,6 +65,12 @@ const PublicLayout = () => {
 };
 
 function App() {
+  const fetchPublicSettings = useSettingsStore((state) => state.fetchPublicSettings);
+
+  React.useEffect(() => {
+    fetchPublicSettings();
+  }, [fetchPublicSettings]);
+
   return (
     <Router>
       <ScrollToTop />
