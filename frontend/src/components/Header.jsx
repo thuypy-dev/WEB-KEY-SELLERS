@@ -178,7 +178,13 @@ const Header = () => {
               ) : null}
 
               <kbd className="hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700 bg-white text-slate-500 border border-slate-300 shadow-sm pointer-events-none">
-                <span className="text-xs">⌘</span>K
+                {typeof navigator !== 'undefined' && /Mac|iPod|iPhone|iPad/i.test(navigator.platform) ? (
+                  <>
+                    <span className="text-xs">⌘</span>K
+                  </>
+                ) : (
+                  'Ctrl+K'
+                )}
               </kbd>
             </div>
           </div>
@@ -458,48 +464,54 @@ const Header = () => {
 
       {/* MOBILE DRAWER MENU */}
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-16 bottom-0 bg-black/60 backdrop-blur-sm z-50 animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-[#0b0f19] border-b border-slate-200 dark:border-slate-800 p-5 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl">
+        <div
+          onClick={() => setIsMobileMenuOpen(false)}
+          className="md:hidden fixed inset-x-0 top-16 bottom-0 bg-black/60 backdrop-blur-sm z-50 animate-in fade-in duration-200"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white dark:bg-[#0b0f19] border-b border-slate-200 dark:border-slate-800 p-5 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl"
+          >
             <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-              {t('catalog') || 'Danh mục sản phẩm'}
+              {t('catalog', 'Danh mục sản phẩm')}
             </div>
             <div className="grid grid-cols-2 gap-2 text-sm font-semibold">
               <Link to="/products" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 hover:text-blue-500">
-                ⚡ Tất cả sản phẩm
+                ⚡ {t('allProducts', 'Tất cả sản phẩm')}
               </Link>
               <Link to="/category/hot" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 hover:text-blue-500">
-                🔥 Hot Trend
+                🔥 {t('mobileCatHot', 'Hot Trend')}
               </Link>
               <Link to="/category/ai" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 hover:text-blue-500">
-                🤖 Trí tuệ AI
+                🤖 {t('mobileCatAi', 'Trí tuệ AI')}
               </Link>
               <Link to="/category/entertainment" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 hover:text-blue-500">
-                🎬 Phim ảnh & Giải trí
+                🎬 {t('mobileCatEntertainment', 'Phim ảnh & Giải trí')}
               </Link>
               <Link to="/category/game" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 hover:text-blue-500">
-                🎮 Game bản quyền
+                🎮 {t('mobileCatGame', 'Game bản quyền')}
               </Link>
               <Link to="/category/software" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 hover:text-blue-500">
-                💻 Phần mềm & Windows
+                💻 {t('mobileCatSoftware', 'Phần mềm & Windows')}
               </Link>
             </div>
 
             <div className="border-t border-slate-100 dark:border-slate-800 pt-3">
               <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
-                Hỗ trợ & Thông tin
+                {t('customerService')}
               </div>
               <div className="space-y-1 text-sm font-medium">
-                <Link to="/huong-dan-mua-hang" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-slate-600 dark:text-slate-400 hover:text-blue-500">
-                  📖 Hướng dẫn mua hàng
+                <Link to="/policy/guide" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-slate-600 dark:text-slate-400 hover:text-blue-500">
+                  📖 {t('buyingGuide')}
                 </Link>
-                <Link to="/chinh-sach-bao-hanh" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-slate-600 dark:text-slate-400 hover:text-blue-500">
-                  🛡️ Chính sách bảo hành & hoàn tiền
+                <Link to="/policy/warranty" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-slate-600 dark:text-slate-400 hover:text-blue-500">
+                  🛡️ {t('warrantyPolicy')}
                 </Link>
                 <Link to="/about" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-slate-600 dark:text-slate-400 hover:text-blue-500">
-                  ℹ️ Về chúng tôi
+                  ℹ️ {t('aboutUs')}
                 </Link>
                 <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-slate-600 dark:text-slate-400 hover:text-blue-500">
-                  📞 Liên hệ hỗ trợ
+                  📞 {t('partnership')}
                 </Link>
               </div>
             </div>

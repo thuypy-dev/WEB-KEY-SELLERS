@@ -11,8 +11,10 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import axiosClient from '../../../store/axiosClient';
+import useLanguageStore from '../../../store/useLanguageStore';
 
 const CategoryListPage = () => {
+  const { t } = useLanguageStore();
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -70,14 +72,14 @@ const CategoryListPage = () => {
 
   // --- 2. XÓA DANH MỤC ---
   const handleDelete = async (id) => {
-    if (window.confirm('Bạn có chắc muốn xóa danh mục này?')) {
+    if (window.confirm(t('adminDeleteCategoryConfirm', 'Bạn có chắc muốn xóa danh mục này?'))) {
       try {
         await axiosClient.delete(`/admin/categories/${id}`);
         fetchCategories(pagination.page); // Reload lại trang
-        alert('Đã xóa thành công!');
+        alert(t('adminDeleteSuccess', 'Đã xóa thành công!'));
       } catch (error) {
         console.error('Xóa lỗi:', error);
-        alert('Không thể xóa danh mục này (Có thể đang chứa sản phẩm).');
+        alert(t('adminDeleteCategoryError', 'Không thể xóa danh mục này (Có thể đang chứa sản phẩm).'));
       }
     }
   };
@@ -94,17 +96,17 @@ const CategoryListPage = () => {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <FolderTree className="text-vtv-green" /> Quản lý Danh mục
+            <FolderTree className="text-vtv-green" /> {t('adminCategoriesTitle', 'Quản lý Danh mục')}
           </h1>
           <p className="text-gray-400 text-sm mt-1">
-            Tổng: {pagination.total} danh mục
+            {t('adminTotalLabel', 'Tổng')}: {pagination.total} {t('adminCategoriesUnit', 'danh mục')}
           </p>
         </div>
         <Link
           to="/admin/categories/create"
           className="bg-vtv-green text-black font-bold px-4 py-2 rounded-lg hover:bg-green-400 flex items-center gap-2 shadow-lg shadow-green-500/20"
         >
-          <Plus size={20} /> Thêm danh mục
+          <Plus size={20} /> {t('adminAddCategory', 'Thêm danh mục')}
         </Link>
       </div>
 
@@ -114,7 +116,7 @@ const CategoryListPage = () => {
           <Search className="absolute left-3 top-2.5 text-gray-500" size={18} />
           <input
             type="text"
-            placeholder="Tìm kiếm danh mục..."
+            placeholder={t('adminCategorySearchPlaceholder', 'Tìm kiếm danh mục...')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full bg-slate-950 border border-slate-700 text-gray-300 text-sm rounded-lg py-2 pl-10 pr-4 focus:outline-none focus:border-vtv-green"
@@ -128,17 +130,17 @@ const CategoryListPage = () => {
           <thead>
             <tr className="bg-slate-950 text-gray-400 text-sm border-b border-slate-800">
               <th className="p-4">ID</th>
-              <th className="p-4">Tên danh mục</th>
+              <th className="p-4">{t('adminCategoryNameCol', 'Tên danh mục')}</th>
               <th className="p-4">Slug</th>
-              <th className="p-4 text-center">Số sản phẩm</th>
-              <th className="p-4 text-right">Hành động</th>
+              <th className="p-4 text-center">{t('adminProductCountCol', 'Số sản phẩm')}</th>
+              <th className="p-4 text-right">{t('adminActionCol', 'Hành động')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800">
             {loading ? (
               <tr>
                 <td colSpan="5" className="p-8 text-center text-gray-500">
-                  Đang tải...
+                  {t('adminLoading', 'Đang tải...')}
                 </td>
               </tr>
             ) : categories.length > 0 ? (
@@ -154,7 +156,7 @@ const CategoryListPage = () => {
                   </td>
                   <td className="p-4 text-center">
                     <span className="bg-slate-800 px-2 py-1 rounded text-xs text-white border border-slate-700">
-                      {cat._count?.products || 0} SP
+                      {cat._count?.products || 0} {t('adminProductShortUnit', 'SP')}
                     </span>
                   </td>
                   <td className="p-4 text-right">
@@ -178,7 +180,7 @@ const CategoryListPage = () => {
             ) : (
               <tr>
                 <td colSpan="5" className="p-8 text-center text-gray-500">
-                  Không tìm thấy dữ liệu.
+                  {t('adminNoCategoriesFound', 'Không tìm thấy dữ liệu.')}
                 </td>
               </tr>
             )}
@@ -189,7 +191,7 @@ const CategoryListPage = () => {
         {pagination.totalPage > 1 && (
             <div className="p-4 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-900">
             <span className="text-sm text-gray-400">
-                Trang <span className="text-white font-bold">{pagination.page}</span> / {pagination.totalPage}
+                {t('adminPageLabel', 'Trang')} <span className="text-white font-bold">{pagination.page}</span> / {pagination.totalPage}
             </span>
             <div className="flex items-center gap-2">
                 <button onClick={() => handlePageChange(pagination.page - 1)} disabled={pagination.page === 1 || loading} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-gray-300 hover:bg-slate-700 hover:text-white disabled:opacity-50 transition"><ChevronLeft size={20} /></button>

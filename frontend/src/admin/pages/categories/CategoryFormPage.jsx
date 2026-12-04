@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Save, ArrowLeft, FolderTree } from 'lucide-react';
 import axiosClient from '../../../store/axiosClient';
+import useLanguageStore from '../../../store/useLanguageStore';
 
 const CategoryFormPage = () => {
+  const { t } = useLanguageStore();
   const { id } = useParams();
   const navigate = useNavigate();
   const isEditMode = Boolean(id);
@@ -51,15 +53,15 @@ const CategoryFormPage = () => {
     try {
       if (isEditMode) {
         await axiosClient.patch(`/admin/categories/${id}`, formData);
-        alert('Cập nhật thành công!');
+        alert(t('adminUpdateSuccess', 'Cập nhật thành công!'));
       } else {
         await axiosClient.post('/admin/categories', formData);
-        alert('Tạo danh mục thành công!');
+        alert(t('adminUpdateSuccess', 'Tạo danh mục thành công!'));
       }
       navigate('/admin/categories');
     } catch (error) {
       console.error('Lỗi lưu:', error);
-      alert('Lỗi: ' + (error.response?.data?.message || 'Có lỗi xảy ra'));
+      alert(t('error', 'Lỗi') + ': ' + (error.response?.data?.message || t('adminSaveError', 'Có lỗi xảy ra')));
     } finally {
       setLoading(false);
     }
@@ -72,10 +74,10 @@ const CategoryFormPage = () => {
           onClick={() => navigate('/admin/categories')}
           className="text-gray-400 hover:text-white flex items-center gap-2"
         >
-          <ArrowLeft size={20} /> Quay lại
+          <ArrowLeft size={20} /> {t('adminBackBtn', 'Quay lại')}
         </button>
         <h1 className="text-2xl font-bold text-white">
-          {isEditMode ? 'Sửa Danh mục' : 'Thêm Danh mục'}
+          {isEditMode ? t('adminEditCategoryTitle', 'Sửa Danh mục') : t('adminCreateCategoryTitle', 'Thêm Danh mục')}
         </h1>
       </div>
 
@@ -83,7 +85,7 @@ const CategoryFormPage = () => {
         <div className="space-y-6">
           <div>
             <label className="block text-sm font-medium text-gray-400 mb-1">
-              Tên Danh mục
+              {t('adminCategoryNameCol', 'Tên Danh mục')}
             </label>
             <input
               type="text"
@@ -91,12 +93,12 @@ const CategoryFormPage = () => {
               value={formData.name}
               onChange={handleChange}
               className="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-white focus:border-vtv-green outline-none"
-              placeholder="VD: Phần mềm AI"
+              placeholder={t('adminCategoryNamePlaceholder', 'VD: Phần mềm AI')}
             />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-400 mb-1">
-              Slug (Đường dẫn)
+              {t('adminSlugLabel', 'Slug (Đường dẫn)')}
             </label>
             <input
               type="text"
@@ -112,7 +114,7 @@ const CategoryFormPage = () => {
             disabled={loading || !formData.name}
             className="w-full bg-vtv-green text-black font-bold py-3 rounded-lg hover:bg-green-400 transition flex justify-center items-center gap-2 disabled:opacity-50"
           >
-            <Save size={20} /> {loading ? 'Đang lưu...' : 'Lưu thay đổi'}
+            <Save size={20} /> {loading ? t('adminSaving', 'Đang lưu...') : t('adminSaveChanges', 'Lưu thay đổi')}
           </button>
         </div>
       </div>

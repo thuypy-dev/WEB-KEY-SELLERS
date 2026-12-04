@@ -7,11 +7,13 @@ import {
 // eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 import axiosClient from '../../../store/axiosClient';
+import useLanguageStore from '../../../store/useLanguageStore';
 
 const formatCurrency = (amount) =>
   new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
 
 const ProductListPage = () => {
+  const { t } = useLanguageStore();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -109,14 +111,14 @@ const ProductListPage = () => {
     }
   };
   const handleDelete = async (id) => {
-    if (window.confirm('Bạn có chắc chắn muốn xóa sản phẩm này không?')) {
+    if (window.confirm(t('adminDeleteProductConfirm', 'Bạn có chắc chắn muốn xóa sản phẩm này không?'))) {
       try {
         await axiosClient.delete(`/admin/product/${id}`);
         fetchProducts(pagination.page, searchTerm, filters); // Load lại giữ nguyên trang, search & filter
-        alert('Đã xóa thành công!');
+        alert(t('adminDeleteSuccess', 'Đã xóa thành công!'));
       } catch (error) {
         console.error('Xóa thất bại:', error);
-        alert('Lỗi: Không thể xóa sản phẩm này.');
+        alert(t('adminDeleteError', 'Lỗi: Không thể xóa sản phẩm này.'));
       }
     }
   };
@@ -127,18 +129,18 @@ const ProductListPage = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <Package className="text-vtv-green" /> Quản lý sản phẩm
+            <Package className="text-vtv-green" /> {t('adminProductsTitle', 'Quản lý sản phẩm')}
           </h1>
           <p className="text-gray-400 text-sm mt-1">
-            Tổng cộng: <span className="text-white font-bold">{pagination.total}</span> sản phẩm 
-            {searchTerm && ` phù hợp với "${searchTerm}"`}
+            {t('adminProductsTotalPrefix', 'Tổng cộng:')} <span className="text-white font-bold">{pagination.total}</span> {t('adminProductsUnit', 'sản phẩm')} 
+            {searchTerm && ` ${t('adminProductsMatchPrefix', 'phù hợp với')} "${searchTerm}"`}
           </p>
         </div>
         <Link
           to="/admin/products/create"
           className="bg-vtv-green text-black font-bold px-4 py-2 rounded-lg hover:bg-green-400 transition flex items-center gap-2 shadow-lg shadow-green-500/20"
         >
-          <Plus size={20} /> Thêm sản phẩm
+          <Plus size={20} /> {t('adminAddProduct', 'Thêm sản phẩm')}
         </Link>
       </div>
 
@@ -150,7 +152,7 @@ const ProductListPage = () => {
                 <Search className="absolute left-3 top-2.5 text-gray-500" size={18} />
                 <input
                     type="text"
-                    placeholder="Tìm theo tên, Danh mục,..."
+                    placeholder={t('adminProductSearchPlaceholder', 'Tìm theo tên, Danh mục,...')}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="w-full bg-slate-950 border border-slate-700 text-gray-300 text-sm rounded-lg py-2 pl-10 pr-10 focus:outline-none focus:border-vtv-green transition"
@@ -170,7 +172,7 @@ const ProductListPage = () => {
                     onChange={handleFilterChange}
                     className="w-full md:w-40 bg-slate-800 border border-slate-700 text-gray-300 text-sm rounded-lg p-2 focus:outline-none focus:border-vtv-green transition"
                 >
-                    <option value="" className="bg-slate-800">Tất cả danh mục</option>
+                    <option value="" className="bg-slate-800">{t('adminAllCategories', 'Tất cả danh mục')}</option>
                     {categories.map(cat => <option key={cat.id} value={cat.id} className="bg-slate-800">{cat.name}</option>)}
                 </select>
             </div>
@@ -183,12 +185,12 @@ const ProductListPage = () => {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-slate-950 text-gray-400 text-sm uppercase border-b border-slate-800">
-                <th className="p-4 font-semibold">Sản phẩm</th>
-                <th className="p-4 font-semibold">Danh mục</th>
-                <th className="p-4 font-semibold text-center">Tồn kho</th>
-                <th className="p-4 font-semibold">Giá bán (Min)</th>
-                <th className="p-4 font-semibold text-center">Trạng thái</th>
-                <th className="p-4 font-semibold text-right">Hành động</th>
+                <th className="p-4 font-semibold">{t('products', 'Sản phẩm')}</th>
+                <th className="p-4 font-semibold">{t('adminCategoryCol', 'Danh mục')}</th>
+                <th className="p-4 font-semibold text-center">{t('adminStockCol', 'Tồn kho')}</th>
+                <th className="p-4 font-semibold">{t('adminMinPriceCol', 'Giá bán (Min)')}</th>
+                <th className="p-4 font-semibold text-center">{t('adminStatusCol', 'Trạng thái')}</th>
+                <th className="p-4 font-semibold text-right">{t('adminActionCol', 'Hành động')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800">
@@ -196,7 +198,7 @@ const ProductListPage = () => {
                 <tr>
                   <td colSpan="6" className="p-8 text-center text-gray-500">
                     <div className="flex justify-center items-center gap-2">
-                        <Loader2 className="animate-spin" /> Đang tải dữ liệu...
+                        <Loader2 className="animate-spin" /> {t('adminLoadingData', 'Đang tải dữ liệu...')}
                     </div>
                   </td>
                 </tr>
@@ -248,11 +250,11 @@ const ProductListPage = () => {
                         {product.isHot && <span className="text-[10px] bg-red-500/20 text-red-500 px-2 py-0.5 rounded border border-red-500/50 font-bold">HOT</span>}
                         
                         {product.isActive ? (
-                            <span title="Đang hoạt động">
+                            <span title={t('adminActiveTitle', 'Đang hoạt động')}>
                                 <CheckCircle size={18} className="text-green-500" />
                             </span>
                         ) : (
-                            <span title="Đã ẩn">
+                            <span title={t('adminInactiveTitle', 'Đã ẩn')}>
                                 <XCircle size={18} className="text-gray-500" />
                             </span>
                         )}
@@ -270,7 +272,7 @@ const ProductListPage = () => {
               ) : (
                 <tr>
                   <td colSpan="6" className="p-8 text-center text-gray-500">
-                    Không tìm thấy sản phẩm nào phù hợp.
+                    {t('adminNoProductsFound', 'Không tìm thấy sản phẩm nào phù hợp.')}
                   </td>
                 </tr>
               )}
@@ -282,7 +284,7 @@ const ProductListPage = () => {
         {pagination.totalPage > 1 && (
             <div className="p-4 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-900">
             <span className="text-sm text-gray-400">
-                Trang <span className="text-white font-bold">{pagination.page}</span> / {pagination.totalPage}
+                {t('adminPageLabel', 'Trang')} <span className="text-white font-bold">{pagination.page}</span> / {pagination.totalPage}
             </span>
             <div className="flex items-center gap-2">
                 <button onClick={() => handlePageChange(pagination.page - 1)} disabled={pagination.page === 1 || loading} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-gray-300 hover:bg-slate-700 hover:text-white disabled:opacity-50 transition"><ChevronLeft size={20} /></button>

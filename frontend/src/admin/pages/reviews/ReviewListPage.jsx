@@ -22,6 +22,7 @@ import {
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import axiosClient from '../../../store/axiosClient';
+import useLanguageStore from '../../../store/useLanguageStore';
 
 // Mẫu câu trả lời nhanh (Quick Templates) phong cách Raveno
 const REPLY_TEMPLATES = [
@@ -67,6 +68,7 @@ const getInitials = (name = '') => {
 };
 
 const ReviewListPage = () => {
+  const { t } = useLanguageStore();
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedReviewId, setSelectedReviewId] = useState(null);
@@ -199,7 +201,7 @@ const ReviewListPage = () => {
             <span className="p-2 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 shadow-md">
               <Star size={20} className="fill-current" />
             </span>
-            Quản lý Đánh giá Khách hàng
+            {t('adminReviewsTitle', 'Quản lý Đánh giá Khách hàng')}
           </h1>
         </div>
 
@@ -214,7 +216,7 @@ const ReviewListPage = () => {
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs shadow-neon-blue shadow-md transition active:scale-95"
           >
             <Plus size={16} />
-            <span>+ Yêu cầu đánh giá</span>
+            <span>{t('adminAskReviewBtn', '+ Yêu cầu đánh giá')}</span>
           </button>
         </div>
       </div>
@@ -316,7 +318,7 @@ const ReviewListPage = () => {
           <div className="p-4 rounded-2xl bg-white dark:bg-[#0e1626]/90 border border-slate-200 dark:border-white/10 shadow-md space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-extrabold text-slate-900 dark:text-white text-base flex items-center gap-2">
-                <span>Đánh giá ({filteredReviews.length})</span>
+                <span>{t('reviews', 'Đánh giá')} ({filteredReviews.length})</span>
                 {loading && (
                   <RefreshCw size={14} className="animate-spin text-blue-500" />
                 )}
@@ -328,12 +330,12 @@ const ReviewListPage = () => {
                   onChange={(e) => setRatingFilter(e.target.value)}
                   className="text-xs font-bold py-1.5 pl-2.5 pr-7 rounded-xl border border-slate-200 dark:border-white/10 dark:bg-slate-900 bg-slate-100 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-blue-500 transition cursor-pointer appearance-none"
                 >
-                  <option value="ALL">Tất cả số sao ▾</option>
-                  <option value="5">5 Sao ★★★★★</option>
-                  <option value="4">4 Sao ★★★★☆</option>
-                  <option value="3">3 Sao ★★★☆☆</option>
-                  <option value="2">2 Sao ★★☆☆☆</option>
-                  <option value="1">1 Sao ★☆☆☆☆</option>
+                  <option value="ALL">{t('adminAllRatings', 'Tất cả số sao')} ▾</option>
+                  <option value="5">5 ★</option>
+                  <option value="4">4 ★</option>
+                  <option value="3">3 ★</option>
+                  <option value="2">2 ★</option>
+                  <option value="1">1 ★</option>
                 </select>
                 <Filter
                   size={12}
@@ -352,7 +354,7 @@ const ReviewListPage = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Tìm theo khách hàng, sản phẩm..."
+                placeholder={t('adminReviewsSearchPlaceholder', 'Tìm theo khách hàng, sản phẩm...')}
                 className="w-full text-xs py-2 pl-9 pr-3 rounded-xl border border-slate-200 dark:border-white/10 dark:bg-slate-900/80 bg-slate-100 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition"
               />
             </div>

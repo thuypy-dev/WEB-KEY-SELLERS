@@ -11,6 +11,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import axiosClient from '../../../store/axiosClient';
+import useLanguageStore from '../../../store/useLanguageStore';
 
 // --- TIỆN ÍCH FORMAT ---
 const formatCurrency = (val) =>
@@ -36,6 +37,7 @@ const STATUS_COLORS = {
 };
 
 const OrderListPage = () => {
+  const { t } = useLanguageStore();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -84,7 +86,7 @@ const OrderListPage = () => {
       const res = await axiosClient.get(`/admin/orders/${id}`);
       setSelectedOrder(res);
     } catch {
-      alert('Không thể tải chi tiết đơn hàng');
+      alert(t('adminOrderLoadError', 'Không thể tải chi tiết đơn hàng'));
     }
   };
 
@@ -92,8 +94,10 @@ const OrderListPage = () => {
   const handleUpdateStatus = async (newStatus) => {
     if (!selectedOrder) return;
     
-    const actionName = newStatus === 'COMPLETED' ? 'DUYỆT ĐƠN' : 'HỦY ĐƠN';
-    if (!window.confirm(`Bạn có chắc muốn ${actionName} #${selectedOrder.code}?`))
+    const actionName = newStatus === 'COMPLETED'
+      ? t('adminApproveOrderAction', 'DUYỆT ĐƠN')
+      : t('adminCancelOrderAction', 'HỦY ĐƠN');
+    if (!window.confirm(`${t('adminOrderActionConfirm', 'Bạn có chắc muốn')} ${actionName} #${selectedOrder.code}?`))
       return;
 
     try {
@@ -130,7 +134,7 @@ const OrderListPage = () => {
       {/* Header & Search */}
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-          <CreditCard className="text-vtv-green" /> Quản lý Đơn hàng
+          <CreditCard className="text-vtv-green" /> {t('adminOrdersTitle', 'Quản lý Đơn hàng')}
         </h1>
       </div>
 
@@ -139,7 +143,7 @@ const OrderListPage = () => {
           <Search className="absolute left-3 top-2.5 text-gray-500" size={18} />
           <input
             type="text"
-            placeholder="Tìm theo mã đơn hoặc email khách..."
+            placeholder={t('adminOrderSearchPlaceholder', 'Tìm theo mã đơn hoặc email khách...')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && fetchOrders(1)}
@@ -153,19 +157,19 @@ const OrderListPage = () => {
         <table className="w-full text-left">
           <thead>
             <tr className="bg-slate-950 text-gray-400 text-sm border-b border-slate-800">
-              <th className="p-4">Mã đơn</th>
-              <th className="p-4">Khách hàng</th>
-              <th className="p-4">Tổng tiền</th>
-              <th className="p-4">Ngày tạo</th>
-              <th className="p-4 text-center">Trạng thái</th>
-              <th className="p-4 text-right">Hành động</th>
+              <th className="p-4">{t('adminOrderCodeCol', 'Mã đơn')}</th>
+              <th className="p-4">{t('customers', 'Khách hàng')}</th>
+              <th className="p-4">{t('adminTotalAmountCol', 'Tổng tiền')}</th>
+              <th className="p-4">{t('adminCreatedAtCol', 'Ngày tạo')}</th>
+              <th className="p-4 text-center">{t('adminStatusCol', 'Trạng thái')}</th>
+              <th className="p-4 text-right">{t('adminActionCol', 'Hành động')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800">
             {loading ? (
               <tr>
                 <td colSpan="6" className="p-8 text-center text-gray-500">
-                  Đang tải...
+                  {t('adminLoading', 'Đang tải...')}
                 </td>
               </tr>
             ) : orders.length > 0 ? (
@@ -210,7 +214,7 @@ const OrderListPage = () => {
             ) : (
               <tr>
                 <td colSpan="6" className="p-8 text-center text-gray-500">
-                  Không có đơn hàng nào.
+                  {t('adminNoOrdersYet', 'Không có đơn hàng nào.')}
                 </td>
               </tr>
             )}
@@ -221,7 +225,7 @@ const OrderListPage = () => {
         {pagination.totalPage > 1 && (
             <div className="p-4 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-900">
             <span className="text-sm text-gray-400">
-                Trang <span className="text-white font-bold">{pagination.page}</span> / {pagination.totalPage}
+                {t('adminPageLabel', 'Trang')} <span className="text-white font-bold">{pagination.page}</span> / {pagination.totalPage}
             </span>
             <div className="flex items-center gap-2">
                 <button onClick={() => handlePageChange(pagination.page - 1)} disabled={pagination.page === 1 || loading} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-gray-300 hover:bg-slate-700 hover:text-white disabled:opacity-50 transition"><ChevronLeft size={20} /></button>
@@ -257,7 +261,7 @@ const OrderListPage = () => {
           <div className="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
             <div className="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-950">
               <h3 className="text-xl font-bold text-white">
-                Chi tiết đơn {selectedOrder.code}
+                {t('adminOrderDetailTitle', 'Chi tiết đơn')} {selectedOrder.code}
               </h3>
               <button
                 onClick={() => setSelectedOrder(null)}
@@ -272,7 +276,7 @@ const OrderListPage = () => {
               <div className="grid grid-cols-2 gap-4 bg-slate-800/50 p-4 rounded-xl border border-slate-800">
                 <div>
                   <p className="text-xs text-gray-500 uppercase font-bold">
-                    Khách hàng
+                    {t('customers', 'Khách hàng')}
                   </p>
                   <div className="flex items-center gap-2 mt-1 text-white">
                     <User size={16} /> {selectedOrder.user?.fullName}
@@ -283,7 +287,7 @@ const OrderListPage = () => {
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-gray-500 uppercase font-bold">
-                    Ngày đặt
+                    {t('adminOrderDateLabel', 'Ngày đặt')}
                   </p>
                   <p className="text-white mt-1 text-sm">
                     {formatDate(selectedOrder.createdAt)}
@@ -357,7 +361,7 @@ const OrderListPage = () => {
 
               {/* Tổng tiền */}
               <div className="flex justify-between items-center pt-4 border-t border-slate-800">
-                <span className="text-gray-400 font-bold">Tổng thanh toán</span>
+                <span className="text-gray-400 font-bold">{t('totalPayment', 'Tổng thanh toán')}</span>
                 <span className="text-2xl font-bold text-vtv-green">
                   {formatCurrency(selectedOrder.totalAmount)}
                 </span>
@@ -373,14 +377,14 @@ const OrderListPage = () => {
                     disabled={isUpdating}
                     className="px-4 py-2 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white rounded-lg font-bold transition border border-red-500/20"
                   >
-                    Hủy đơn
+                    {t('adminCancelOrderBtn', 'Hủy đơn')}
                   </button>
                   <button
                     onClick={() => handleUpdateStatus('COMPLETED')}
                     disabled={isUpdating}
                     className="px-4 py-2 bg-green-500 text-black hover:bg-green-400 rounded-lg font-bold transition shadow-lg shadow-green-500/20"
                   >
-                    Xác nhận Hoàn thành
+                    {t('adminApproveOrderBtn', 'Xác nhận Hoàn thành')}
                   </button>
                 </>
               )}
@@ -388,7 +392,7 @@ const OrderListPage = () => {
                 onClick={() => setSelectedOrder(null)}
                 className="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700"
               >
-                Đóng
+                {t('adminCloseBtn', 'Đóng')}
               </button>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Search, Eye, Users, ChevronLeft, ChevronRight, UserPlus, X, Shield, Mail, Lock, UserCheck, AlertCircle } from 'lucide-react';
 import axiosClient from '../../../store/axiosClient';
+import useLanguageStore from '../../../store/useLanguageStore';
 
 // Format tiền
 const formatCurrency = (val) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val);
@@ -14,6 +15,7 @@ const ROLES = {
 };
 
 const StaffListPage = () => {
+    const { t } = useLanguageStore();
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
@@ -149,9 +151,9 @@ const StaffListPage = () => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h1 className="text-2xl font-bold dark:text-white text-slate-900 flex items-center gap-2">
-                        <Users className="text-vtv-green"/> Quản lý Nhân viên
+                        <Users className="text-vtv-green"/> {t('adminStaffTitle', 'Quản lý Nhân viên')}
                     </h1>
-                    <p className="text-gray-400 text-sm mt-1">Tổng: {pagination.total} tài khoản nhân sự</p>
+                    <p className="text-gray-400 text-sm mt-1">{t('adminTotalLabel', 'Tổng')}: {pagination.total} {t('adminStaffUnit', 'tài khoản nhân sự')}</p>
                 </div>
                 <button
                     onClick={() => {
@@ -160,7 +162,7 @@ const StaffListPage = () => {
                     }}
                     className="bg-vtv-green text-black font-bold px-4 py-2.5 rounded-xl hover:bg-green-400 transition flex items-center gap-2 shadow-lg shadow-green-500/20 active:scale-95"
                 >
-                    <UserPlus size={18} /> Thêm nhân viên
+                    <UserPlus size={18} /> {t('adminAddStaffBtn', 'Thêm nhân viên')}
                 </button>
             </div>
 
@@ -168,7 +170,12 @@ const StaffListPage = () => {
             <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
                 {/* Role Tabs */}
                 <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
-                    {Object.values(ROLES).map(r => (
+                    {[
+                        { value: ROLES.ALL_STAFF.value, label: t('adminAllStaffFilter', 'Tất cả nhân sự') },
+                        { value: ROLES.STAFF.value, label: t('staffRole', 'Nhân viên') },
+                        { value: ROLES.SUPPORT.value, label: t('supporter', 'Supporter') },
+                        { value: ROLES.ADMIN.value, label: t('admin', 'Quản trị viên') },
+                    ].map(r => (
                         <button 
                             key={r.value}
                             onClick={() => setActiveRole(r.value)}
@@ -182,7 +189,7 @@ const StaffListPage = () => {
                 <div className="relative max-w-xs w-full">
                     <Search className="absolute left-3 top-2.5 text-gray-500" size={18} />
                     <input 
-                        type="text" placeholder="Tìm theo email hoặc tên..." 
+                        type="text" placeholder={t('adminUserSearchPlaceholder', 'Tìm theo email hoặc tên...')} 
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && fetchUsers(1)}
@@ -196,17 +203,17 @@ const StaffListPage = () => {
                 <table className="w-full text-left">
                     <thead>
                         <tr className="bg-slate-950 text-gray-400 text-sm border-b border-slate-800">
-                            <th className="p-4">Nhân sự</th>
-                            <th className="p-4">Vai trò</th>
-                            <th className="p-4">Số dư ví</th>
-                            <th className="p-4 text-center">Đơn hàng</th>
-                            <th className="p-4">Ngày tham gia</th>
-                            <th className="p-4 text-right">Hành động</th>
+                            <th className="p-4">{t('adminStaffCol', 'Nhân sự')}</th>
+                            <th className="p-4">{t('adminRoleCol', 'Vai trò')}</th>
+                            <th className="p-4">{t('adminWalletCol', 'Số dư ví')}</th>
+                            <th className="p-4 text-center">{t('orders', 'Đơn hàng')}</th>
+                            <th className="p-4">{t('adminJoinedCol', 'Ngày tham gia')}</th>
+                            <th className="p-4 text-right">{t('adminActionCol', 'Hành động')}</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800">
                         {loading ? (
-                            <tr><td colSpan="6" className="p-8 text-center text-gray-500">Đang tải...</td></tr>
+                            <tr><td colSpan="6" className="p-8 text-center text-gray-500">{t('adminLoading', 'Đang tải...')}</td></tr>
                         ) : users.length > 0 ? (
                             users.map(user => (
                                 <tr key={user.id} className="hover:bg-slate-800/50 transition">
@@ -216,7 +223,7 @@ const StaffListPage = () => {
                                                 {user.fullName ? user.fullName.charAt(0).toUpperCase() : 'U'}
                                             </div>
                                             <div>
-                                                <div className="font-bold text-white text-sm">{user.fullName || 'Chưa đặt tên'}</div>
+                                                <div className="font-bold text-white text-sm">{user.fullName || t('unnamedUser', 'Chưa đặt tên')}</div>
                                                 <div className="text-xs text-gray-400 font-mono">{user.email}</div>
                                             </div>
                                         </div>
@@ -224,15 +231,15 @@ const StaffListPage = () => {
                                     <td className="p-4">
                                         {user.role === 'ADMIN' ? (
                                             <span className="px-2.5 py-1 rounded-full text-[11px] font-bold border inline-flex items-center gap-1 bg-rose-500/15 text-rose-500 border-rose-500/30">
-                                                <Shield size={12} /> Quản trị viên
+                                                <Shield size={12} /> {t('admin', 'Quản trị viên')}
                                             </span>
                                         ) : user.role === 'STAFF' ? (
                                             <span className="px-2.5 py-1 rounded-full text-[11px] font-bold border inline-flex items-center gap-1 bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
-                                                <Shield size={12} /> Nhân viên
+                                                <Shield size={12} /> {t('staffRole', 'Nhân viên')}
                                             </span>
                                         ) : (
                                             <span className="px-2.5 py-1 rounded-full text-[11px] font-bold border inline-flex items-center gap-1 bg-blue-500/15 text-blue-500 border-blue-500/30">
-                                                <Shield size={12} /> Supporter
+                                                <Shield size={12} /> {t('supporter', 'Supporter')}
                                             </span>
                                         )}
                                     </td>

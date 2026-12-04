@@ -5,6 +5,7 @@ import {
   Layers, Type, Tag, BrainCircuit, X, UploadCloud
 } from 'lucide-react';
 import axiosClient from '../../../store/axiosClient';
+import useLanguageStore from '../../../store/useLanguageStore';
 
 // --- COMPONENT NHẬP TAGS ---
 const TagInput = ({ label, value = [], onChange, placeholder }) => {
@@ -49,6 +50,7 @@ const TagInput = ({ label, value = [], onChange, placeholder }) => {
 };
 
 const ProductFormPage = () => {
+  const { t } = useLanguageStore();
   const { id } = useParams();
   const navigate = useNavigate();
   const isEditMode = Boolean(id);
@@ -203,15 +205,15 @@ const ProductFormPage = () => {
 
       if (isEditMode) {
         await axiosClient.patch(`/admin/product/${id}`, data);
-        alert('Cập nhật thành công!');
+        alert(t('adminUpdateSuccess', 'Cập nhật thành công!'));
       } else {
         await axiosClient.post('/admin/product', data);
-        alert('Thêm mới thành công!');
+        alert(t('adminUpdateSuccess', 'Thêm mới thành công!'));
       }
       navigate('/admin/products');
     } catch (error) {
       console.error('Lỗi submit:', error);
-      alert('Lỗi: ' + (error.response?.data?.message || error.message));
+      alert(t('error', 'Lỗi') + ': ' + (error.response?.data?.message || error.message));
     } finally {
       setLoading(false);
     }
@@ -224,10 +226,10 @@ const ProductFormPage = () => {
           <button onClick={() => navigate('/admin/products')} className="p-2 bg-slate-800 rounded-lg hover:bg-slate-700 text-gray-400 hover:text-white">
             <ArrowLeft size={20} />
           </button>
-          <h1 className="text-2xl font-bold text-white">{isEditMode ? `Sửa sản phẩm #${id}` : 'Thêm sản phẩm'}</h1>
+          <h1 className="text-2xl font-bold text-white">{isEditMode ? `${t('adminEditProductTitle', 'Sửa sản phẩm')} #${id}` : t('adminCreateProductTitle', 'Thêm sản phẩm')}</h1>
         </div>
         <button onClick={handleSubmit} disabled={loading} className="flex items-center gap-2 bg-vtv-green text-black px-6 py-2.5 rounded-lg font-bold hover:bg-green-400 transition disabled:opacity-50">
-          <Save size={20} /> {loading ? 'Đang lưu...' : 'Lưu sản phẩm'}
+          <Save size={20} /> {loading ? t('adminSaving', 'Đang lưu...') : t('adminSaveChanges', 'Lưu sản phẩm')}
         </button>
       </div>
 
@@ -236,12 +238,12 @@ const ProductFormPage = () => {
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-slate-900 p-6 rounded-xl border border-slate-800 space-y-4">
             <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-              <Type size={18} className="text-blue-400" /> Thông tin cơ bản
+              <Type size={18} className="text-blue-400" /> {t('adminProductInfoSection', 'Thông tin cơ bản')}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-sm text-gray-400 mb-1 block">Tên sản phẩm</label>
-                <input type="text" name="name" value={formData.name} onChange={handleChange} className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-white focus:border-vtv-green outline-none" placeholder="Sản phẩm A" />
+                <label className="text-sm text-gray-400 mb-1 block">{t('adminProductNameLabel', 'Tên sản phẩm')}</label>
+                <input type="text" name="name" value={formData.name} onChange={handleChange} className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-white focus:border-vtv-green outline-none" placeholder={t('adminProductNameLabel', 'Tên sản phẩm')} />
               </div>
               <div>
                 <label className="text-sm text-gray-400 mb-1 block">Slug</label>
@@ -249,36 +251,36 @@ const ProductFormPage = () => {
               </div>
             </div>
             <div>
-              <label className="text-sm text-gray-400 mb-1 block">Mô tả</label>
+              <label className="text-sm text-gray-400 mb-1 block">{t('adminProductDescLabel', 'Mô tả')}</label>
               <textarea name="description" rows="4" value={formData.description} onChange={handleChange} className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-white focus:border-vtv-green outline-none"></textarea>
             </div>
             
             {/* KEYWORDS */}
             <div className="pt-2 border-t border-slate-800">
-              <div className="flex items-center gap-2 mb-2 text-white font-medium"><Tag size={16} className="text-yellow-500" /> Từ khóa tìm kiếm</div>
-              <TagInput placeholder="Nhập từ khóa..." value={formData.keywords} onChange={(newTags) => setFormData({ ...formData, keywords: newTags })} />
+              <div className="flex items-center gap-2 mb-2 text-white font-medium"><Tag size={16} className="text-yellow-500" /> {t('adminKeywordsLabel', 'Từ khóa tìm kiếm')}</div>
+              <TagInput placeholder={t('adminTagPlaceholder', 'Nhập từ khóa...')} value={formData.keywords} onChange={(newTags) => setFormData({ ...formData, keywords: newTags })} />
             </div>
           </div>
 
           {/* AI META */}
           <div className="bg-slate-900 p-6 rounded-xl border border-slate-800 space-y-4">
-            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2"><BrainCircuit size={18} className="text-pink-500" /> Dữ liệu AI</h3>
-            <TagInput label="Tính năng (Features)" value={formData.aiMeta.features || []} onChange={(t) => setFormData({ ...formData, aiMeta: { ...formData.aiMeta, features: t } })} />
-            <TagInput label="Phù hợp với (Suitable For)" value={formData.aiMeta.suitable_for || []} onChange={(t) => setFormData({ ...formData, aiMeta: { ...formData.aiMeta, suitable_for: t } })} />
+            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2"><BrainCircuit size={18} className="text-pink-500" /> {t('adminAiMetaSection', 'Dữ liệu AI')}</h3>
+            <TagInput label={t('adminAiFeaturesLabel', 'Tính năng (Features)')} placeholder={t('adminTagPlaceholder', 'Nhập rồi bấm Enter...')} value={formData.aiMeta.features || []} onChange={(tags) => setFormData({ ...formData, aiMeta: { ...formData.aiMeta, features: tags } })} />
+            <TagInput label={t('adminAiSuitableForLabel', 'Phù hợp với (Suitable For)')} placeholder={t('adminTagPlaceholder', 'Nhập rồi bấm Enter...')} value={formData.aiMeta.suitable_for || []} onChange={(tags) => setFormData({ ...formData, aiMeta: { ...formData.aiMeta, suitable_for: tags } })} />
           </div>
 
           {/* VARIANTS */}
           <div className="bg-slate-900 p-6 rounded-xl border border-slate-800">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-bold text-white flex items-center gap-2"><Layers size={18} className="text-purple-400" /> Các gói dịch vụ</h3>
-              <button onClick={addVariant} type="button" className="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded flex items-center gap-1 transition"><Plus size={14} /> Thêm gói</button>
+              <h3 className="text-lg font-bold text-white flex items-center gap-2"><Layers size={18} className="text-purple-400" /> {t('adminVariantsSection', 'Các gói dịch vụ')}</h3>
+              <button onClick={addVariant} type="button" className="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded flex items-center gap-1 transition"><Plus size={14} /> {t('adminAddVariant', 'Thêm gói')}</button>
             </div>
             <div className="space-y-3">
               {formData.variants.map((variant, index) => (
                 <div key={index} className="flex flex-col sm:flex-row gap-3 items-center bg-slate-950 p-3 rounded-lg border border-slate-800">
-                  <input type="text" value={variant.name} onChange={(e) => handleVariantChange(index, 'name', e.target.value)} className="flex-1 bg-transparent border-b border-slate-700 focus:border-vtv-green outline-none text-white text-sm pb-1" placeholder="Tên gói" />
-                  <input type="number" value={variant.price} onChange={(e) => handleVariantChange(index, 'price', e.target.value)} className="w-24 bg-transparent border-b border-slate-700 focus:border-vtv-green outline-none text-vtv-green font-bold text-sm pb-1" placeholder="Giá bán" />
-                  <input type="number" value={variant.orginalPrice} onChange={(e) => handleVariantChange(index, 'orginalPrice', e.target.value)} className="w-24 bg-transparent border-b border-slate-700 focus:border-vtv-green outline-none text-gray-400 text-sm pb-1" placeholder="Giá gốc" />
+                  <input type="text" value={variant.name} onChange={(e) => handleVariantChange(index, 'name', e.target.value)} className="flex-1 bg-transparent border-b border-slate-700 focus:border-vtv-green outline-none text-white text-sm pb-1" placeholder={t('adminVariantNamePlaceholder', 'Tên gói')} />
+                  <input type="number" value={variant.price} onChange={(e) => handleVariantChange(index, 'price', e.target.value)} className="w-24 bg-transparent border-b border-slate-700 focus:border-vtv-green outline-none text-vtv-green font-bold text-sm pb-1" placeholder={t('adminVariantPriceLabel', 'Giá bán')} />
+                  <input type="number" value={variant.orginalPrice} onChange={(e) => handleVariantChange(index, 'orginalPrice', e.target.value)} className="w-24 bg-transparent border-b border-slate-700 focus:border-vtv-green outline-none text-gray-400 text-sm pb-1" placeholder={t('adminVariantOriginalPriceLabel', 'Giá gốc')} />
                   <button
                     type="button"
                     onClick={() => removeVariant(index)}
@@ -296,19 +298,19 @@ const ProductFormPage = () => {
         {/* CỘT PHẢI - CATEGORY & IMAGE */}
         <div className="space-y-6">
           <div className="bg-slate-900 p-6 rounded-xl border border-slate-800 space-y-4">
-            <h3 className="text-sm font-bold text-gray-400 uppercase mb-2">Phân loại</h3>
+            <h3 className="text-sm font-bold text-gray-400 uppercase mb-2">{t('adminProductCategoryLabel', 'Phân loại')}</h3>
             <select name="categoryId" value={formData.categoryId} onChange={handleChange} className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-white focus:border-vtv-green outline-none">
-              <option value="">-- Chọn danh mục --</option>
+              <option value="">{t('adminSelectCategory', '-- Chọn danh mục --')}</option>
               {categories.map((cat) => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
             </select>
-            <div className="flex items-center gap-3"><input type="checkbox" name="isHot" checked={formData.isHot} onChange={handleChange} className="w-4 h-4" /> <label className="text-sm text-white">Sản phẩm HOT 🔥</label></div>
-            <div className="flex items-center gap-3"><input type="checkbox" name="isActive" checked={formData.isActive} onChange={handleChange} className="w-4 h-4" /> <label className="text-sm text-white">Đang hoạt động</label></div>
+            <div className="flex items-center gap-3"><input type="checkbox" name="isHot" checked={formData.isHot} onChange={handleChange} className="w-4 h-4" /> <label className="text-sm text-white">{t('adminIsHotLabel', 'Sản phẩm HOT 🔥')}</label></div>
+            <div className="flex items-center gap-3"><input type="checkbox" name="isActive" checked={formData.isActive} onChange={handleChange} className="w-4 h-4" /> <label className="text-sm text-white">{t('adminIsActiveLabel', 'Đang hoạt động')}</label></div>
           </div>
 
           {/* --- KHU VỰC UPLOAD ẢNH --- */}
           <div className="bg-slate-900 p-6 rounded-xl border border-slate-800 space-y-3">
             <h3 className="text-sm font-bold text-gray-400 uppercase mb-2 flex items-center gap-2">
-              <ImageIcon size={16} /> Hình ảnh
+              <ImageIcon size={16} /> {t('adminProductThumbnailLabel', 'Hình ảnh')}
             </h3>
             
             {/* Vùng Preview & Upload */}

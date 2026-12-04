@@ -12,6 +12,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import axiosClient from '../../../store/axiosClient';
+import useLanguageStore from '../../../store/useLanguageStore';
 import * as XLSX from 'xlsx'; // Import thư viện đọc Excel
 
 // --- TIỆN ÍCH ---
@@ -22,6 +23,7 @@ const STATUS_COLORS = {
 };
 
 const StockListPage = () => {
+  const { t } = useLanguageStore();
   const [stocks, setStocks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pagination, setPagination] = useState({
@@ -85,13 +87,13 @@ const StockListPage = () => {
 
   // --- XÓA KEY ---
   const handleDelete = async (id) => {
-    if (!window.confirm('Bạn có chắc muốn xóa Key này không?')) return;
+    if (!window.confirm(t('adminDeleteKeyConfirm', 'Bạn có chắc muốn xóa Key này không?'))) return;
     try {
       await axiosClient.delete(`/admin/stocks/${id}`);
-      alert('Đã xóa thành công!');
+      alert(t('adminDeleteSuccess', 'Đã xóa thành công!'));
       fetchStocks(pagination.page);
     } catch (error) {
-      alert(error.response?.data?.message || 'Không thể xóa key này');
+      alert(error.response?.data?.message || t('adminDeleteError', 'Không thể xóa key này'));
     }
   };
 
@@ -107,17 +109,17 @@ const StockListPage = () => {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <Package className="text-vtv-green" /> Quản lý Kho Key
+            <Package className="text-vtv-green" /> {t('adminStockTitle', 'Quản lý Kho Key')}
           </h1>
           <p className="text-gray-400 text-sm mt-1">
-            Tổng: {pagination.total} key trong hệ thống
+            {t('adminTotalLabel', 'Tổng')}: {pagination.total} {t('adminStockUnit', 'key trong hệ thống')}
           </p>
         </div>
         <button
           onClick={() => setShowImportModal(true)}
           className="bg-vtv-green text-black font-bold px-4 py-2 rounded-lg hover:bg-green-400 flex items-center gap-2 shadow-lg shadow-green-500/20"
         >
-          <Plus size={20} /> Nhập kho
+          <Plus size={20} /> {t('adminImportStockBtn', 'Nhập kho')}
         </button>
       </div>
 
@@ -126,7 +128,7 @@ const StockListPage = () => {
         <div className="flex items-center gap-2 shrink-0">
           <Filter size={18} className="text-gray-500" />
           <span className="text-gray-400 text-sm font-bold">
-            Lọc trạng thái:
+            {t('adminFilterStatusLabel', 'Lọc trạng thái:')}
           </span>
         </div>
         <div className="flex gap-2">
@@ -138,7 +140,7 @@ const StockListPage = () => {
                 : 'bg-slate-800 text-gray-400 border-slate-700'
             }`}
           >
-            Tất cả
+            {t('adminAllLabel', 'Tất cả')}
           </button>
           <button
             onClick={() => setActiveStatus('AVAILABLE')}
@@ -148,7 +150,7 @@ const StockListPage = () => {
                 : 'bg-slate-800 text-green-500 border-slate-700 hover:border-green-500/50'
             }`}
           >
-            Chưa bán
+            {t('adminStockAvailable', 'Chưa bán')}
           </button>
           <button
             onClick={() => setActiveStatus('LOCKED')}
@@ -158,7 +160,7 @@ const StockListPage = () => {
                 : 'bg-slate-800 text-yellow-500 border-slate-700 hover:border-yellow-500/50'
             }`}
           >
-            Đang giữ
+            {t('adminStockLocked', 'Đang giữ')}
           </button>
           <button
             onClick={() => setActiveStatus('SOLD')}
@@ -168,7 +170,7 @@ const StockListPage = () => {
                 : 'bg-slate-800 text-blue-500 border-slate-700 hover:border-blue-500/50'
             }`}
           >
-            Đã bán
+            {t('adminStockSold', 'Đã bán')}
           </button>
         </div>
 
@@ -178,7 +180,7 @@ const StockListPage = () => {
         <div className="relative w-full sm:w-auto">
           <input
             type="text"
-            placeholder="Tra cứu key, sản phẩm..."
+            placeholder={t('adminStockSearchPlaceholder', 'Tra cứu key, sản phẩm...')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="bg-slate-800 border border-slate-700 rounded-lg py-2 pl-10 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-vtv-green w-full sm:w-64"
@@ -194,18 +196,18 @@ const StockListPage = () => {
         <table className="w-full text-left">
           <thead>
             <tr className="bg-slate-950 text-gray-400 text-sm border-b border-slate-800">
-              <th className="p-4">Sản phẩm / Gói</th>
+              <th className="p-4">{t('adminStockProductCol', 'Sản phẩm / Gói')}</th>
               <th className="p-4">Key (Credential)</th>
-              <th className="p-4 text-center">Trạng thái</th>
-              <th className="p-4">Người mua</th>
-              <th className="p-4 text-right">Hành động</th>
+              <th className="p-4 text-center">{t('adminStatusCol', 'Trạng thái')}</th>
+              <th className="p-4">{t('adminStockBuyerCol', 'Người mua')}</th>
+              <th className="p-4 text-right">{t('adminActionCol', 'Hành động')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800">
             {loading ? (
               <tr>
                 <td colSpan="5" className="p-8 text-center text-gray-500">
-                  Đang tải dữ liệu...
+                  {t('adminLoadingData', 'Đang tải dữ liệu...')}
                 </td>
               </tr>
             ) : stocks.length > 0 ? (
@@ -262,7 +264,7 @@ const StockListPage = () => {
             ) : (
               <tr>
                 <td colSpan="5" className="p-8 text-center text-gray-500">
-                  Kho đang trống hoặc không tìm thấy.
+                  {t('adminStockEmpty', 'Kho đang trống hoặc không tìm thấy.')}
                 </td>
               </tr>
             )}
@@ -273,7 +275,7 @@ const StockListPage = () => {
         {pagination.totalPage > 1 && (
             <div className="p-4 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-900">
             <span className="text-sm text-gray-400">
-                Trang <span className="text-white font-bold">{pagination.page}</span> / {pagination.totalPage}
+                {t('adminPageLabel', 'Trang')} <span className="text-white font-bold">{pagination.page}</span> / {pagination.totalPage}
             </span>
             <div className="flex items-center gap-2">
                 <button onClick={() => handlePageChange(pagination.page - 1)} disabled={pagination.page === 1 || loading} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-gray-300 hover:bg-slate-700 hover:text-white disabled:opacity-50 transition"><ChevronLeft size={20} /></button>

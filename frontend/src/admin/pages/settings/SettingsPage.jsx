@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import useAuthStore from '../../../store/useAuthStore';
 import useSettingsStore, { DEFAULT_PUBLIC_SETTINGS } from '../../../store/useSettingsStore';
+import useLanguageStore from '../../../store/useLanguageStore';
 import axiosClient from '../../../store/axiosClient';
 
 const POPULAR_BANKS = [
@@ -33,6 +34,7 @@ const POPULAR_BANKS = [
 const SettingsPage = () => {
   const { user, loginSuccess } = useAuthStore();
   const setPublicSettings = useSettingsStore((state) => state.setSettings);
+  const { t } = useLanguageStore();
   const [activeTab, setActiveTab] = useState('profile');
   const [loading, setLoading] = useState(false);
 
@@ -158,16 +160,16 @@ const SettingsPage = () => {
       : '';
 
   const tabs = [
-    { id: 'profile', label: 'Thông tin cá nhân', icon: User },
-    { id: 'store', label: 'Thông tin cửa hàng', icon: Store },
-    { id: 'payment', label: 'Thanh toán & VietQR', icon: CreditCard },
-    { id: 'system', label: 'Hệ thống & Thông báo', icon: Bell },
+    { id: 'profile', label: t('adminTabProfile', 'Thông tin cá nhân'), icon: User },
+    { id: 'store', label: t('adminTabStore', 'Thông tin cửa hàng'), icon: Store },
+    { id: 'payment', label: t('adminTabPayment', 'Thanh toán & VietQR'), icon: CreditCard },
+    { id: 'system', label: t('adminTabSystem', 'Hệ thống & Thông báo'), icon: Bell },
   ];
 
   return (
     <div className="max-w-5xl mx-auto pb-20 animate-in fade-in duration-500">
       <h1 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-        <Shield className="text-vtv-green" /> Cài đặt hệ thống
+        <Shield className="text-vtv-green" /> {t('adminSettingsTitle', 'Cài đặt hệ thống')}
       </h1>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -194,11 +196,11 @@ const SettingsPage = () => {
           {/* --- TAB 1: PROFILE --- */}
           {activeTab === 'profile' && (
             <div className="bg-slate-900 border border-slate-800 rounded-xl p-6">
-              <h2 className="text-lg font-bold text-white mb-4">Thông tin tài khoản</h2>
+              <h2 className="text-lg font-bold text-white mb-4">{t('adminAccountInfoTitle', 'Thông tin tài khoản')}</h2>
               <form onSubmit={handleProfileUpdate} className="space-y-4">
                 <div>
                   <label className="block text-sm text-gray-400 mb-1">
-                    Email (Không thể thay đổi)
+                    {t('adminEmailImmutable', 'Email (Không thể thay đổi)')}
                   </label>
                   <input
                     type="text"
@@ -208,7 +210,7 @@ const SettingsPage = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Họ và tên</label>
+                  <label className="block text-sm text-gray-400 mb-1">{t('fullName', 'Họ và tên')}</label>
                   <input
                     type="text"
                     value={profile.fullName}
@@ -218,11 +220,11 @@ const SettingsPage = () => {
                 </div>
                 <div className="pt-4 border-t border-slate-800">
                   <h3 className="text-white font-bold mb-3 flex items-center gap-2">
-                    <Lock size={16} /> Đổi mật khẩu
+                    <Lock size={16} /> {t('adminChangePasswordHeading', 'Đổi mật khẩu')}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm text-gray-400 mb-1">Mật khẩu mới</label>
+                      <label className="block text-sm text-gray-400 mb-1">{t('newPassword', 'Mật khẩu mới')}</label>
                       <div className="relative">
                         <input
                           type={showPassword ? 'text' : 'password'}

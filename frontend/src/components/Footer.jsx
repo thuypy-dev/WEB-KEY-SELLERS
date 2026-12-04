@@ -25,7 +25,13 @@ const Footer = () => {
                 <Sparkles size={12} />
               </div>
               <h3 className="text-slate-900 dark:text-white font-bold tracking-tight uppercase text-base">
-                PDT<span className="text-blue-600 dark:text-blue-400">Key</span>
+                {settings.storeName ? (
+                  settings.storeName
+                ) : (
+                  <>
+                    PDT<span className="text-blue-600 dark:text-blue-400">Key</span>
+                  </>
+                )}
               </h3>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">

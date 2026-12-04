@@ -77,7 +77,7 @@ function App() {
       {/* SessionManager chạy toàn cục để check token */}
       <SessionManager />
 
-      <div className="min-h-screen overflow-x-hidden w-full dark:bg-gradient-to-b dark:from-slate-800 dark:to-vtv-dark bg-slate-50 dark:text-gray-200 text-slate-800 font-sans flex flex-col transition-colors duration-200">
+      <div className="min-h-screen overflow-x-clip w-full dark:bg-gradient-to-b dark:from-slate-800 dark:to-vtv-dark bg-slate-50 dark:text-gray-200 text-slate-800 font-sans flex flex-col transition-colors duration-200">
         <Suspense
           fallback={
             <div className="min-h-[60vh] flex items-center justify-center text-gray-400 text-sm">

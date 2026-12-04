@@ -16,6 +16,7 @@ import {
   Star,
   CheckCheck,
   RefreshCw,
+  Menu,
 } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import axiosClient from '../../store/axiosClient';
@@ -40,18 +41,18 @@ const NOTIF_META = {
   },
 };
 
-const formatRelativeTime = (dateValue) => {
+const formatRelativeTime = (dateValue, t) => {
   const diffMs = Date.now() - new Date(dateValue).getTime();
   const minutes = Math.floor(diffMs / 60000);
-  if (minutes < 1) return 'Vừa xong';
-  if (minutes < 60) return `${minutes} phút trước`;
+  if (minutes < 1) return t('justNow', 'Vừa xong');
+  if (minutes < 60) return `${minutes} ${t('minutesAgo', 'phút trước')}`;
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours} giờ trước`;
+  if (hours < 24) return `${hours} ${t('hoursAgo', 'giờ trước')}`;
   const days = Math.floor(hours / 24);
-  return `${days} ngày trước`;
+  return `${days} ${t('daysAgo', 'ngày trước')}`;
 };
 
-const AdminHeader = () => {
+const AdminHeader = ({ onOpenMobileMenu }) => {
   const navigate = useNavigate();
   const { theme, toggleTheme } = useThemeStore();
   const { t } = useLanguageStore();
@@ -190,9 +191,20 @@ const AdminHeader = () => {
       results.users?.length > 0);
 
   return (
-    <header className="h-16 glass-panel border-b border-slate-200 dark:border-white/10 dark:bg-[#0b0f19]/85 bg-white/90 flex items-center justify-between px-6 sticky top-0 z-30 transition-colors duration-200">
-      {/* --- SEARCH BAR --- */}
-      <div className="relative w-96 hidden md:block" ref={searchRef}>
+    <header className="h-16 glass-panel border-b border-slate-200 dark:border-white/10 dark:bg-[#0b0f19]/85 bg-white/90 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30 transition-colors duration-200 gap-3">
+      {/* Left: Mobile Menu Button + Search Bar */}
+      <div className="flex items-center gap-3 flex-1 min-w-0">
+        <button
+          type="button"
+          onClick={onOpenMobileMenu}
+          aria-label={t('openMenu', 'Mở menu')}
+          className="md:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-white/10 transition shrink-0"
+        >
+          <Menu size={19} />
+        </button>
+
+        {/* --- SEARCH BAR --- */}
+        <div className="relative w-full max-w-md" ref={searchRef}>
         <div className="relative flex items-center">
           <input
             ref={inputRef}
@@ -219,17 +231,23 @@ const AdminHeader = () => {
               </button>
             )}
             <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700 bg-white text-slate-500 border border-slate-300 shadow-sm pointer-events-none">
-              <span className="text-xs">⌘</span>K
+              {typeof navigator !== 'undefined' && /Mac|iPod|iPhone|iPad/i.test(navigator.platform) ? (
+                <>
+                  <span className="text-xs">⌘</span>K
+                </>
+              ) : (
+                'Ctrl+K'
+              )}
             </kbd>
           </div>
         </div>
 
         {/* --- DROPDOWN KẾT QUẢ --- */}
         {showDropdown && (
-          <div className="absolute top-full mt-2 left-0 w-full dark:bg-[#111827] bg-white border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden max-h-[400px] overflow-y-auto">
+          <div className="absolute top-full mt-2 left-0 w-full dark:bg-[#111827] bg-white border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden max-h-[400px] overflow-y-auto z-50">
             {!hasResults && !loading && (
               <div className="p-4 text-center text-slate-500 text-sm">
-                Không tìm thấy kết quả nào.
+                {t('noResultsFound', 'Không tìm thấy kết quả nào.')}
               </div>
             )}
 
@@ -237,7 +255,7 @@ const AdminHeader = () => {
             {results?.orders?.length > 0 && (
               <div>
                 <div className="px-4 py-2 dark:bg-slate-800/50 bg-slate-100 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-2">
-                  <ShoppingCart size={14} className="text-indigo-400" /> Đơn hàng
+                  <ShoppingCart size={14} className="text-indigo-400" /> {t('orders', 'Đơn hàng')}
                 </div>
                 {results.orders.map((ord) => (
                   <div
@@ -263,7 +281,7 @@ const AdminHeader = () => {
             {results?.products?.length > 0 && (
               <div>
                 <div className="px-4 py-2 dark:bg-slate-800/50 bg-slate-100 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-2">
-                  <Package size={14} className="text-emerald-400" /> Sản phẩm
+                  <Package size={14} className="text-emerald-400" /> {t('products', 'Sản phẩm')}
                 </div>
                 {results.products.map((prod) => (
                   <div
@@ -294,7 +312,7 @@ const AdminHeader = () => {
             {results?.users?.length > 0 && (
               <div>
                 <div className="px-4 py-2 dark:bg-slate-800/50 bg-slate-100 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-2">
-                  <User size={14} className="text-amber-400" /> Khách hàng
+                  <User size={14} className="text-amber-400" /> {t('customers', 'Khách hàng')}
                 </div>
                 {results.users.map((u) => (
                   <div
@@ -303,7 +321,7 @@ const AdminHeader = () => {
                     className="px-4 py-3 hover:bg-blue-50 dark:hover:bg-slate-800/80 cursor-pointer transition"
                   >
                     <div className="text-slate-900 dark:text-white text-sm font-semibold">
-                      {u.fullName || 'Chưa đặt tên'}
+                      {u.fullName || t('unnamedUser', 'Chưa đặt tên')}
                     </div>
                     <div className="text-xs text-slate-500 font-mono">{u.email}</div>
                   </div>
@@ -312,6 +330,7 @@ const AdminHeader = () => {
             )}
           </div>
         )}
+        </div>
       </div>
 
       {/* Actions Right (Quay lại Trang chủ + Language Switcher + Theme Switcher + Notification) */}
@@ -352,8 +371,8 @@ const AdminHeader = () => {
               setShowNotifications(nextOpen);
               if (nextOpen) fetchNotifications(notifications.length > 0);
             }}
-            aria-label="Thông báo"
-            title="Thông báo"
+            aria-label={t('notifications', 'Thông báo')}
+            title={t('notifications', 'Thông báo')}
             className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-white/10 transition-colors relative cursor-pointer"
           >
             <Bell size={19} />
@@ -372,11 +391,11 @@ const AdminHeader = () => {
               <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-900/60">
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-sm text-slate-900 dark:text-white">
-                    Thông báo
+                    {t('notifications', 'Thông báo')}
                   </span>
                   {unreadCount > 0 && (
                     <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-rose-500/15 text-rose-500">
-                      {unreadCount} mới
+                      {unreadCount} {t('newCountLabel', 'mới')}
                     </span>
                   )}
                 </div>
@@ -385,7 +404,7 @@ const AdminHeader = () => {
                     type="button"
                     onClick={() => fetchNotifications()}
                     disabled={notifLoading}
-                    title="Làm mới"
+                    title={t('refresh', 'Làm mới')}
                     className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition cursor-pointer"
                   >
                     <RefreshCw size={14} className={notifLoading ? 'animate-spin' : ''} />
@@ -394,11 +413,11 @@ const AdminHeader = () => {
                     <button
                       type="button"
                       onClick={handleMarkAllRead}
-                      title="Đánh dấu đã đọc tất cả"
+                      title={t('markAllReadTitle', 'Đánh dấu đã đọc tất cả')}
                       className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 transition cursor-pointer"
                     >
                       <CheckCheck size={14} />
-                      <span>Đọc hết</span>
+                      <span>{t('markAllRead', 'Đọc hết')}</span>
                     </button>
                   )}
                 </div>
@@ -408,16 +427,16 @@ const AdminHeader = () => {
                 {notifLoading && notifications.length === 0 ? (
                   <div className="py-10 flex flex-col items-center justify-center text-slate-400 gap-2">
                     <Loader size={20} className="animate-spin" />
-                    <span className="text-xs">Đang tải thông báo...</span>
+                    <span className="text-xs">{t('loadingNotifications', 'Đang tải thông báo...')}</span>
                   </div>
                 ) : notifications.length === 0 ? (
                   <div className="py-10 px-4 text-center text-slate-400">
                     <Bell size={24} className="mx-auto mb-2 opacity-50" />
                     <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
-                      Chưa có thông báo mới
+                      {t('noNotifications', 'Chưa có thông báo mới')}
                     </p>
                     <p className="text-xs mt-1">
-                      Đơn chờ xử lý, cảnh báo kho key và đánh giá mới sẽ hiển thị tại đây.
+                      {t('noNotificationsDesc', 'Đơn chờ xử lý, cảnh báo kho key và đánh giá mới sẽ hiển thị tại đây.')}
                     </p>
                   </div>
                 ) : (
@@ -450,7 +469,7 @@ const AdminHeader = () => {
                             {item.description}
                           </p>
                           <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
-                            {formatRelativeTime(item.createdAt)}
+                            {formatRelativeTime(item.createdAt, t)}
                           </p>
                         </div>
                       </button>

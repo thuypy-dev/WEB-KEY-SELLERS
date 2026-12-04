@@ -7,10 +7,12 @@ import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer 
 } from 'recharts';
 import axiosClient from '../../store/axiosClient';
+import useLanguageStore from '../../store/useLanguageStore';
 
 const formatCurrency = (val) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val);
 
 const DashboardPage = () => {
+  const { t } = useLanguageStore();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -30,31 +32,34 @@ const DashboardPage = () => {
   }, []);
 
   const handleToggleHot = async (productId, currentStatus) => {
-    if(!window.confirm(`Bạn có muốn ${currentStatus ? 'tắt' : 'bật'} HOT cho sản phẩm này?`)) return;
+    const confirmMsg = currentStatus
+      ? t('adminToggleHotConfirmOff', 'Bạn có muốn tắt HOT cho sản phẩm này?')
+      : t('adminToggleHotConfirmOn', 'Bạn có muốn bật HOT cho sản phẩm này?');
+    if (!window.confirm(confirmMsg)) return;
     try {
       await axiosClient.patch(`/admin/product/${productId}`, { isHot: !currentStatus });
-      alert("Đã cập nhật trạng thái HOT!");
+      alert(t('adminToggleHotSuccess', 'Đã cập nhật trạng thái HOT!'));
       fetchDashboard();
     } catch (error) {
-      alert("Lỗi cập nhật: " + error.message);
+      alert(t('error', 'Lỗi') + ': ' + error.message);
     }
   };
 
   if (loading) return (
     <div className="flex items-center justify-center py-24 text-slate-500 font-mono text-sm">
       <div className="w-8 h-8 rounded-full border-2 border-blue-500 border-t-transparent animate-spin mr-3"></div>
-      Đang tải dữ liệu thống kê...
+      {t('adminLoadingStats', 'Đang tải dữ liệu thống kê...')}
     </div>
   );
-  if (!data) return <div className="text-slate-500 p-8 text-center font-mono">Không có dữ liệu.</div>;
+  if (!data) return <div className="text-slate-500 p-8 text-center font-mono">{t('adminNoData', 'Không có dữ liệu.')}</div>;
 
   const { stats, chartData, recentOrders, bestSellers } = data;
 
   const statsConfig = [
-    { title: 'Doanh thu', value: formatCurrency(stats.revenue), icon: DollarSign, color: 'text-emerald-500', bg: 'dark:bg-emerald-500/10 bg-emerald-50 text-emerald-600', border: 'border-emerald-200 dark:border-emerald-500/20' },
-    { title: 'Đơn hàng', value: stats.orders, icon: Package, color: 'text-blue-500', bg: 'dark:bg-blue-500/10 bg-blue-50 text-blue-600', border: 'border-blue-200 dark:border-blue-500/20' },
-    { title: 'Khách hàng', value: stats.users, icon: Users, color: 'text-purple-500', bg: 'dark:bg-purple-500/10 bg-purple-50 text-purple-600', border: 'border-purple-200 dark:border-purple-500/20' },
-    { title: 'Sản phẩm', value: stats.products, icon: ShoppingCart, color: 'text-amber-500', bg: 'dark:bg-amber-500/10 bg-amber-50 text-amber-600', border: 'border-amber-200 dark:border-amber-500/20' },
+    { title: t('adminRevenue', 'Doanh thu'), value: formatCurrency(stats.revenue), icon: DollarSign, color: 'text-emerald-500', bg: 'dark:bg-emerald-500/10 bg-emerald-50 text-emerald-600', border: 'border-emerald-200 dark:border-emerald-500/20' },
+    { title: t('orders', 'Đơn hàng'), value: stats.orders, icon: Package, color: 'text-blue-500', bg: 'dark:bg-blue-500/10 bg-blue-50 text-blue-600', border: 'border-blue-200 dark:border-blue-500/20' },
+    { title: t('customers', 'Khách hàng'), value: stats.users, icon: Users, color: 'text-purple-500', bg: 'dark:bg-purple-500/10 bg-purple-50 text-purple-600', border: 'border-purple-200 dark:border-purple-500/20' },
+    { title: t('products', 'Sản phẩm'), value: stats.products, icon: ShoppingCart, color: 'text-amber-500', bg: 'dark:bg-amber-500/10 bg-amber-50 text-amber-600', border: 'border-amber-200 dark:border-amber-500/20' },
   ];
 
   return (
@@ -62,12 +67,12 @@ const DashboardPage = () => {
       <div className="flex justify-between items-end">
         <div>
           <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-            <span>Tổng quan Dashboard</span>
+            <span>{t('adminDashboardTitle', 'Tổng quan Dashboard')}</span>
             <span className="text-xs px-2.5 py-0.5 rounded-full font-mono font-medium dark:bg-blue-500/10 dark:text-blue-400 bg-blue-50 text-blue-600 border border-blue-200 dark:border-blue-500/20">
               Real-time
             </span>
           </h1>
-          <p className="text-slate-500 text-sm mt-1">Dữ liệu kinh doanh và luồng giao dịch trực tiếp từ MySQL</p>
+          <p className="text-slate-500 text-sm mt-1">{t('adminDashboardSubtitle', 'Dữ liệu kinh doanh và luồng giao dịch trực tiếp từ MySQL')}</p>
         </div>
       </div>
 
@@ -90,7 +95,7 @@ const DashboardPage = () => {
         {/* 2. BIỂU ĐỒ DOANH THU */}
         <div className="lg:col-span-2 min-w-0 rounded-2xl border border-slate-200 dark:border-white/10 dark:bg-[#111827]/75 bg-white p-6 shadow-sm backdrop-blur-md">
           <h3 className="text-base font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
-            <TrendingUp size={18} className="text-emerald-500"/> Biểu đồ doanh thu (7 ngày)
+            <TrendingUp size={18} className="text-emerald-500"/> {t('adminRevenueChartTitle', 'Biểu đồ doanh thu (7 ngày)')}
           </h3>
           <div className="h-[280px] w-full min-w-0">
             <ResponsiveContainer width="100%" height={280} minWidth={0}>
@@ -107,7 +112,7 @@ const DashboardPage = () => {
                 <Tooltip 
                   contentStyle={{ backgroundColor: '#0f172a', borderColor: 'rgba(255,255,255,0.1)', color: '#fff', borderRadius: '12px', boxShadow: '0 8px 30px rgba(0,0,0,0.3)' }}
                   itemStyle={{ color: '#60a5fa' }}
-                  formatter={(value) => [formatCurrency(value), 'Doanh thu']}
+                  formatter={(value) => [formatCurrency(value), t('adminRevenue', 'Doanh thu')]}
                 />
                 <Area type="monotone" dataKey="revenue" stroke="#3b82f6" fillOpacity={1} fill="url(#colorRevenue)" strokeWidth={3} />
               </AreaChart>
@@ -118,13 +123,13 @@ const DashboardPage = () => {
         {/* 3. ĐƠN HÀNG MỚI */}
         <div className="rounded-2xl border border-slate-200 dark:border-white/10 dark:bg-[#111827]/75 bg-white p-6 shadow-sm backdrop-blur-md flex flex-col">
           <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-            <Clock size={18} className="text-blue-500"/> Đơn mới nhất
+            <Clock size={18} className="text-blue-500"/> {t('adminRecentOrdersTitle', 'Đơn mới nhất')}
           </h3>
           <div className="space-y-3 overflow-y-auto pr-1 flex-1 max-h-[300px]">
             {recentOrders.length > 0 ? recentOrders.map((order, idx) => (
               <div key={idx} className="flex items-center justify-between p-3 rounded-xl dark:bg-[#0b101d] bg-slate-50 border border-slate-100 dark:border-white/5 hover:border-blue-500/30 transition">
                 <div>
-                  <div className="text-slate-900 dark:text-white font-semibold text-sm truncate w-32">{order.user?.fullName || 'Khách lẻ'}</div>
+                  <div className="text-slate-900 dark:text-white font-semibold text-sm truncate w-32">{order.user?.fullName || t('adminGuestLabel', 'Khách lẻ')}</div>
                   <div className="text-[11px] text-slate-400 font-mono mt-0.5">{new Date(order.createdAt).toLocaleTimeString()}</div>
                 </div>
                 <div className="text-right">
@@ -132,7 +137,7 @@ const DashboardPage = () => {
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded-full dark:bg-emerald-500/10 dark:text-emerald-400 bg-emerald-50 text-emerald-700 border border-emerald-200 dark:border-emerald-500/20">{order.status}</span>
                 </div>
               </div>
-            )) : <p className="text-slate-400 text-sm text-center py-8">Chưa có đơn hàng nào.</p>}
+            )) : <p className="text-slate-400 text-sm text-center py-8">{t('adminNoOrdersYet', 'Chưa có đơn hàng nào.')}</p>}
           </div>
         </div>
       </div>
@@ -140,16 +145,16 @@ const DashboardPage = () => {
       {/* 4. TOP SẢN PHẨM BÁN CHẠY */}
       <div className="rounded-2xl border border-slate-200 dark:border-white/10 dark:bg-[#111827]/75 bg-white p-6 shadow-sm backdrop-blur-md">
         <h3 className="text-base font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2">
-          <Crown size={19} className="text-amber-500"/> Top sản phẩm bán chạy (Cần đẩy HOT 🔥)
+          <Crown size={19} className="text-amber-500"/> {t('adminBestSellersTitle', 'Top sản phẩm bán chạy (Cần đẩy HOT 🔥)')}
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="dark:bg-slate-900/60 bg-slate-50 text-[11px] uppercase font-bold text-slate-500 tracking-wider border-b border-slate-100 dark:border-white/5">
               <tr>
-                <th className="p-3.5 rounded-l-xl">Sản phẩm</th>
-                <th className="p-3.5 text-center">Đã bán</th>
-                <th className="p-3.5 text-right">Doanh thu gói</th>
-                <th className="p-3.5 text-center rounded-r-xl">Trạng thái HOT</th>
+                <th className="p-3.5 rounded-l-xl">{t('products', 'Sản phẩm')}</th>
+                <th className="p-3.5 text-center">{t('adminSoldCol', 'Đã bán')}</th>
+                <th className="p-3.5 text-right">{t('adminPackageRevenueCol', 'Doanh thu gói')}</th>
+                <th className="p-3.5 text-center rounded-r-xl">{t('adminHotStatusCol', 'Trạng thái HOT')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-white/5">
@@ -175,7 +180,7 @@ const DashboardPage = () => {
                         : 'dark:bg-slate-800 bg-slate-100 text-slate-500 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'
                       }`}
                     >
-                      {item.isHot ? <><Zap size={11} fill="currentColor"/> ĐANG HOT</> : 'Bình thường'}
+                      {item.isHot ? <><Zap size={11} fill="currentColor"/> {t('adminHotActive', 'ĐANG HOT')}</> : t('adminHotNormal', 'Bình thường')}
                     </button>
                   </td>
                 </tr>

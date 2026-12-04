@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Search, Eye, Users, User, DollarSign, ShoppingBag, ChevronLeft, ChevronRight } from 'lucide-react';
 import axiosClient from '../../../store/axiosClient';
+import useLanguageStore from '../../../store/useLanguageStore';
 
 // Format tiền & Ngày
 const formatCurrency = (val) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val);
@@ -25,6 +26,7 @@ const getStatusColor = (status) => {
 };
 
 const UserListPage = () => {
+    const { t } = useLanguageStore();
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
@@ -79,8 +81,8 @@ const UserListPage = () => {
             {/* Header */}
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-2xl font-bold text-white flex items-center gap-2"><Users className="text-vtv-green"/> Quản lý Người dùng</h1>
-                    <p className="text-gray-400 text-sm mt-1">Tổng: {pagination.total} tài khoản</p>
+                    <h1 className="text-2xl font-bold text-white flex items-center gap-2"><Users className="text-vtv-green"/> {t('adminUsersTitle', 'Quản lý Người dùng')}</h1>
+                    <p className="text-gray-400 text-sm mt-1">{t('adminTotalLabel', 'Tổng')}: {pagination.total} {t('adminUsersUnit', 'tài khoản')}</p>
                 </div>
             </div>
 
@@ -89,7 +91,7 @@ const UserListPage = () => {
                 <div className="relative max-w-md">
                     <Search className="absolute left-3 top-2.5 text-gray-500" size={18} />
                     <input 
-                        type="text" placeholder="Tìm theo email hoặc tên..." 
+                        type="text" placeholder={t('adminUserSearchPlaceholder', 'Tìm theo email hoặc tên...')} 
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && fetchUsers(1)}
@@ -103,17 +105,17 @@ const UserListPage = () => {
                 <table className="w-full text-left">
                     <thead>
                         <tr className="bg-slate-950 text-gray-400 text-sm border-b border-slate-800">
-                            <th className="p-4">Khách hàng</th>
-                            <th className="p-4">Vai trò</th>
-                            <th className="p-4">Số dư ví</th>
-                            <th className="p-4 text-center">Đơn hàng</th>
-                            <th className="p-4">Ngày tham gia</th>
-                            <th className="p-4 text-right">Hành động</th>
+                            <th className="p-4">{t('customers', 'Khách hàng')}</th>
+                            <th className="p-4">{t('adminRoleCol', 'Vai trò')}</th>
+                            <th className="p-4">{t('adminWalletCol', 'Số dư ví')}</th>
+                            <th className="p-4 text-center">{t('orders', 'Đơn hàng')}</th>
+                            <th className="p-4">{t('adminJoinedCol', 'Ngày tham gia')}</th>
+                            <th className="p-4 text-right">{t('adminActionCol', 'Hành động')}</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800">
                         {loading ? (
-                            <tr><td colSpan="6" className="p-8 text-center text-gray-500">Đang tải...</td></tr>
+                            <tr><td colSpan="6" className="p-8 text-center text-gray-500">{t('adminLoading', 'Đang tải...')}</td></tr>
                         ) : users.length > 0 ? (
                             users.map(user => (
                                 <tr key={user.id} className="hover:bg-slate-800/50 transition">
@@ -123,7 +125,7 @@ const UserListPage = () => {
                                                 {user.fullName ? user.fullName.charAt(0).toUpperCase() : 'U'}
                                             </div>
                                             <div>
-                                                <div className="font-bold text-white text-sm">{user.fullName || 'Chưa đặt tên'}</div>
+                                                <div className="font-bold text-white text-sm">{user.fullName || t('unnamedUser', 'Chưa đặt tên')}</div>
                                                 <div className="text-xs text-gray-500">{user.email}</div>
                                             </div>
                                         </div>
@@ -147,7 +149,7 @@ const UserListPage = () => {
                                 </tr>
                             ))
                         ) : (
-                            <tr><td colSpan="6" className="p-8 text-center text-gray-500">Không tìm thấy user nào.</td></tr>
+                            <tr><td colSpan="6" className="p-8 text-center text-gray-500">{t('adminNoUsersFound', 'Không tìm thấy user nào.')}</td></tr>
                         )}
                     </tbody>
                 </table>
@@ -155,7 +157,7 @@ const UserListPage = () => {
                 {pagination.totalPage > 1 && (
                     <div className="p-4 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-900">
                     <span className="text-sm text-gray-400">
-                        Trang <span className="text-white font-bold">{pagination.page}</span> / {pagination.totalPage}
+                        {t('adminPageLabel', 'Trang')} <span className="text-white font-bold">{pagination.page}</span> / {pagination.totalPage}
                     </span>
                     <div className="flex items-center gap-2">
                         <button onClick={() => handlePageChange(pagination.page - 1)} disabled={pagination.page === 1 || loading} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-gray-300 hover:bg-slate-700 hover:text-white disabled:opacity-50 transition"><ChevronLeft size={20} /></button>
@@ -199,20 +201,20 @@ const UserListPage = () => {
                                 <h2 className="text-xl font-bold text-white">{selectedUser.fullName}</h2>
                                 <p className="text-gray-400 text-sm">{selectedUser.email}</p>
                                 <div className="mt-1 flex gap-2">
-                                    <span className="bg-vtv-green/20 text-vtv-green text-xs px-2 py-0.5 rounded border border-vtv-green/30">Số dư: {formatCurrency(selectedUser.balance)}</span>
+                                    <span className="bg-vtv-green/20 text-vtv-green text-xs px-2 py-0.5 rounded border border-vtv-green/30">{t('adminBalanceLabel', 'Số dư:')} {formatCurrency(selectedUser.balance)}</span>
                                     <span className="bg-slate-700 text-gray-300 text-xs px-2 py-0.5 rounded">ID: {selectedUser.id}</span>
                                 </div>
                             </div>
                         </div>
 
-                        <h3 className="text-sm font-bold text-gray-400 uppercase mb-3">Lịch sử đơn hàng gần đây</h3>
+                        <h3 className="text-sm font-bold text-gray-400 uppercase mb-3">{t('adminRecentOrdersHeading', 'Lịch sử đơn hàng gần đây')}</h3>
                         <div className="space-y-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
                             {selectedUser.orders?.length > 0 ? (
                                 selectedUser.orders.map(order => (
                                     <div key={order.id} className="bg-slate-950 p-3 rounded-lg border border-slate-800 flex justify-between items-center hover:bg-slate-900 transition">
                                         <div>
                                             <div className="font-mono text-white text-sm font-bold">{order.code || `#${order.id}`}</div>
-                                            <div className="text-xs text-gray-500">{formatDate(order.createdAt)} • {order._count?.items || 0} món</div>
+                                            <div className="text-xs text-gray-500">{formatDate(order.createdAt)} • {order._count?.items || 0} {t('adminItemsUnit', 'món')}</div>
                                         </div>
                                         <div className="text-right">
                                             <div className="text-vtv-green font-bold text-sm">{formatCurrency(order.totalAmount)}</div>
@@ -226,12 +228,12 @@ const UserListPage = () => {
                                     </div>
                                 ))
                             ) : (
-                                <p className="text-center text-gray-600 py-4">Chưa có đơn hàng nào.</p>
+                                <p className="text-center text-gray-600 py-4">{t('adminNoOrdersYet', 'Chưa có đơn hàng nào.')}</p>
                             )}
                         </div>
 
                         <div className="mt-6 flex justify-end">
-                            <button onClick={() => setSelectedUser(null)} className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg">Đóng</button>
+                            <button onClick={() => setSelectedUser(null)} className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg">{t('adminCloseBtn', 'Đóng')}</button>
                         </div>
                     </div>
                 </div>
