@@ -152,6 +152,61 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
+### Triển khai thủ công (Không dùng Docker):
+
+Phù hợp khi chạy trực tiếp trên máy cá nhân hoặc VPS đã cài sẵn **Node.js (>= 18.x)**, **MySQL (8.x)** và **Python (>= 3.10)** *(nếu dùng AI Chatbot)*.
+
+#### 1. Backend (NestJS + Prisma)
+```bash
+# Cài đặt dependencies
+npm install
+
+# Tạo file cấu hình và chỉnh DATABASE_URL trỏ về MySQL của bạn
+cp .env.example .env
+
+# Đồng bộ Prisma Client & Schema lên MySQL
+npx prisma generate
+npx prisma db push
+
+# (Tùy chọn) Nạp dữ liệu mẫu, tài khoản Admin & Staff
+npm run seed
+npm run seed:admin
+npm run seed:staff
+
+# Chạy môi trường Dev
+npm run start:dev
+
+# Hoặc build & chạy Production (khuyên dùng kèm PM2)
+npm run build
+npm run start:prod
+```
+
+#### 2. Frontend (React + Vite)
+```bash
+cd frontend
+npm install
+
+# Chạy môi trường Dev (http://localhost:5173)
+npm run dev
+
+# Hoặc build ra file tĩnh để deploy lên Nginx / Vercel / Netlify
+npm run build
+```
+
+#### 3. AI Chatbot Service (FastAPI - Tùy chọn)
+```bash
+cd AI_SYSTEM
+cp .env.example .env   # Điền GEMINI_API_KEY và các biến liên quan
+
+# Tạo virtual environment & cài đặt thư viện
+python -m venv .venv
+# Windows: .venv\Scripts\activate | Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+
+# Khởi chạy service trên cổng 8000 (hoặc dùng ./run-ai.ps1 trên Windows)
+uvicorn src.main:app --host 0.0.0.0 --port 8000
+```
+
 Sau khi khởi chạy thành công:
 - **Cửa hàng & Trang quản trị**: `http://localhost:5173` (Production: `https://pdtkey-sellers.store`)
 - **Backend API**: `http://localhost:3000`
