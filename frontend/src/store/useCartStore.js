@@ -1,6 +1,18 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+if (typeof window !== 'undefined') {
+  try {
+    const legacyCart = localStorage.getItem('vtv-cart-storage');
+    if (legacyCart && !localStorage.getItem('pdt-cart-storage')) {
+      localStorage.setItem('pdt-cart-storage', legacyCart);
+    }
+    localStorage.removeItem('vtv-cart-storage');
+  } catch {
+    // Bỏ qua nếu trình duyệt chặn localStorage
+  }
+}
+
 const useCartStore = create(
   persist(
     (set, get) => ({
@@ -75,7 +87,7 @@ const useCartStore = create(
       clearCart: () => set({ cart: [] }),
     }),
     {
-      name: 'vtv-cart-storage', // Tên key lưu trong LocalStorage
+      name: 'pdt-cart-storage', // Tên key lưu trong LocalStorage
     },
   ),
 );
