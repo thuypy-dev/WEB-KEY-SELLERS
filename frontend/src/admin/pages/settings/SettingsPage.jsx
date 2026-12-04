@@ -513,14 +513,14 @@ const SettingsPage = () => {
                       <input
                         type="text"
                         readOnly
-                        value={`${window.location.origin}/api/webhooks/payment`}
+                        value={`${window.location.origin}/webhooks/payment`}
                         className="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-xs font-mono text-gray-300 outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => {
                           navigator.clipboard.writeText(
-                            `${window.location.origin}/api/webhooks/payment`,
+                            `${window.location.origin}/webhooks/payment`,
                           );
                           setCopiedWebhook(true);
                           setTimeout(() => setCopiedWebhook(false), 2000);
